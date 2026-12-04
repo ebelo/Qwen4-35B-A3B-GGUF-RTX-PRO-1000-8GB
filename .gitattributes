@@ -1,0 +1,2 @@
+* text=auto eol=lf
+benchmarks/long-context-prompt.txt -text !eol whitespace=cr-at-eol

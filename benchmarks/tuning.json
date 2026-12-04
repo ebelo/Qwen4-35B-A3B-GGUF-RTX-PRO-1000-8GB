@@ -1,0 +1,175 @@
+{
+  "runtime": "llama.cpp b12973 (59b716523), Windows x64 CUDA 12.4",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF UD-Q4_K_M",
+  "context": 98304,
+  "short_profiles": [
+    {
+      "label": "q8_0-0MiB-d0-b512",
+      "kv": "q8_0",
+      "cache_mib": 0,
+      "draft": 0,
+      "batch": 512,
+      "pinned": false,
+      "vram_mib": 4300,
+      "timings": [
+        {
+          "cache_n": 0,
+          "prompt_n": 2657,
+          "prompt_ms": 55201.621,
+          "prompt_per_token_ms": 20.77592058712834,
+          "prompt_per_second": 48.13264451056609,
+          "predicted_n": 96,
+          "predicted_ms": 6868.067,
+          "predicted_per_token_ms": 72.29544210526316,
+          "predicted_per_second": 13.832130641707485
+        },
+        {
+          "cache_n": 0,
+          "prompt_n": 2666,
+          "prompt_ms": 15618.576,
+          "prompt_per_token_ms": 5.858430607651913,
+          "prompt_per_second": 170.69417852178074,
+          "predicted_n": 96,
+          "predicted_ms": 4666.301,
+          "predicted_per_token_ms": 49.118957894736845,
+          "predicted_per_second": 20.35873810969331
+        }
+      ],
+      "seconds": 41.177282500000004
+    },
+    {
+      "label": "q8_0-0MiB-d0-b512-cpu36",
+      "kv": "q8_0",
+      "cache_mib": 0,
+      "draft": 0,
+      "batch": 512,
+      "pinned": false,
+      "cpu_experts": 36,
+      "vram_mib": 6548,
+      "timings": [
+        {
+          "cache_n": 0,
+          "prompt_n": 2657,
+          "prompt_ms": 20246.974,
+          "prompt_per_token_ms": 7.620238614979299,
+          "prompt_per_second": 131.22948644078863,
+          "predicted_n": 96,
+          "predicted_ms": 4516.232,
+          "predicted_per_token_ms": 47.53928421052632,
+          "predicted_per_second": 21.035234682363527
+        },
+        {
+          "cache_n": 0,
+          "prompt_n": 2666,
+          "prompt_ms": 14799.763,
+          "prompt_per_token_ms": 5.5512989497374345,
+          "prompt_per_second": 180.13801977774915,
+          "predicted_n": 96,
+          "predicted_ms": 4221.732,
+          "predicted_per_token_ms": 44.43928421052632,
+          "predicted_per_second": 22.502612671765995
+        }
+      ],
+      "seconds": 21.8923505
+    },
+    {
+      "label": "q8_0-0MiB-d2-b512-cpu38",
+      "kv": "q8_0",
+      "cache_mib": 0,
+      "draft": 2,
+      "batch": 512,
+      "pinned": false,
+      "cpu_experts": 38,
+      "vram_mib": 6380,
+      "timings": [
+        {
+          "cache_n": 0,
+          "prompt_n": 2657,
+          "prompt_ms": 19652.869,
+          "prompt_per_token_ms": 7.396638690252163,
+          "prompt_per_second": 135.1965456035961,
+          "predicted_n": 96,
+          "predicted_ms": 4236.45,
+          "predicted_per_token_ms": 44.594210526315784,
+          "predicted_per_second": 22.424435553352456,
+          "draft_n": 97,
+          "draft_n_accepted": 45
+        },
+        {
+          "cache_n": 0,
+          "prompt_n": 2666,
+          "prompt_ms": 14468.796,
+          "prompt_per_token_ms": 5.427155288822205,
+          "prompt_per_second": 184.25859345864023,
+          "predicted_n": 96,
+          "predicted_ms": 3672.933,
+          "predicted_per_token_ms": 38.662452631578944,
+          "predicted_per_second": 25.86488781581368,
+          "draft_n": 87,
+          "draft_n_accepted": 51
+        }
+      ],
+      "seconds": 21.015524
+    },
+    {
+      "label": "q8_0-0MiB-d0-b1024-cpu36",
+      "kv": "q8_0",
+      "cache_mib": 0,
+      "draft": 0,
+      "batch": 1024,
+      "pinned": false,
+      "cpu_experts": 36,
+      "vram_mib": 6668,
+      "timings": [
+        {
+          "cache_n": 0,
+          "prompt_n": 2657,
+          "prompt_ms": 13231.526,
+          "prompt_per_token_ms": 4.9798742943168985,
+          "prompt_per_second": 200.80828167514463,
+          "predicted_n": 96,
+          "predicted_ms": 4142.825,
+          "predicted_per_token_ms": 43.60868421052631,
+          "predicted_per_second": 22.931212397337568
+        },
+        {
+          "cache_n": 0,
+          "prompt_n": 2666,
+          "prompt_ms": 9009.969,
+          "prompt_per_token_ms": 3.379583270817704,
+          "prompt_per_second": 295.89446978119463,
+          "predicted_n": 96,
+          "predicted_ms": 4468.035,
+          "predicted_per_token_ms": 47.03194736842105,
+          "predicted_per_second": 21.262143201653522
+        }
+      ],
+      "seconds": 15.426177499999998
+    }
+  ],
+  "long_retrieval": {
+    "label": "q8_0-0MiB-d0-b1024-cpu36-long",
+    "kv": "q8_0",
+    "cache_mib": 0,
+    "draft": 0,
+    "batch": 1024,
+    "pinned": false,
+    "cpu_experts": 36,
+    "vram_mib": 6668,
+    "input_tokens": 73012,
+    "answer": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+    "retrieved": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 73012,
+      "prompt_ms": 237864.152,
+      "prompt_per_token_ms": 3.257877499589109,
+      "prompt_per_second": 306.9483122450498,
+      "predicted_n": 25,
+      "predicted_ms": 1505.22,
+      "predicted_per_token_ms": 62.7175,
+      "predicted_per_second": 15.944513094431379
+    },
+    "truncated": false
+  }
+}

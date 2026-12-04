@@ -1,0 +1,103 @@
+{
+  "method": "Same saved user text, each model native chat template, one uncached run per setup, temperature zero, up to 64 generated tokens, one GPU workload at a time",
+  "qwen4_config": "Native Windows llama.cpp b12973; Unsloth UD-Q4_K_M; Q8 KV, 1024 batch, 4 GPU expert layers, MTP off",
+  "qwen36_config": "Existing WSL llama.cpp b11515 96K service; locally composed Q4_K_M MTP weights, Q8 KV, 2048 batch, 3072 MiB expert cache, two MTP draft tokens",
+  "qwen4_mtp_config": "Same native Windows Qwen 4 profile with two MTP draft tokens",
+  "qwen4": {
+    "label": "qwen4",
+    "served_model": "qwen4-local",
+    "context": 98304,
+    "prompt_sha256": "fc00e70f6ce2a833e28a19fa2cc8725e1ac1317e5500f2939b1276fbf8b3357d",
+    "input_tokens": 73012,
+    "output": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+    "expected_codes": [
+      "ORCHID-7281",
+      "MAPLE-4196",
+      "SABLE-3572"
+    ],
+    "codes_found": [
+      "ORCHID-7281",
+      "MAPLE-4196",
+      "SABLE-3572"
+    ],
+    "exact_code_order": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 73012,
+      "prompt_ms": 230265.676,
+      "prompt_per_token_ms": 3.153805894921383,
+      "prompt_per_second": 317.0772182303019,
+      "predicted_n": 25,
+      "predicted_ms": 1630.809,
+      "predicted_per_token_ms": 67.950375,
+      "predicted_per_second": 14.716622240863277
+    },
+    "request_seconds": 231.9210000000894
+  },
+  "qwen36": {
+    "label": "qwen36",
+    "served_model": "qwen3.6:35b",
+    "context": 98304,
+    "prompt_sha256": "fc00e70f6ce2a833e28a19fa2cc8725e1ac1317e5500f2939b1276fbf8b3357d",
+    "input_tokens": 73000,
+    "output": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+    "expected_codes": [
+      "ORCHID-7281",
+      "MAPLE-4196",
+      "SABLE-3572"
+    ],
+    "codes_found": [
+      "ORCHID-7281",
+      "MAPLE-4196",
+      "SABLE-3572"
+    ],
+    "exact_code_order": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 73000,
+      "prompt_ms": 220195.846,
+      "prompt_per_token_ms": 3.0163814520547945,
+      "prompt_per_second": 331.5230569790131,
+      "predicted_n": 25,
+      "predicted_ms": 962.024,
+      "predicted_per_token_ms": 40.08433333333333,
+      "predicted_per_second": 24.947402559603503,
+      "draft_n": 18,
+      "draft_n_accepted": 15
+    },
+    "request_seconds": 221.187525708
+  },
+  "qwen4_mtp": {
+    "label": "qwen4-mtp",
+    "served_model": "qwen4-local",
+    "context": 98304,
+    "prompt_sha256": "fc00e70f6ce2a833e28a19fa2cc8725e1ac1317e5500f2939b1276fbf8b3357d",
+    "input_tokens": 73012,
+    "output": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+    "expected_codes": [
+      "ORCHID-7281",
+      "MAPLE-4196",
+      "SABLE-3572"
+    ],
+    "codes_found": [
+      "ORCHID-7281",
+      "MAPLE-4196",
+      "SABLE-3572"
+    ],
+    "exact_code_order": true,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 73012,
+      "prompt_ms": 308148.238,
+      "prompt_per_token_ms": 4.220514956445516,
+      "prompt_per_second": 236.9379116813253,
+      "predicted_n": 25,
+      "predicted_ms": 1015.787,
+      "predicted_per_token_ms": 42.32445833333333,
+      "predicted_per_second": 23.627000542436555,
+      "draft_n": 20,
+      "draft_n_accepted": 15
+    },
+    "request_seconds": 309.21899999980815
+  }
+}

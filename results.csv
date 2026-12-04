@@ -1,0 +1,4 @@
+setup,context,input_tokens,prefill_tokens_per_second,decode_tokens_per_second,request_seconds,codes_correct,codes_total
+qwen4-windows-mtp,98304,73012,236.9379,23.6270,309.2190,3,3
+qwen4-windows-no-mtp,98304,73012,317.0772,14.7166,231.9210,3,3
+qwen36-wsl-mtp,98304,73000,331.5231,24.9474,221.1875,3,3

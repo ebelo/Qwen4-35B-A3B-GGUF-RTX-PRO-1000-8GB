@@ -1,0 +1,6 @@
+/runtime/
+/weights/
+/run-*.json
+__pycache__/
+*.gguf
+*.zip
