@@ -6,7 +6,17 @@ Native Windows CUDA profiles for Qwen 4 at 98,304 context on an Intel Core Ultra
 
 Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights, prepare the model, and launch the Pi or Long Prompt MTP profile. **Running Strata does not require llama.cpp.**
 
-In the [matched IQ4_XS benchmark](BENCHMARKS.md#matched-strata-and-llamacpp-test), Strata completed the saved retrieval prompt in 99.9 seconds with the Pi profile and 78.3 seconds with the Long Prompt MTP profile. The Pi profile had higher tool-call success in the small trial.
+## Matched benchmark at 98,304 context
+
+Both engines ran natively on Windows on the same RTX PRO 1000 8 GB laptop, using the same UD-IQ4_XS source weights, `q4_0` KV, and a 73,012-token uncached retrieval prompt.
+
+| Profile | Prefill (tok/s) | Generation (tok/s) | Request time | Retrieval | Warm Pi success | Warm Pi exact output | Median warm Pi reply |
+|---|---:|---:|---:|---|---:|---:|---:|
+| **Strata Pi (default)** | 742.1 | 18.1 | 99.9 s | 3/3 in order | **3/3** | **2/3** | **0.90 s** |
+| **Strata Long Prompt MTP** | **948.1** | **20.7** | **78.3 s** | 3/3 in order | 2/3 | 1/3 | 5.17 s |
+| llama.cpp (drafting off) | 319.0 | 14.6 | 230.6 s | 3/3 in order | 2/3 | 1/3 | 1.06 s |
+
+Warm Pi used three trials per profile with a real file-read tool call. Success means Pi returned the correct code after a successful tool call. Exact output means it returned the code alone. The median covers successful final replies after the tool result. Reply lengths varied. See the [methodology](BENCHMARKS.md#matched-strata-and-llamacpp-test) and [per-trial data](benchmarks/strata-vs-llama-iq4-98k.json).
 
 ## Optional llama.cpp setup
 
