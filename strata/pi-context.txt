@@ -1,0 +1,350 @@
+Shipment 00000: 88 steel clips assigned to the Olten depot. Inspection status: completed.
+Shipment 00001: 351 fiber cables assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00002: 65 valve caps assigned to the Chur depot. Inspection status: completed.
+Shipment 00003: 485 valve caps assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00004: 579 fiber cables assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00005: 312 fiber cables assigned to the Thun depot. Inspection status: pending.
+Shipment 00006: 51 washers assigned to the Bern depot. Inspection status: completed.
+Shipment 00007: 453 valve caps assigned to the Olten depot. Inspection status: pending.
+Shipment 00008: 810 steel clips assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00009: 428 fiber cables assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00010: 442 valve caps assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00011: 808 cable trays assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00012: 630 fiber cables assigned to the Thun depot. Inspection status: completed.
+Shipment 00013: 519 washers assigned to the Thun depot. Inspection status: pending.
+Shipment 00014: 616 thermal labels assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00015: 739 thermal labels assigned to the Olten depot. Inspection status: pending.
+Shipment 00016: 960 valve caps assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00017: 954 washers assigned to the Zug depot. Inspection status: completed.
+Shipment 00018: 967 cable trays assigned to the Chur depot. Inspection status: completed.
+Shipment 00019: 74 valve caps assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00020: 699 cable trays assigned to the Olten depot. Inspection status: pending.
+Shipment 00021: 883 cable trays assigned to the Aarau depot. Inspection status: completed.
+Shipment 00022: 799 thermal labels assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00023: 513 washers assigned to the Chur depot. Inspection status: pending.
+Shipment 00024: 369 cable trays assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00025: 436 thermal labels assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00026: 112 valve caps assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00027: 969 washers assigned to the Basel depot. Inspection status: pending.
+Shipment 00028: 367 fiber cables assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00029: 202 steel clips assigned to the Thun depot. Inspection status: completed.
+Shipment 00030: 648 valve caps assigned to the Zurich depot. Inspection status: completed.
+Shipment 00031: 627 steel clips assigned to the Olten depot. Inspection status: completed.
+Shipment 00032: 282 steel clips assigned to the Bern depot. Inspection status: pending.
+Shipment 00033: 700 cable trays assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00034: 152 valve caps assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00035: 47 steel clips assigned to the Zurich depot. Inspection status: pending.
+Shipment 00036: 634 fiber cables assigned to the Thun depot. Inspection status: pending.
+Shipment 00037: 985 valve caps assigned to the Basel depot. Inspection status: completed.
+Shipment 00038: 251 cable trays assigned to the Thun depot. Inspection status: completed.
+Shipment 00039: 519 thermal labels assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00040: 51 thermal labels assigned to the Chur depot. Inspection status: completed.
+Shipment 00041: 469 washers assigned to the Zug depot. Inspection status: pending.
+Shipment 00042: 626 washers assigned to the Chur depot. Inspection status: pending.
+Shipment 00043: 195 steel clips assigned to the Basel depot. Inspection status: completed.
+Shipment 00044: 899 washers assigned to the Chur depot. Inspection status: pending.
+Shipment 00045: 968 washers assigned to the Zug depot. Inspection status: completed.
+Shipment 00046: 458 cable trays assigned to the Zurich depot. Inspection status: completed.
+Shipment 00047: 959 cable trays assigned to the Olten depot. Inspection status: completed.
+Shipment 00048: 542 valve caps assigned to the Chur depot. Inspection status: pending.
+Shipment 00049: 215 thermal labels assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00050: 947 steel clips assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00051: 914 cable trays assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00052: 696 washers assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00053: 864 valve caps assigned to the Thun depot. Inspection status: completed.
+Shipment 00054: 139 cable trays assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00055: 957 steel clips assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00056: 447 valve caps assigned to the Basel depot. Inspection status: completed.
+Shipment 00057: 897 valve caps assigned to the Basel depot. Inspection status: pending.
+Shipment 00058: 558 steel clips assigned to the Zurich depot. Inspection status: completed.
+Shipment 00059: 714 steel clips assigned to the Zurich depot. Inspection status: completed.
+Shipment 00060: 84 cable trays assigned to the Zurich depot. Inspection status: pending.
+Shipment 00061: 106 valve caps assigned to the Basel depot. Inspection status: completed.
+Shipment 00062: 360 thermal labels assigned to the Aarau depot. Inspection status: pending.
+Shipment 00063: 387 valve caps assigned to the Basel depot. Inspection status: pending.
+Shipment 00064: 588 cable trays assigned to the Bern depot. Inspection status: pending.
+Shipment 00065: 319 thermal labels assigned to the Zurich depot. Inspection status: completed.
+Shipment 00066: 745 thermal labels assigned to the Basel depot. Inspection status: pending.
+Shipment 00067: 677 valve caps assigned to the Bern depot. Inspection status: completed.
+Shipment 00068: 754 valve caps assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00069: 31 valve caps assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00070: 965 washers assigned to the Olten depot. Inspection status: completed.
+Shipment 00071: 614 washers assigned to the Bern depot. Inspection status: pending.
+Shipment 00072: 234 cable trays assigned to the Thun depot. Inspection status: pending.
+Shipment 00073: 516 cable trays assigned to the Chur depot. Inspection status: completed.
+Shipment 00074: 649 valve caps assigned to the Olten depot. Inspection status: pending.
+Shipment 00075: 64 washers assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00076: 937 cable trays assigned to the Aarau depot. Inspection status: completed.
+Shipment 00077: 934 steel clips assigned to the Aarau depot. Inspection status: pending.
+Shipment 00078: 126 thermal labels assigned to the Zug depot. Inspection status: completed.
+Shipment 00079: 947 thermal labels assigned to the Olten depot. Inspection status: completed.
+Shipment 00080: 836 cable trays assigned to the Bern depot. Inspection status: completed.
+Shipment 00081: 986 valve caps assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00082: 53 washers assigned to the Zurich depot. Inspection status: pending.
+Shipment 00083: 360 fiber cables assigned to the Zug depot. Inspection status: completed.
+Shipment 00084: 721 valve caps assigned to the Aarau depot. Inspection status: completed.
+Shipment 00085: 516 cable trays assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00086: 955 fiber cables assigned to the Bern depot. Inspection status: pending.
+Shipment 00087: 422 cable trays assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00088: 464 thermal labels assigned to the Thun depot. Inspection status: pending.
+Shipment 00089: 980 steel clips assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00090: 792 washers assigned to the Basel depot. Inspection status: pending.
+Shipment 00091: 102 steel clips assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00092: 253 cable trays assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00093: 823 valve caps assigned to the Thun depot. Inspection status: completed.
+Shipment 00094: 29 washers assigned to the Zug depot. Inspection status: pending.
+Shipment 00095: 404 valve caps assigned to the Chur depot. Inspection status: completed.
+Shipment 00096: 141 steel clips assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00097: 727 thermal labels assigned to the Aarau depot. Inspection status: completed.
+Shipment 00098: 558 washers assigned to the Basel depot. Inspection status: pending.
+Shipment 00099: 234 washers assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00100: 637 washers assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00101: 593 steel clips assigned to the Chur depot. Inspection status: completed.
+Shipment 00102: 805 steel clips assigned to the Bern depot. Inspection status: pending.
+Shipment 00103: 356 washers assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00104: 386 cable trays assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00105: 434 fiber cables assigned to the Chur depot. Inspection status: completed.
+Shipment 00106: 745 thermal labels assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00107: 848 valve caps assigned to the Aarau depot. Inspection status: completed.
+Shipment 00108: 643 steel clips assigned to the Basel depot. Inspection status: pending.
+Shipment 00109: 809 valve caps assigned to the Thun depot. Inspection status: pending.
+Shipment 00110: 580 cable trays assigned to the Aarau depot. Inspection status: pending.
+Shipment 00111: 844 fiber cables assigned to the Chur depot. Inspection status: completed.
+Shipment 00112: 676 thermal labels assigned to the Thun depot. Inspection status: completed.
+Shipment 00113: 439 cable trays assigned to the Thun depot. Inspection status: pending.
+Shipment 00114: 469 cable trays assigned to the Bern depot. Inspection status: pending.
+Shipment 00115: 508 cable trays assigned to the Zurich depot. Inspection status: pending.
+Shipment 00116: 703 thermal labels assigned to the Thun depot. Inspection status: completed.
+Shipment 00117: 709 steel clips assigned to the Thun depot. Inspection status: pending.
+Shipment 00118: 495 cable trays assigned to the Thun depot. Inspection status: pending.
+Shipment 00119: 295 valve caps assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00120: 973 fiber cables assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00121: 951 thermal labels assigned to the Basel depot. Inspection status: pending.
+Shipment 00122: 939 valve caps assigned to the Olten depot. Inspection status: completed.
+Shipment 00123: 461 thermal labels assigned to the Thun depot. Inspection status: completed.
+Shipment 00124: 835 washers assigned to the Chur depot. Inspection status: completed.
+Shipment 00125: 126 washers assigned to the Bern depot. Inspection status: pending.
+Shipment 00126: 445 valve caps assigned to the Olten depot. Inspection status: completed.
+Shipment 00127: 147 fiber cables assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00128: 620 valve caps assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00129: 198 steel clips assigned to the Thun depot. Inspection status: pending.
+Shipment 00130: 166 washers assigned to the Thun depot. Inspection status: pending.
+Shipment 00131: 530 washers assigned to the Olten depot. Inspection status: completed.
+Shipment 00132: 115 fiber cables assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00133: 595 valve caps assigned to the Zug depot. Inspection status: completed.
+Shipment 00134: 226 fiber cables assigned to the Chur depot. Inspection status: pending.
+Shipment 00135: 163 washers assigned to the Olten depot. Inspection status: completed.
+Shipment 00136: 868 valve caps assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00137: 668 washers assigned to the Bern depot. Inspection status: completed.
+Shipment 00138: 294 steel clips assigned to the Zurich depot. Inspection status: completed.
+Shipment 00139: 786 fiber cables assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00140: 300 washers assigned to the Basel depot. Inspection status: completed.
+Shipment 00141: 512 cable trays assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00142: 614 washers assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00143: 884 washers assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00144: 456 steel clips assigned to the Thun depot. Inspection status: pending.
+Shipment 00145: 772 cable trays assigned to the Bern depot. Inspection status: pending.
+Shipment 00146: 434 valve caps assigned to the Olten depot. Inspection status: pending.
+Shipment 00147: 832 fiber cables assigned to the Bern depot. Inspection status: pending.
+Shipment 00148: 541 cable trays assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00149: 67 steel clips assigned to the Zurich depot. Inspection status: pending.
+Shipment 00150: 724 valve caps assigned to the Bern depot. Inspection status: completed.
+Shipment 00151: 860 valve caps assigned to the Aarau depot. Inspection status: completed.
+Shipment 00152: 168 cable trays assigned to the Basel depot. Inspection status: pending.
+Shipment 00153: 645 valve caps assigned to the Zurich depot. Inspection status: completed.
+Shipment 00154: 339 steel clips assigned to the Zug depot. Inspection status: completed.
+Shipment 00155: 247 valve caps assigned to the Bern depot. Inspection status: completed.
+Shipment 00156: 695 cable trays assigned to the Zurich depot. Inspection status: completed.
+Shipment 00157: 986 cable trays assigned to the Zug depot. Inspection status: pending.
+Shipment 00158: 932 valve caps assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00159: 252 thermal labels assigned to the Olten depot. Inspection status: pending.
+Shipment 00160: 155 steel clips assigned to the Chur depot. Inspection status: completed.
+Shipment 00161: 856 fiber cables assigned to the Bern depot. Inspection status: pending.
+Shipment 00162: 684 fiber cables assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00163: 470 valve caps assigned to the Olten depot. Inspection status: completed.
+Shipment 00164: 742 fiber cables assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00165: 222 fiber cables assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00166: 899 thermal labels assigned to the Basel depot. Inspection status: completed.
+Shipment 00167: 939 cable trays assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00168: 484 steel clips assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00169: 626 thermal labels assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00170: 153 steel clips assigned to the Basel depot. Inspection status: pending.
+Shipment 00171: 978 thermal labels assigned to the Zurich depot. Inspection status: completed.
+Shipment 00172: 90 thermal labels assigned to the Basel depot. Inspection status: completed.
+Shipment 00173: 259 valve caps assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00174: 881 thermal labels assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00175: 101 fiber cables assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00176: 593 fiber cables assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00177: 708 washers assigned to the Chur depot. Inspection status: completed.
+Shipment 00178: 413 thermal labels assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00179: 325 steel clips assigned to the Chur depot. Inspection status: completed.
+Shipment 00180: 471 valve caps assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00181: 912 washers assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00182: 550 steel clips assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00183: 985 valve caps assigned to the Aarau depot. Inspection status: pending.
+Shipment 00184: 257 fiber cables assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00185: 777 cable trays assigned to the Olten depot. Inspection status: pending.
+Shipment 00186: 510 cable trays assigned to the Zug depot. Inspection status: completed.
+Shipment 00187: 121 cable trays assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00188: 299 fiber cables assigned to the Olten depot. Inspection status: completed.
+Shipment 00189: 504 washers assigned to the Olten depot. Inspection status: pending.
+Shipment 00190: 401 cable trays assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00191: 432 valve caps assigned to the Zurich depot. Inspection status: completed.
+Shipment 00192: 725 washers assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00193: 700 valve caps assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00194: 167 cable trays assigned to the Basel depot. Inspection status: pending.
+Shipment 00195: 956 valve caps assigned to the Thun depot. Inspection status: completed.
+Shipment 00196: 315 cable trays assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00197: 195 fiber cables assigned to the Zug depot. Inspection status: pending.
+Shipment 00198: 606 steel clips assigned to the Basel depot. Inspection status: completed.
+Shipment 00199: 507 valve caps assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00200: 825 washers assigned to the Aarau depot. Inspection status: pending.
+Shipment 00201: 98 thermal labels assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00202: 202 cable trays assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00203: 104 steel clips assigned to the Zug depot. Inspection status: pending.
+Shipment 00204: 905 thermal labels assigned to the Olten depot. Inspection status: completed.
+Shipment 00205: 969 valve caps assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00206: 832 thermal labels assigned to the Olten depot. Inspection status: pending.
+Shipment 00207: 702 steel clips assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00208: 269 steel clips assigned to the Zug depot. Inspection status: pending.
+Shipment 00209: 688 washers assigned to the Zug depot. Inspection status: completed.
+Shipment 00210: 753 steel clips assigned to the Bern depot. Inspection status: completed.
+Shipment 00211: 791 fiber cables assigned to the Bern depot. Inspection status: completed.
+Shipment 00212: 311 fiber cables assigned to the Chur depot. Inspection status: completed.
+Shipment 00213: 280 thermal labels assigned to the Olten depot. Inspection status: pending.
+Shipment 00214: 912 valve caps assigned to the Aarau depot. Inspection status: pending.
+Shipment 00215: 671 cable trays assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00216: 714 fiber cables assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00217: 863 valve caps assigned to the Zug depot. Inspection status: pending.
+Shipment 00218: 497 thermal labels assigned to the Bern depot. Inspection status: completed.
+Shipment 00219: 266 cable trays assigned to the Bern depot. Inspection status: pending.
+Shipment 00220: 206 washers assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00221: 50 thermal labels assigned to the Zurich depot. Inspection status: completed.
+Shipment 00222: 703 thermal labels assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00223: 66 washers assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00224: 410 fiber cables assigned to the Aarau depot. Inspection status: pending.
+Shipment 00225: 268 cable trays assigned to the Zurich depot. Inspection status: completed.
+Shipment 00226: 721 valve caps assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00227: 348 thermal labels assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00228: 241 steel clips assigned to the Basel depot. Inspection status: pending.
+Shipment 00229: 113 thermal labels assigned to the Bern depot. Inspection status: completed.
+Shipment 00230: 257 thermal labels assigned to the Aarau depot. Inspection status: pending.
+Shipment 00231: 369 fiber cables assigned to the Basel depot. Inspection status: pending.
+Shipment 00232: 782 thermal labels assigned to the Chur depot. Inspection status: pending.
+Shipment 00233: 981 valve caps assigned to the Thun depot. Inspection status: completed.
+Shipment 00234: 548 thermal labels assigned to the Zurich depot. Inspection status: pending.
+Shipment 00235: 750 fiber cables assigned to the Bern depot. Inspection status: completed.
+Shipment 00236: 372 washers assigned to the Bern depot. Inspection status: completed.
+Shipment 00237: 460 steel clips assigned to the Bern depot. Inspection status: pending.
+Shipment 00238: 346 washers assigned to the Olten depot. Inspection status: completed.
+Shipment 00239: 222 steel clips assigned to the Zug depot. Inspection status: pending.
+Shipment 00240: 917 valve caps assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00241: 752 thermal labels assigned to the Aarau depot. Inspection status: pending.
+Shipment 00242: 775 washers assigned to the Chur depot. Inspection status: pending.
+Shipment 00243: 536 steel clips assigned to the Zug depot. Inspection status: pending.
+Shipment 00244: 118 washers assigned to the Bern depot. Inspection status: completed.
+Shipment 00245: 533 fiber cables assigned to the Bern depot. Inspection status: completed.
+Shipment 00246: 276 valve caps assigned to the Bern depot. Inspection status: pending.
+Shipment 00247: 418 valve caps assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00248: 954 thermal labels assigned to the Thun depot. Inspection status: completed.
+Shipment 00249: 644 cable trays assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00250: 208 thermal labels assigned to the Aarau depot. Inspection status: pending.
+Shipment 00251: 93 washers assigned to the Bern depot. Inspection status: pending.
+Shipment 00252: 827 steel clips assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00253: 89 thermal labels assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00254: 293 valve caps assigned to the Aarau depot. Inspection status: pending.
+Shipment 00255: 802 cable trays assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00256: 523 steel clips assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00257: 533 steel clips assigned to the Chur depot. Inspection status: pending.
+Shipment 00258: 685 valve caps assigned to the Basel depot. Inspection status: completed.
+Shipment 00259: 371 valve caps assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00260: 99 fiber cables assigned to the Zug depot. Inspection status: pending.
+Shipment 00261: 854 valve caps assigned to the Zurich depot. Inspection status: completed.
+Warehouse audit record: the primary verification code is ORCHID-7281.
+Shipment 00262: 797 washers assigned to the Zug depot. Inspection status: completed.
+Shipment 00263: 272 washers assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00264: 47 steel clips assigned to the Basel depot. Inspection status: pending.
+Shipment 00265: 806 fiber cables assigned to the Aarau depot. Inspection status: completed.
+Shipment 00266: 631 cable trays assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00267: 730 fiber cables assigned to the Olten depot. Inspection status: pending.
+Shipment 00268: 779 valve caps assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00269: 199 fiber cables assigned to the Zug depot. Inspection status: pending.
+Shipment 00270: 326 steel clips assigned to the Bern depot. Inspection status: completed.
+Shipment 00271: 433 washers assigned to the Aarau depot. Inspection status: completed.
+Shipment 00272: 464 cable trays assigned to the Zug depot. Inspection status: pending.
+Shipment 00273: 37 cable trays assigned to the Thun depot. Inspection status: pending.
+Shipment 00274: 748 thermal labels assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00275: 569 fiber cables assigned to the Thun depot. Inspection status: pending.
+Shipment 00276: 832 cable trays assigned to the Chur depot. Inspection status: pending.
+Shipment 00277: 870 washers assigned to the Zug depot. Inspection status: pending.
+Shipment 00278: 685 valve caps assigned to the Zurich depot. Inspection status: pending.
+Shipment 00279: 77 steel clips assigned to the Bern depot. Inspection status: pending.
+Shipment 00280: 94 fiber cables assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00281: 493 fiber cables assigned to the Chur depot. Inspection status: completed.
+Shipment 00282: 190 cable trays assigned to the Olten depot. Inspection status: pending.
+Shipment 00283: 142 thermal labels assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00284: 321 steel clips assigned to the Olten depot. Inspection status: completed.
+Shipment 00285: 39 fiber cables assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00286: 766 thermal labels assigned to the Zug depot. Inspection status: pending.
+Shipment 00287: 478 steel clips assigned to the Aarau depot. Inspection status: completed.
+Shipment 00288: 838 washers assigned to the Chur depot. Inspection status: completed.
+Shipment 00289: 302 washers assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00290: 772 thermal labels assigned to the Bern depot. Inspection status: pending.
+Shipment 00291: 145 fiber cables assigned to the Olten depot. Inspection status: pending.
+Shipment 00292: 711 steel clips assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00293: 394 steel clips assigned to the Thun depot. Inspection status: rescheduled.
+Shipment 00294: 311 steel clips assigned to the Basel depot. Inspection status: completed.
+Shipment 00295: 166 steel clips assigned to the Zurich depot. Inspection status: completed.
+Shipment 00296: 851 washers assigned to the Thun depot. Inspection status: completed.
+Shipment 00297: 570 cable trays assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00298: 83 valve caps assigned to the Zug depot. Inspection status: rescheduled.
+Shipment 00299: 788 washers assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00300: 907 steel clips assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00301: 903 thermal labels assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00302: 230 valve caps assigned to the Thun depot. Inspection status: completed.
+Shipment 00303: 867 thermal labels assigned to the Chur depot. Inspection status: rescheduled.
+Shipment 00304: 97 fiber cables assigned to the Thun depot. Inspection status: pending.
+Shipment 00305: 898 fiber cables assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00306: 767 washers assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00307: 382 steel clips assigned to the Olten depot. Inspection status: pending.
+Shipment 00308: 858 cable trays assigned to the Zug depot. Inspection status: pending.
+Shipment 00309: 177 thermal labels assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00310: 741 steel clips assigned to the Basel depot. Inspection status: pending.
+Shipment 00311: 364 valve caps assigned to the Zurich depot. Inspection status: pending.
+Shipment 00312: 428 steel clips assigned to the Zurich depot. Inspection status: pending.
+Shipment 00313: 27 valve caps assigned to the Zurich depot. Inspection status: completed.
+Shipment 00314: 20 washers assigned to the Zurich depot. Inspection status: pending.
+Shipment 00315: 706 thermal labels assigned to the Thun depot. Inspection status: completed.
+Shipment 00316: 976 thermal labels assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00317: 384 steel clips assigned to the Basel depot. Inspection status: completed.
+Shipment 00318: 118 cable trays assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00319: 687 washers assigned to the Thun depot. Inspection status: pending.
+Shipment 00320: 165 steel clips assigned to the Bern depot. Inspection status: pending.
+Shipment 00321: 408 washers assigned to the Bern depot. Inspection status: pending.
+Shipment 00322: 587 cable trays assigned to the Zurich depot. Inspection status: completed.
+Shipment 00323: 361 thermal labels assigned to the Aarau depot. Inspection status: pending.
+Shipment 00324: 291 valve caps assigned to the Bern depot. Inspection status: completed.
+Shipment 00325: 196 valve caps assigned to the Basel depot. Inspection status: rescheduled.
+Shipment 00326: 78 fiber cables assigned to the Bern depot. Inspection status: pending.
+Shipment 00327: 853 steel clips assigned to the Zug depot. Inspection status: completed.
+Shipment 00328: 323 steel clips assigned to the Zurich depot. Inspection status: completed.
+Shipment 00329: 828 fiber cables assigned to the Zug depot. Inspection status: pending.
+Shipment 00330: 592 cable trays assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00331: 869 fiber cables assigned to the Olten depot. Inspection status: completed.
+Shipment 00332: 566 washers assigned to the Aarau depot. Inspection status: rescheduled.
+Shipment 00333: 818 steel clips assigned to the Basel depot. Inspection status: completed.
+Shipment 00334: 71 valve caps assigned to the Chur depot. Inspection status: completed.
+Shipment 00335: 179 valve caps assigned to the Olten depot. Inspection status: rescheduled.
+Shipment 00336: 396 valve caps assigned to the Zurich depot. Inspection status: pending.
+Shipment 00337: 625 washers assigned to the Basel depot. Inspection status: pending.
+Shipment 00338: 951 valve caps assigned to the Thun depot. Inspection status: pending.
+Shipment 00339: 761 thermal labels assigned to the Olten depot. Inspection status: completed.
+Shipment 00340: 151 fiber cables assigned to the Thun depot. Inspection status: completed.
+Shipment 00341: 167 valve caps assigned to the Zurich depot. Inspection status: rescheduled.
+Shipment 00342: 963 valve caps assigned to the Bern depot. Inspection status: rescheduled.
+Shipment 00343: 55 steel clips assigned to the Thun depot. Inspection status: completed.
+Shipment 00344: 74 thermal labels assigned to the Zug depot. Inspection status: pending.
+Shipment 00345: 826 valve caps assigned to the Basel depot. Inspection status: pending.
+Shipment 00346: 658 fiber cables assigned to the Aarau depot. Inspection status: pending.
+Shipment 00347: 810 steel clips assigned to the Zurich depot. Inspection status: pending.
+Shipment 00348: 514 fiber cables assigned to the Olten depot. Inspection status: completed.

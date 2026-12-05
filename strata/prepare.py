@@ -1,0 +1,67 @@
+"""Prepare the verified Unsloth IQ4_XS shards with Strata v0.2.26 tools."""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, default=Path(__file__).parent / ".data")
+    args = parser.parse_args()
+    root = args.data_dir.resolve()
+    terminal = root / "source" / "terminal"
+    sys.path.insert(0, str(terminal))
+    from strata_control import qwen4_family
+
+    weights = root / "weights"
+    names = [f"Qwen4-35B-A3B-UD-IQ4_XS-0000{i}-of-00002.gguf" for i in (1, 2)]
+    first, second = [weights / name for name in names]
+    engine = root / "runtime" / "strata.exe"
+    for file in (first, second, engine):
+        if not file.is_file():
+            parser.error(f"Missing {file}")
+    trunk = root / "trunk-iq4-xs.gguf"
+    pack = root / "pack-iq4-xs"
+    profile = root / "expert-profile.bin"
+    draft = root / "mtp-iq4-xs"
+
+    def tool(script, *arguments):
+        subprocess.run([sys.executable, str(terminal / "tools" / script),
+                        *map(str, arguments)], check=True)
+
+    if not trunk.exists():
+        temporary = root / "trunk-building.gguf"
+        tool("qwen4_split_gguf.py", "--gguf", first, "--out", temporary)
+        temporary.replace(trunk)
+    if not (pack / "native_experts.txt").exists() or not (pack / "tokenizer/vocab.json").exists():
+        tool("iq_pack.py", "--gguf", trunk, "--out", pack, "--compat-bf16")
+    qwen4_family.write_uniform_profile(profile)
+    native_args = qwen4_family.gguf_engine_args(
+        trunk, second, pack=pack, profile=profile, ctx=98304, kv="q4_0",
+        vram_gb=8151 / 1024, ram_gb=63.4, backend="cuda",
+    )
+    if native_args[native_args.index("--kv") + 1] != "q4_0":
+        raise RuntimeError("Requested q4_0 KV was not selected")
+    base = {
+        "exe": str(engine), "args": native_args, "cwd": str(terminal),
+        "tokenizer": str(pack / "tokenizer"), "model_name": "qwen4-local",
+        "arch": "qwen4exp_q4_lite", "drafting": "off", "thinking": "off",
+        "effort": "off", "host": "127.0.0.1", "port": 18094,
+        "lib_dirs": [str(engine.parent)],
+    }
+    (root / "pi.json").write_text(json.dumps(
+        dict(base, log=str(root / "pi-engine.log")), indent=2), encoding="utf-8")
+    if not (draft / "dense.txt").exists() or not (draft / "experts.txt").exists():
+        tool("qwen4_mtp_rt.py", "--gguf", first, "--out", draft, "--experts", "native")
+    mtp_args = native_args.copy()
+    mtp_args[mtp_args.index("--prefill") + 1] = "2048"
+    mtp = dict(base, args=mtp_args, model_name=qwen4_family.model_key("UD-IQ4_XS"),
+               aliases=["qwen4-local"], qwen4_mtp=str(draft), qwen4_mtp_mode="on",
+               qwen4_mtp_spec=2, log=str(root / "mtp-engine.log"))
+    (root / "long-prompt-mtp.json").write_text(json.dumps(mtp, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

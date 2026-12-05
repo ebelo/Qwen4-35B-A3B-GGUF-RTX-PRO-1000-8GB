@@ -4,3 +4,9 @@
 __pycache__/
 *.gguf
 *.zip
+/strata/.data/
+/strata/retrieval-*.json
+/strata/pi-*.json
+/strata/pi-*.jsonl
+/strata/pi-agent/*.json
+!/strata/pi-agent/models.json

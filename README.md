@@ -4,6 +4,8 @@ Native Windows CUDA llama.cpp profile and measured 98,304-token context recipe f
 
 ## Quick start
 
+For the faster measured Windows backend with the same 98,304 context target, see the [Strata q4-lite setup](strata/README.md) and the [matched IQ4_XS results](BENCHMARKS.md#matched-strata-and-llamacpp-test). The Strata Pi profile completed the saved retrieval prompt in 99.9 seconds versus 230.6 seconds on matched llama.cpp. The alternate Strata MTP profile completed it in 78.3 seconds and had lower tool-call success in the small Pi trial.
+
 1. Download the two Windows x64 CUDA 12.4 archives from [llama.cpp b12973](https://github.com/ggml-org/llama.cpp/releases/tag/b12973) and extract both into `runtime/`. The driver used for testing was NVIDIA 597.13.
 2. Download the two `UD-Q4_K_M` GGUF shards from [Unsloth’s Qwen 4 GGUF repository](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q4_K_M) into `weights/`. Verify the archives and shards against [profile.json](profile.json).
 3. From PowerShell in this repo, run:
