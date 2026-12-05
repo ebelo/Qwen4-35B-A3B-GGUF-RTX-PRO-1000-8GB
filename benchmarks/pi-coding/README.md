@@ -1,0 +1,32 @@
+# Reproduce the real Pi coding benchmark
+
+The task uses a historical ReAct scoring regression in [Local Agent Bench](https://github.com/ebelo/local-agent-bench). The [fixture script](setup.sh) checks out the parent of the [upstream fix](https://github.com/ebelo/local-agent-bench/commit/9c1c65003972dd4e3f01dd356156d7ac8d2d7904), adds the regression test and a test command, and verifies that it recreates the measured fixture commit `2d297096700d3c0e09951b12d5b4d30f2cc3ac6a`. The production fix stays outside the trial checkout.
+
+The [exact prompt](prompt.txt) is sent as one user message. The runner uses Pi with the read, edit, and bash tools, thinking off, and a fresh session each time. The local bridge sets temperature to zero and requests seed 42. It forwards requests from WSL loopback port 18111 to the Windows Strata API on loopback.
+
+## Run
+
+Use the [Windows Strata setup](../../strata/README.md) and a WSL shell with Git, Python 3.11 or newer, pytest, Pi on PATH, and Windows interop enabled. From the repository root in WSL:
+
+```bash
+cd benchmarks/pi-coding
+bash setup.sh
+```
+
+The expected baseline is one failing regression test and four passing focused tests. With the Windows Pi profile listening on port 18094, run:
+
+```bash
+python3 run.py pi-1
+python3 run.py pi-2
+```
+
+Stop the first server and start the Windows launcher with `-Profile LongPromptMtp`. Wait for the server to report that it is ready:
+
+```bash
+python3 run.py mtp-1
+python3 run.py mtp-2
+```
+
+Run one model server and one trial at a time. Set `PI_BIN` if Pi lives outside PATH or `BENCH_PORT` if the Windows server uses a different port. Use a new label for each rerun. The runner creates a separate shallow checkout per trial under `runs/` and saves the Pi JSONL events, patch, independent pytest output, and trial summary there.
+
+Time to pass is measured at the first successful `bash check-bug.sh` tool result. It excludes server startup and independent verification. Each patch is independently checked with the full pytest suite and the [pre-tool invariant](check-invariant.py). The initial expected test failure is counted separately from other tool errors. Cache reuse is the sum of Pi's cached input tokens divided by the sum of cached and newly processed input tokens. See the [published per-trial results](../strata-pi-coding.json).

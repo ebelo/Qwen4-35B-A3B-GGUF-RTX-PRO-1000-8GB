@@ -32,7 +32,7 @@ Pi fixed a historical Local Agent Bench regression where a plain final answer wa
 | Cached input tokens across both runs | 58,789 | 70,881 |
 | Cache reads as a share of input tokens | 83.2% | 85.5% |
 
-The two unexpected errors were `grep` commands that found no matches. The expected initial failing test in each session is counted separately. On this one bug, the profiles took about the same time to pass. MTP reused a larger share of input tokens without reducing time to a passing test. [Raw per-trial results and cache counts](benchmarks/strata-pi-coding.json)
+The two unexpected errors were `grep` commands that found no matches. The expected initial failing test in each session is counted separately. On this one bug, the profiles took about the same time to pass. MTP reused a larger share of input tokens without reducing time to a passing test. [Reproduction instructions and exact prompt](benchmarks/pi-coding/README.md) · [Raw per-trial results and cache counts](benchmarks/strata-pi-coding.json)
 
 ## Optional llama.cpp setup
 
@@ -46,6 +46,6 @@ Use the [llama.cpp setup](LLAMACPP.md) to run the original Q4_K_M profile or fol
 | Qwen 4 Windows, MTP off | 73,012 | 317.1 | 14.7 | 231.9 s | 3/3 in order |
 | Qwen 3.6 existing WSL 96K, MTP on | 73,000 | 331.5 | 24.9 | 221.2 s | 3/3 in order |
 
-On this one uncached prompt, MTP raised Qwen 4's decode rate by about 61% and increased total request time by 77 seconds. A separate Pi smoke test exercised one tool call and showed 966 cached tokens on the follow-up. The warm-cache MTP speedup remains unmeasured. See [benchmark methodology](BENCHMARKS.md), [raw results](benchmarks/comparison-98k.json), and [Pi setup](pi/README.md).
+On this one uncached prompt, MTP raised Qwen 4's decode rate by about 61% and increased total request time by 77 seconds. A separate Pi smoke test exercised one tool call and showed 966 cached tokens on the follow-up. The effect of MTP on warm-cache speed in this earlier llama.cpp profile remains unmeasured. See [benchmark methodology](BENCHMARKS.md), [raw results](benchmarks/comparison-98k.json), and [Pi setup](pi/README.md).
 
 Related laptop profiles are available for [Qwen 3.6](https://github.com/ebelo/Qwen3.6-35B-A3B-GGUF-RTX-PRO-1000-8GB), [LFM2.5](https://github.com/ebelo/LFM2.5-24B-A2B-GGUF-RTX-PRO-1000-8GB), and [Gemma 4](https://github.com/ebelo/Gemma-4-26B-A4B-GGUF-RTX-PRO-1000-8GB).

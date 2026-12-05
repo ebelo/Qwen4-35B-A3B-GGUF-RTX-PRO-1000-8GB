@@ -10,3 +10,7 @@ __pycache__/
 /strata/pi-*.jsonl
 /strata/pi-agent/*.json
 !/strata/pi-agent/models.json
+/benchmarks/pi-coding/fixture/
+/benchmarks/pi-coding/runs/
+/benchmarks/pi-coding/pi-agent/*
+!/benchmarks/pi-coding/pi-agent/models.json
