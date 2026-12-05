@@ -1,0 +1,171 @@
+{
+  "task": "Fix historical Local Agent Bench ReAct regression accepting a plain final answer after successful tool use",
+  "upstream_base": "cdb7aa12762d03e6470023f0bf53b5100cf8d892",
+  "shared_fixture_commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+  "method": "Two fresh Pi sessions per profile, same prompt, fixture commit and tools, thinking off, temperature set to zero, seed 42 requested. Existing Pi profile then MTP on separate port, one engine at a time. Timing excludes model startup and separate verification. Intentional initial failing checks are reported separately.",
+  "trials": [
+    {
+      "label": "pi-1",
+      "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+      "thinking": "off",
+      "temperature": 0,
+      "seed": 42,
+      "first_agent_pass_s": 30.82225656299852,
+      "session_s": 35.84084231300221,
+      "timed_out": false,
+      "verified": true,
+      "pytest": "...................................                                      [100%]\n35 passed in 0.34s",
+      "files_changed": [
+        "local_agent_bench/react.py"
+      ],
+      "tool_calls": 7,
+      "tool_errors": [],
+      "failed_test_commands": 1,
+      "raw_tool_syntax_turns": 0,
+      "assistant_turns": 8,
+      "cache_read_tokens": 26034,
+      "new_input_tokens": 5879,
+      "cache_fraction": 0.8157804029705763,
+      "cache_by_turn": [
+        0,
+        1384,
+        1762,
+        2451,
+        3542,
+        4238,
+        6300,
+        6357
+      ],
+      "final_text": "Fixed. The bug was in `local_agent_bench/react.py` at line 78-82. The code was marking any plain-text response as `INVALID_TOOL_SYNTAX` regardless of whether tools had been called.\n\nThe fix checks if any tool calls have been made (`if calls:`). After a successful tool observation, plain-text responses are now treated as final answers. Before any tool calls, plain-text responses remain invalid syntax as required.\n\nAll tests now pass.",
+      "before_any_tool_invariant": "PASS"
+    },
+    {
+      "label": "pi-2",
+      "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+      "thinking": "off",
+      "temperature": 0,
+      "seed": 42,
+      "first_agent_pass_s": 36.38463135200436,
+      "session_s": 46.41370628400182,
+      "timed_out": false,
+      "verified": true,
+      "pytest": "...................................                                      [100%]\n35 passed in 0.43s",
+      "files_changed": [
+        "local_agent_bench/react.py"
+      ],
+      "tool_calls": 8,
+      "tool_errors": [],
+      "failed_test_commands": 1,
+      "raw_tool_syntax_turns": 0,
+      "assistant_turns": 9,
+      "cache_read_tokens": 32755,
+      "new_input_tokens": 5994,
+      "cache_fraction": 0.8453121370874087,
+      "cache_by_turn": [
+        0,
+        1384,
+        1762,
+        2451,
+        3542,
+        4238,
+        6023,
+        6649,
+        6706
+      ],
+      "final_text": "Fixed the bug. The issue was in `local_agent_bench/react.py` at line 76.\n\n**Root cause:** When the ReAct runner encountered a plain-text response (no \"Final Answer:\" prefix and no valid Action syntax), it unconditionally marked it as `invalid_tool_syntax = True`, regardless of whether a tool had already been successfully called.\n\n**The fix:** I added a `tool_observed` flag that tracks whether any tool call has completed successfully. Now, when parsing fails:\n- If no tool has been observed yet → mark as invalid syntax (correct behavior)\n- If a tool has already been observed → treat the plain text as a valid final answer\n\nThis allows the model to provide a natural language answer after receiving tool observations, while still catching invalid syntax when the model responds with plain text before attempting any tool calls.\n\n**Test result:** All 5 tests now pass, including `test_plain_answer_after_tool_observation_is_scored` which was previously failing.",
+      "before_any_tool_invariant": "PASS"
+    },
+    {
+      "label": "mtp-1",
+      "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+      "thinking": "off",
+      "temperature": 0,
+      "seed": 42,
+      "first_agent_pass_s": 33.14720544499869,
+      "session_s": 39.16628397000022,
+      "timed_out": false,
+      "verified": true,
+      "pytest": "...................................                                      [100%]\n35 passed in 0.33s",
+      "files_changed": [
+        "local_agent_bench/react.py"
+      ],
+      "tool_calls": 10,
+      "tool_errors": [
+        "bash",
+        "bash"
+      ],
+      "failed_test_commands": 1,
+      "raw_tool_syntax_turns": 0,
+      "assistant_turns": 11,
+      "cache_read_tokens": 44774,
+      "new_input_tokens": 6116,
+      "cache_fraction": 0.8798192179210061,
+      "cache_by_turn": [
+        0,
+        1385,
+        1763,
+        2452,
+        3543,
+        4239,
+        6022,
+        6094,
+        6165,
+        6527,
+        6584
+      ],
+      "final_text": "The bug has been fixed. The issue was in `local_agent_bench/react.py` at lines 73-77. The code was unconditionally marking any response that failed to parse as a tool action as `INVALID_TOOL_SYNTAX`, even when that response came after a successful tool observation.\n\nThe fix adds a check: if there are already successful tool calls in the `calls` list, then a plain-text response is treated as a valid final answer. Only when there are no prior tool calls does a plain-text response get marked as invalid syntax.\n\nAll tests now pass, including the previously failing test that verifies a plain-text answer after a tool observation is properly scored.",
+      "before_any_tool_invariant": "PASS"
+    },
+    {
+      "label": "mtp-2",
+      "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+      "thinking": "off",
+      "temperature": 0,
+      "seed": 42,
+      "first_agent_pass_s": 34.730113120996975,
+      "session_s": 41.751544638995256,
+      "timed_out": false,
+      "verified": true,
+      "pytest": "...................................                                      [100%]\n35 passed in 0.46s",
+      "files_changed": [
+        "local_agent_bench/react.py"
+      ],
+      "tool_calls": 7,
+      "tool_errors": [],
+      "failed_test_commands": 1,
+      "raw_tool_syntax_turns": 0,
+      "assistant_turns": 8,
+      "cache_read_tokens": 26107,
+      "new_input_tokens": 5880,
+      "cache_fraction": 0.8161753212242473,
+      "cache_by_turn": [
+        0,
+        1385,
+        1763,
+        2452,
+        3543,
+        4239,
+        6334,
+        6391
+      ],
+      "final_text": "Fixed. The bug was in `local_agent_bench/react.py` at line 60-64. When the model returned plain text after a successful tool observation, the code incorrectly marked it as `INVALID_TOOL_SYNTAX`.\n\nThe fix checks if there were successful tool calls before deciding whether plain text is invalid syntax or a valid final answer. If successful tool calls exist, plain text is treated as the final answer. Otherwise (no tool calls yet), it's still invalid syntax as required.\n\nAll tests now pass.",
+      "before_any_tool_invariant": "PASS"
+    }
+  ],
+  "aggregate": {
+    "pi": {
+      "median_first_pass_s": 33.60344395750144,
+      "cache_share": 0.8319747530497297,
+      "cache_tokens": 58789.0,
+      "tool_errors": 0,
+      "calls": 15.0
+    },
+    "mtp": {
+      "median_first_pass_s": 33.93865928299783,
+      "cache_share": 0.8552553784524054,
+      "cache_tokens": 70881.0,
+      "tool_errors": 2,
+      "calls": 17.0
+    }
+  }
+}

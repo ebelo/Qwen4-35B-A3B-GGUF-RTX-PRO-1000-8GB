@@ -18,6 +18,22 @@ Both engines ran natively on Windows on the same RTX PRO 1000 8 GB laptop, using
 
 Warm Pi used three trials per profile with a real file-read tool call. Success means Pi returned the correct code after a successful tool call. Exact output means it returned the code alone. The median covers successful final replies after the tool result. Reply lengths varied. See the [methodology](BENCHMARKS.md#matched-strata-and-llamacpp-test) and [per-trial data](benchmarks/strata-vs-llama-iq4-98k.json).
 
+## Real Pi coding benchmark
+
+Pi fixed a historical Local Agent Bench regression where a plain final answer was rejected after a successful tool call. Both profiles ran two fresh sessions from the same fixture commit (`2d29709`) with the same prompt and tools, thinking off, and temperature zero. The benchmark timed the first passing tool-run check, excluding server startup. An independent run verified all 35 tests for every patch.
+
+| Metric | Strata Pi (default) | Strata Long Prompt MTP |
+|---|---:|---:|
+| Verified fixes | 2/2 | 2/2 |
+| Time to first passing check, each run | 30.8 s, 36.4 s | 33.1 s, 34.7 s |
+| Median time to first passing check | 33.6 s | 33.9 s |
+| Unexpected tool execution errors / calls | 0/15 | 2/17 |
+| Malformed tool syntax turns | 0 | 0 |
+| Cached input tokens across both runs | 58,789 | 70,881 |
+| Cache reads as a share of input tokens | 83.2% | 85.5% |
+
+The two unexpected errors were `grep` commands that found no matches. The expected initial failing test in each session is counted separately. On this one bug, the profiles took about the same time to pass. MTP reused a larger share of input tokens without reducing time to a passing test. [Raw per-trial results and cache counts](benchmarks/strata-pi-coding.json)
+
 ## Optional llama.cpp setup
 
 Use the [llama.cpp setup](LLAMACPP.md) to run the original Q4_K_M profile or follow the [matched benchmark instructions](strata/README.md#reproduce-the-matched-comparison) to reproduce its IQ4_XS baseline.
