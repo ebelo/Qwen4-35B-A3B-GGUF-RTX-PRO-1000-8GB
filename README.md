@@ -1,10 +1,21 @@
 # Qwen4-35B-A3B on the RTX PRO 1000 8 GB
 
-Native Windows CUDA profiles for Qwen 4 at 98,304 context on an Intel Core Ultra 7 265H laptop with 64 GB RAM and an RTX PRO 1000 Blackwell laptop GPU. The repository contains setup scripts, synthetic benchmark inputs, and measured results.
+Native Windows CUDA profiles for Qwen 4 on an Intel Core Ultra 7 265H laptop with 64 GB RAM and an RTX PRO 1000 Blackwell laptop GPU. Strata was tested at 98,304, 131,072, and 278,528 context, with an actual 272,000-token prompt at the deepest setting.
 
 ## Quick start with Strata
 
-Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights, prepare the model, and launch the Pi or Long Prompt MTP profile. **Running Strata does not require llama.cpp.**
+Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights and prepare the model. The launcher now defaults to `Pi272K`. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
+
+## Strata context scaling
+
+| Context limit | Uncached input | Prefill (tok/s) | Generation (tok/s) | Request time | Retrieval |
+|---|---:|---:|---:|---:|---|
+| 98,304 (fresh control) | 73,012 | 798.2 | 21.2 | 92.7 s | 3/3 in order |
+| 131,072 | 73,012 | 760.9 | 19.4 | 97.3 s | 3/3 in order |
+| 131,072 | 120,000 | 727.5 | 23.2 | 166.1 s | 3/3 in order |
+| 278,528 | 272,000 | 700.6 | 19.5 | 389.7 s | 3/3 in order |
+
+All context profiles used `q4_0` KV, 16,384 GPU-resident KV cells per attention layer, and two-token suffix lookup. At the deepest setting, KV occupied 1.49 GiB of pinned system RAM. Both 98K and 128K succeeded in 3/3 warm Pi tool trials. The same 73K prompt took 104.4 s in the earlier 98K rerun, so the fresh 4.6-second gap to 128K is within the observed 98K variation. [Method and reproduction](BENCHMARKS.md#strata-context-scaling) · [Raw results](benchmarks/strata-context-98k-128k-272k.json)
 
 ## Matched benchmark at 98,304 context
 
@@ -12,7 +23,7 @@ Both engines ran natively on Windows on the same RTX PRO 1000 8 GB laptop, using
 
 | Profile | Prefill (tok/s) | Generation (tok/s) | Request time | Retrieval | Warm Pi success | Warm Pi exact output | Median warm Pi reply |
 |---|---:|---:|---:|---|---:|---:|---:|
-| **Strata Pi (default)** | 742.1 | 18.1 | 99.9 s | 3/3 in order | **3/3** | **2/3** | **0.90 s** |
+| **Strata Pi (98K)** | 742.1 | 18.1 | 99.9 s | 3/3 in order | **3/3** | **2/3** | **0.90 s** |
 | **Strata Long Prompt MTP** | **948.1** | **20.7** | **78.3 s** | 3/3 in order | 2/3 | 1/3 | 5.17 s |
 | llama.cpp (drafting off) | 319.0 | 14.6 | 230.6 s | 3/3 in order | 2/3 | 1/3 | 1.06 s |
 
@@ -22,7 +33,7 @@ Warm Pi used three trials per profile with a real file-read tool call. Success m
 
 Pi fixed a historical Local Agent Bench regression where a plain final answer was rejected after a successful tool call. Both profiles ran two fresh sessions from the same fixture commit (`2d29709`) with the same prompt and tools, thinking off, and temperature zero. The benchmark timed the first passing tool-run check, excluding server startup. An independent run verified all 35 tests for every patch.
 
-| Metric | Strata Pi (default) | Strata Long Prompt MTP |
+| Metric | Strata Pi (98K) | Strata Long Prompt MTP |
 |---|---:|---:|
 | Verified fixes | 2/2 | 2/2 |
 | Time to first passing check, each run | 30.8 s, 36.4 s | 33.1 s, 34.7 s |

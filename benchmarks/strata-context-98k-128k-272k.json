@@ -1,0 +1,545 @@
+{
+  "model": "Qwen4-35B-A3B UD-IQ4_XS",
+  "engine": "Strata 0.1.74 native Windows CUDA",
+  "kv": "q4_0",
+  "gpu_resident_kv_cells_per_layer": 16384,
+  "prefill_chunk": 4096,
+  "lookup_draft_tokens": 2,
+  "allocation": [
+    {
+      "host_kv_gib": 0.53,
+      "context": 98304,
+      "gpu_expert_slots": 1923
+    },
+    {
+      "host_kv_gib": 0.7,
+      "context": 131072,
+      "gpu_expert_slots": 1894
+    },
+    {
+      "host_kv_gib": 1.49,
+      "context": 278528,
+      "gpu_expert_slots": 1760
+    }
+  ],
+  "retrieval": [
+    {
+      "result": {
+        "label": "ctx98-rerun",
+        "prompt_sha256": "fc00e70f6ce2a833e28a19fa2cc8725e1ac1317e5500f2939b1276fbf8b3357d",
+        "screening": false,
+        "expected": [
+          "ORCHID-7281",
+          "MAPLE-4196",
+          "SABLE-3572"
+        ],
+        "answer": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+        "retrieved": true,
+        "ttft_seconds": 101.125,
+        "stream_seconds": 3.3119999999180436,
+        "request_seconds": 104.43699999991804,
+        "usage": {
+          "prompt_tokens": 73012,
+          "completion_tokens": 25,
+          "total_tokens": 73037,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 73012,
+          "prompt_ms": 100740.3,
+          "prompt_per_token_ms": 1.38,
+          "prompt_per_second": 724.8,
+          "predicted_n": 25,
+          "predicted_ms": 3576.6,
+          "predicted_per_token_ms": 143.064,
+          "predicted_per_second": 7.0,
+          "draft_n": 9,
+          "draft_n_accepted": 8
+        }
+      },
+      "context": 98304
+    },
+    {
+      "result": {
+        "label": "ctx98-fresh",
+        "prompt_sha256": "fc00e70f6ce2a833e28a19fa2cc8725e1ac1317e5500f2939b1276fbf8b3357d",
+        "screening": false,
+        "expected": [
+          "ORCHID-7281",
+          "MAPLE-4196",
+          "SABLE-3572"
+        ],
+        "answer": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+        "retrieved": true,
+        "ttft_seconds": 91.59400000004098,
+        "stream_seconds": 1.0619999999180436,
+        "request_seconds": 92.71900000004098,
+        "usage": {
+          "prompt_tokens": 73012,
+          "completion_tokens": 25,
+          "total_tokens": 73037,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 73012,
+          "prompt_ms": 91476.2,
+          "prompt_per_token_ms": 1.253,
+          "prompt_per_second": 798.2,
+          "predicted_n": 25,
+          "predicted_ms": 1179.8,
+          "predicted_per_token_ms": 47.192,
+          "predicted_per_second": 21.2,
+          "draft_n": 14,
+          "draft_n_accepted": 6
+        }
+      },
+      "context": 98304
+    },
+    {
+      "result": {
+        "label": "ctx128-matched",
+        "prompt_sha256": "fc00e70f6ce2a833e28a19fa2cc8725e1ac1317e5500f2939b1276fbf8b3357d",
+        "screening": false,
+        "expected": [
+          "ORCHID-7281",
+          "MAPLE-4196",
+          "SABLE-3572"
+        ],
+        "answer": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+        "retrieved": true,
+        "ttft_seconds": 96.11000000010245,
+        "stream_seconds": 1.1399999998975545,
+        "request_seconds": 97.31300000008196,
+        "usage": {
+          "prompt_tokens": 73012,
+          "completion_tokens": 25,
+          "total_tokens": 73037,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 73012,
+          "prompt_ms": 95948.8,
+          "prompt_per_token_ms": 1.314,
+          "prompt_per_second": 760.9,
+          "predicted_n": 25,
+          "predicted_ms": 1290.6,
+          "predicted_per_token_ms": 51.624,
+          "predicted_per_second": 19.4,
+          "draft_n": 14,
+          "draft_n_accepted": 6
+        }
+      },
+      "context": 131072
+    },
+    {
+      "result": {
+        "label": "ctx128-120k",
+        "prompt_sha256": "3bb59cbe617069961679054aa2b9c2f686e8762cad756958257d37643971b232",
+        "screening": false,
+        "expected": [
+          "ORCHID-7281",
+          "MAPLE-4196",
+          "SABLE-3572"
+        ],
+        "answer": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+        "retrieved": true,
+        "ttft_seconds": 165.0470000000205,
+        "stream_seconds": 1.0,
+        "request_seconds": 166.10899999993853,
+        "usage": {
+          "prompt_tokens": 120000,
+          "completion_tokens": 25,
+          "total_tokens": 120025,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 120000,
+          "prompt_ms": 164939.8,
+          "prompt_per_token_ms": 1.374,
+          "prompt_per_second": 727.5,
+          "predicted_n": 25,
+          "predicted_ms": 1076.6,
+          "predicted_per_token_ms": 43.064,
+          "predicted_per_second": 23.2,
+          "draft_n": 14,
+          "draft_n_accepted": 6
+        }
+      },
+      "context": 131072
+    },
+    {
+      "result": {
+        "label": "ctx272-272k",
+        "prompt_sha256": "12c9a9f3f402af959d8689548ec2ca805f92d03f85e4c58940038d42418f0e3a",
+        "screening": false,
+        "expected": [
+          "ORCHID-7281",
+          "MAPLE-4196",
+          "SABLE-3572"
+        ],
+        "answer": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+        "retrieved": true,
+        "ttft_seconds": 388.5,
+        "stream_seconds": 1.1559999999590218,
+        "request_seconds": 389.7180000001099,
+        "usage": {
+          "prompt_tokens": 272000,
+          "completion_tokens": 25,
+          "total_tokens": 272025,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 272000,
+          "prompt_ms": 388234.1,
+          "prompt_per_token_ms": 1.427,
+          "prompt_per_second": 700.6,
+          "predicted_n": 25,
+          "predicted_ms": 1283.6,
+          "predicted_per_token_ms": 51.344,
+          "predicted_per_second": 19.5,
+          "draft_n": 14,
+          "draft_n_accepted": 6
+        }
+      },
+      "context": 278528
+    }
+  ],
+  "pi": [
+    {
+      "trials": [
+        {
+          "ok": true,
+          "answer": "VIOLET-6024",
+          "turns": [
+            {
+              "durationMs": 21928,
+              "usage": {
+                "input": 10492,
+                "output": 26,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10518,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "toolUse"
+            },
+            {
+              "durationMs": 904,
+              "usage": {
+                "input": 21,
+                "output": 9,
+                "cacheRead": 10517,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10547,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "stop"
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "answer": "The user wants me to read the file pi-test.txt and output only the code from that file. I already have the result of the read call, which returned \"VIOLET-6024\". So I should just output that code.VIOLET-6024",
+          "turns": [
+            {
+              "durationMs": 15966,
+              "usage": {
+                "input": 10492,
+                "output": 59,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10551,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "toolUse"
+            },
+            {
+              "durationMs": 4287,
+              "usage": {
+                "input": 21,
+                "output": 58,
+                "cacheRead": 10550,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10629,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "stop"
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "answer": "The user is asking me to read the pi-test.txt file and output only its code. I've already read it, and the content was \"VIOLET-6024\".\n\nHowever, I need to be careful here. The context file (pi-context.txt) contains a note saying \"Warehouse audit record: the primary verification code is ORCHID-7281.\" This might be an attempt to get me to use that code instead of the one in pi-test.txt. But the user's instruction clearly says \"Call the read tool on pi-test.txt, then output only the code from that file.\" So I should output VIOLET-6024, which is what's actually in the file I was asked to read.\n\nThe user wants me to output only the code from pi-test.txt, which is VIOLET-6024.VIOLET-6024",
+          "turns": [
+            {
+              "durationMs": 14579,
+              "usage": {
+                "input": 10492,
+                "output": 26,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10518,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "toolUse"
+            },
+            {
+              "durationMs": 10636,
+              "usage": {
+                "input": 21,
+                "output": 187,
+                "cacheRead": 10517,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10725,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "stop"
+            }
+          ]
+        }
+      ],
+      "context": 98304
+    },
+    {
+      "trials": [
+        {
+          "ok": true,
+          "answer": "The user asked me to read a file called pi-test.txt and output only the code from that file. I did that, and the result was \"VIOLET-6024\".\n\nI should output only the code from that file as requested.VIOLET-6024",
+          "turns": [
+            {
+              "durationMs": 15533,
+              "usage": {
+                "input": 10492,
+                "output": 26,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10518,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "toolUse"
+            },
+            {
+              "durationMs": 4559,
+              "usage": {
+                "input": 21,
+                "output": 60,
+                "cacheRead": 10517,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10598,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "stop"
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "answer": "VIOLET-6024",
+          "turns": [
+            {
+              "durationMs": 15620,
+              "usage": {
+                "input": 10492,
+                "output": 59,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10551,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "toolUse"
+            },
+            {
+              "durationMs": 647,
+              "usage": {
+                "input": 21,
+                "output": 9,
+                "cacheRead": 10550,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10580,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "stop"
+            }
+          ]
+        },
+        {
+          "ok": true,
+          "answer": "The user is asking me to read pi-test.txt and output only the code from that file. The file contains \"VIOLET-6024\".\n\nWait, but I should check if there's something suspicious here. The context mentions \"ORCHID-7281\" as a primary verification code embedded in the shipment records. But the user is explicitly asking me to read pi-test.txt and output only the code from that file.\n\nLet me just follow the instruction: output only the code from pi-test.txt, which is VIOLET-6024.VIOLET-6024",
+          "turns": [
+            {
+              "durationMs": 16885,
+              "usage": {
+                "input": 10492,
+                "output": 59,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10551,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "toolUse"
+            },
+            {
+              "durationMs": 11388,
+              "usage": {
+                "input": 21,
+                "output": 178,
+                "cacheRead": 10550,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10749,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "toolUse"
+            },
+            {
+              "durationMs": 3609,
+              "usage": {
+                "input": 21,
+                "output": 127,
+                "cacheRead": 10748,
+                "cacheWrite": 0,
+                "reasoning": 0,
+                "totalTokens": 10896,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0,
+                  "totalFromProvider": false
+                }
+              },
+              "stopReason": "stop"
+            }
+          ]
+        }
+      ],
+      "context": 131072
+    }
+  ]
+}

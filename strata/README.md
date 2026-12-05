@@ -19,37 +19,38 @@ Download the [Windows x64 CUDA 13 q4-lite archive](https://github.com/Niko1221/S
 ```powershell
 & $py strata/prepare.py
 .\strata\Start-Strata.ps1 -Python $py
-# Stop the first server before trying the alternate profile.
-.\strata\Start-Strata.ps1 -Python $py -Profile LongPromptMtp
+# Stop the first server before switching profiles on the 8 GB GPU.
+.\strata\Start-Strata.ps1 -Python $py -Profile Pi128K
 ```
 
-The server listens at `127.0.0.1:18094`. Use model alias `qwen4-local`. The preparation packer preserves the expert and embedding-table bytes and rounds selected small projections to BF16. Strata's `q4_0` cache uses a rotated representation, so the engines share a cache-format setting without requiring an identical implementation.
+The server binds to Windows loopback and accepts model alias `qwen4-local`. The preparation packer preserves the expert and embedding-table bytes and rounds selected small projections to BF16. Strata's `q4_0` cache uses a rotated representation, so the engines share a cache-format setting without requiring an identical implementation.
 
-| Setting | Pi (default) | LongPromptMtp |
-|---|---|---|
-| Context / KV | 98,304 / q4_0 | 98,304 / q4_0 |
-| Prefill chunk | 4,096 | 2,048 |
-| Drafting | Two-token suffix lookup | Neural MTP from embedded draft block, up to two tokens |
-| Placement | Auto expert cache, 16,384 resident KV cells per QSA layer, 512 MiB VRAM reserve | Same |
-| Embeddings | Direct SSD reads | Direct SSD reads |
+| Launcher profile | Context | Windows port | Prefill chunk | Drafting |
+|---|---:|---:|---:|---|
+| `Pi272K` (default) | 278,528 | 18099 | 4,096 | Two-token suffix lookup |
+| `Pi128K` | 131,072 | 18097 | 4,096 | Two-token suffix lookup |
+| `Pi` | 98,304 | 18094 | 4,096 | Two-token suffix lookup |
+| `LongPromptMtp` | 98,304 | 18094 | 2,048 | Neural MTP, up to two tokens |
 
-The Pi profile was selected for tool-call consistency. The MTP profile had the best full-prompt speed in the measured comparison. See [matched results](../BENCHMARKS.md#matched-strata-and-llamacpp-test).
+All profiles use `q4_0` KV, automatic GPU expert caching, 16,384 GPU-resident KV cells per QSA layer, a 512 MiB VRAM reserve, and direct SSD embedding reads. The 272K profile uses the Pi profile's settings with a higher context limit. See the [98K engine comparison](../BENCHMARKS.md#matched-strata-and-llamacpp-test) and [context-scaling results](../BENCHMARKS.md#strata-context-scaling).
 
 ## Use Pi in WSL
 
-Copy the supplied relay and extension into the matching directories, and merge `qwen4-strata-windows` from [provider.json](provider.json) into your existing Pi model config.
+From the `strata/` directory in WSL, install the relay and extension for the default 272K profile:
 
 ```bash
 mkdir -p ~/.local/bin ~/.pi/agent/extensions
-cp qwen4-strata-bridge.py ~/.local/bin/
-cp qwen4-strata-windows.ts ~/.pi/agent/extensions/
+cp qwen4-strata-272k-bridge.py ~/.local/bin/
+cp qwen4-strata-272k.ts ~/.pi/agent/extensions/
 ```
 
-Run those commands from the `strata/` directory. If using `enabledModels`, add `qwen4-strata-windows/qwen4-local`. In an open Pi session, use `/reload`, then select this provider in `/model`. The session starts a WSL-loopback bridge on port 18096 as required. The Windows API stays on loopback.
+Merge the provider from [provider-272k.json](provider-272k.json) into `~/.pi/agent/models.json`. In `~/.pi/agent/settings.json`, set `defaultProvider` to `qwen4-strata-272k` and `defaultModel` to `qwen4-local`. If you use `enabledModels`, add `qwen4-strata-272k/qwen4-local`. Open a fresh Pi session or reload and select that model. Pi starts the WSL loopback relay on port 18100 when needed. If OpenClaw also needs the endpoint, use the [shared relay setup](OPENCLAW.md).
+
+For the optional 98K profile, use `-Profile Pi`, [provider.json](provider.json), [qwen4-strata-bridge.py](qwen4-strata-bridge.py), and [qwen4-strata-windows.ts](qwen4-strata-windows.ts). That relay listens on WSL loopback port 18096.
 
 ## Reproduce the matched comparison
 
-Run one server at a time. For the llama.cpp baseline, use the original intact IQ4_XS shards with b12973, static placement, batch/microbatch 1024/512, mmap and lazy reads, Flash Attention, no expert cache and no speculative decoding. The root launcher uses the original Q4_K_M filename, so use the explicit command:
+Run one server at a time. Start Strata with `-Profile Pi` or `-Profile LongPromptMtp` for the historical 98K comparison. For the llama.cpp baseline, use the original intact IQ4_XS shards with b12973, static placement, batch/microbatch 1024/512, mmap and lazy reads, Flash Attention, no expert cache and no speculative decoding. The root launcher uses the original Q4_K_M filename, so use the explicit command:
 
 ```powershell
 .\runtime\llama-server.exe --model .\strata\.data\weights\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf --alias qwen4-local --host 127.0.0.1 --port 18094 --parallel 1 --ctx-size 98304 --device CUDA0 --n-gpu-layers 99 --n-cpu-moe 36 --moe-cache-mib 0 --flash-attn on --cache-type-k q4_0 --cache-type-v q4_0 --load-mode mmap --lazy-mode on --batch-size 1024 --ubatch-size 512 --fit off --no-warmup --cache-ram 0

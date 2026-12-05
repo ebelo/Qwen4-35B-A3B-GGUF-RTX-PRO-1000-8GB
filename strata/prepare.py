@@ -53,6 +53,12 @@ def main():
     }
     (root / "pi.json").write_text(json.dumps(
         dict(base, log=str(root / "pi-engine.log")), indent=2), encoding="utf-8")
+    for label, context, port in (("128k", 131072, 18097), ("272k", 278528, 18099)):
+        context_args = native_args.copy()
+        context_args[context_args.index("--max-context") + 1] = str(context)
+        config = dict(base, args=context_args, port=port,
+                      log=str(root / f"pi-{label}-engine.log"))
+        (root / f"pi-{label}.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     if not (draft / "dense.txt").exists() or not (draft / "experts.txt").exists():
         tool("qwen4_mtp_rt.py", "--gguf", first, "--out", draft, "--experts", "native")
     mtp_args = native_args.copy()

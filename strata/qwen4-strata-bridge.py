@@ -2,13 +2,14 @@
 """Forward WSL loopback requests to the Windows-only Qwen 4 listener."""
 
 import http.client
+import os
 import subprocess
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 WINDOWS_CURL = "/mnt/c/Windows/System32/curl.exe"
-UPSTREAM = "http://127.0.0.1:18094"
+UPSTREAM = "http://127.0.0.1:" + os.environ.get("STRATA_WINDOWS_PORT", "18094")
 HOP_HEADERS = {"connection", "keep-alive", "transfer-encoding", "trailer", "upgrade"}
 
 

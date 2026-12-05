@@ -13,7 +13,7 @@ cd benchmarks/pi-coding
 bash setup.sh
 ```
 
-The expected baseline is one failing regression test and four passing focused tests. With the Windows Pi profile listening on port 18094, run:
+The expected baseline is one failing regression test and four passing focused tests. Start the Windows launcher with `-Profile Pi` for the measured 98K profile on port 18094, then run:
 
 ```bash
 python3 run.py pi-1

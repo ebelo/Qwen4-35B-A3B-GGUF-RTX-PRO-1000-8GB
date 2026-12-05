@@ -13,9 +13,10 @@ def main():
     parser.add_argument("--port", type=int, default=18094)
     parser.add_argument("--model", default="qwen4-local")
     parser.add_argument("--screening-lines", type=int)
+    parser.add_argument("--prompt-file", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    source = (root.parent / "benchmarks/long-context-prompt.txt").read_bytes()
+    source = (args.prompt_file or root.parent / "benchmarks/long-context-prompt.txt").read_bytes()
     expected = ["ORCHID-7281", "MAPLE-4196", "SABLE-3572"]
     prompt_text = source.decode()
     if args.screening_lines:

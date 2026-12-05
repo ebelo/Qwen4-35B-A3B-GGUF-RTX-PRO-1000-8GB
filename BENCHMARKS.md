@@ -45,3 +45,25 @@ Each profile ran three isolated Pi sessions with around 10.5K tokens of syntheti
 The default Strata Pi profile had more successful tool trials and a shorter median warm reply in this sample. A separate live smoke test also succeeded, though an earlier attempt emitted raw tool syntax. The MTP profile was fastest for the full cold retrieval and showed more variable tool behavior.
 
 [Strata setup and reproduction](strata/README.md) · [Raw results, including tuning screens and cache counts](benchmarks/strata-vs-llama-iq4-98k.json)
+
+## Strata context scaling
+
+This follow-up used the Strata Pi profile with the same UD-IQ4_XS weights, 4,096-token prefill chunk, two-token suffix lookup, `q4_0` KV, and 16,384 GPU-resident KV cells per QSA layer. Strata's automatic expert cache chose 1,923, 1,894, and 1,760 slots at context limits of 98,304, 131,072, and 278,528. The logs reported 0.53, 0.70, and 1.49 GiB of pinned host KV, respectively.
+
+The [README table](README.md#strata-context-scaling) uses the fresh 98K control for the same-prompt comparison. The earlier 98K rerun processed the same prompt in 104.4 s at 724.8 tok/s prefill and 7.0 tok/s decode. All retrieval runs read the full reported prompt without a cache hit, produced 25 tokens, and returned all three codes in order. The higher-input tests used separate synthetic fixtures, so their timings compare workloads as well as context depth.
+
+For the warm Pi check, both 98K and 128K returned the correct code after a file-read call in 3/3 trials, with one exact-output reply each. Median successful final replies took 4.29 s and 3.61 s, respectively. They reused roughly 10.5K tokens on the final turn. Output lengths varied and the sample is small. The 278,528-context run covered retrieval and decode after a 272,000-token input. Warm Pi was measured at 98K and 128K.
+
+Run one Windows server at a time. Use `-Profile Pi`, `-Profile Pi128K`, or `-Profile Pi272K` with the [Strata launcher](strata/README.md#prepare). From the repo root in PowerShell, use:
+
+```powershell
+# With the 98K profile, on port 18094
+python strata/benchmark-chat.py ctx98
+# With the 128K profile, on port 18097
+python strata/benchmark-chat.py ctx128-matched --port 18097
+python strata/benchmark-chat.py ctx128-120k --port 18097 --prompt-file benchmarks/long-context-prompt-120k.txt
+# With the 272K profile, on port 18099
+python strata/benchmark-chat.py ctx272-272k --port 18099 --prompt-file benchmarks/long-context-prompt-272k.txt
+```
+
+In WSL, run `python3 strata/warm-pi.py ctx98` against 98K and `STRATA_WINDOWS_PORT=18097 python3 strata/warm-pi.py ctx128-matched` against 128K. Use distinct labels if rerunning. [Raw results, prompt hashes, and per-trial Pi data](benchmarks/strata-context-98k-128k-272k.json)

@@ -1,3 +1,5 @@
 * text=auto eol=lf
 benchmarks/long-context-prompt.txt -text !eol whitespace=cr-at-eol
 strata/pi-test.txt -text !eol whitespace=cr-at-eol
+benchmarks/long-context-prompt-120k.txt -text !eol whitespace=cr-at-eol
+benchmarks/long-context-prompt-272k.txt -text !eol whitespace=cr-at-eol
