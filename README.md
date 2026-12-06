@@ -6,6 +6,32 @@ Native Windows CUDA profiles for Qwen 4 on an Intel Core Ultra 7 265H laptop wit
 
 Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights and prepare the model. The launcher now defaults to `Pi272K`. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
 
+## 272K agentic benchmark and Pi default
+
+**Pi defaults to Strata 0.1.74 with UD-IQ4_XS and `q4_0` KV.** It processed the full prompt more than twice as fast as the other tested profiles and reached a verified coding fix in both runs with zero unexpected tool errors. The profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, 16,384 GPU-resident KV cells per attention layer, and two-token suffix lookup.
+
+All four profiles ran on native Windows CUDA with `q4_0` KV and retrieved all three values from the same uncached 272,000-token prompt.
+
+| Configuration | Retrieval time | Prefill (tok/s) | Decode (tok/s) | Pi time to passing check | Unexpected tool errors | Warm Pi follow-up median |
+|---|---:|---:|---:|---|---:|---:|
+| **Strata 0.1.74 UD-IQ4_XS** | **381.2–389.7 s** | **700.6–716.1** | **19.5–22.0** | **31.5 s, 38.8 s** | **0, 0** | 4.216 s |
+| llama.cpp `59b716523`, UD-IQ4_XS, 6 routed expert layers on GPU | 813.1 s | 336.0 | 6.9 | Timed out at 240 s | 30 | 0.663 s |
+| Strata 0.1.75.1 Compact | 910.6 s | 299.2 | 17.5 | 54.2 s | 0 | 0.852 s |
+| Strata 0.1.75.1 Compact + MTP | 1,062.4 s | 256.5 | 15.4 | 59.4 s | 0 | 1.209 s |
+
+| Configuration | Peak GPU memory, device total | Peak engine working set |
+|---|---:|---:|
+| Strata UD-IQ4_XS, replay | 6,592 MiB | 31.68 GiB |
+| Tuned llama.cpp | 7,896 MiB | 21.28 GiB |
+| Compact | 6,592 MiB | 17.86 GiB |
+| Compact + MTP | 6,752 MiB | 18.71 GiB |
+
+Compact without MTP used about 14 GiB less engine RAM than the default and handled the warm tool follow-up faster. The default finished the full coding task sooner and cut the cold 272K wait by more than half. llama.cpp used lazy Engram reads and kept 34 routed expert layers in system RAM. Its warm tool follow-up was the fastest, but its coding session repeatedly retried a failing search and produced no verified fix.
+
+The [Pi coding fixture](benchmarks/pi-coding/README.md) used thinking off, temperature zero, and requested seed 42. Coding time starts at the Pi user-message event. The expected initial failing check is counted separately from unexpected tool errors. All submitted fixes passed the independent 35-test suite and pre-tool invariant. Coding cache reuse was about 81% for the default, 97.7% for llama.cpp, 84.7% for Compact, and 82.3% for Compact with MTP.
+
+The warm test used about 10.5K input tokens. All four profiles returned the correct code in three of three trials. The exact code-only format passed once for the default and twice for each other profile. Warm latency sums assistant turns after the first tool call. [Raw 272K retrieval, Pi trials, and memory measurements](benchmarks/agentic-272k-comparison.json)
+
 ## Strata context scaling
 
 | Context limit | Uncached input | Prefill (tok/s) | Generation (tok/s) | Request time | Retrieval |
