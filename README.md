@@ -32,6 +32,24 @@ The [Pi coding fixture](benchmarks/pi-coding/README.md) used thinking off, tempe
 
 The warm test used about 10.5K input tokens. All four profiles returned the correct code in three of three trials. The exact code-only format passed once for the default and twice for each other profile. Warm latency sums assistant turns after the first tool call. [Raw 272K retrieval, Pi trials, and memory measurements](benchmarks/agentic-272k-comparison.json)
 
+### Engine-only A/B at 278,528 context
+
+Both Windows CUDA builds used the same prepared UD-IQ4_XS pack, Engram sidecar, tokenizer, expert profile, HTTP host, and launch flags. The original pass ran 0.1.75.1 first. The retry ran 0.1.74 first. Each pass used three warm Pi tool trials and two coding trials per engine.
+
+| Measurement | q4-lite 0.1.74 | q4-lite 0.1.75.1 |
+|---|---:|---:|
+| Original Pi follow-up median | **0.776 s** | 7.548 s |
+| Retry Pi follow-up median | **2.768 s** | 4.785 s |
+| Retry first Pi tool-call turn, median | 15.094 s | **9.825 s** |
+| Original coding time to passing check | 27.5 s, 38.5 s | 47.6 s, 30.0 s |
+| Retry coding time to passing check | 42.0 s, 30.3 s | 28.7 s, 28.0 s |
+| Retry cached request, fixed 32-token output | **1.401 s** | 1.704 s |
+| Retry cached decode, fixed 32-token output | **24.7 tok/s** | 20.6 tok/s |
+
+The fixed-output retry used three warm requests per engine. Every request had 9,730 prompt tokens, 9,725 cached tokens, and 32 output tokens. The newer build took about 22% longer with the same cache reuse and output length. In Pi, it generally produced longer replies. Both engines returned the correct code in 6/6 tool trials, with exact code-only replies in 4/6 on 0.1.74 and 1/6 on 0.1.75.1.
+
+**We’re keeping 0.1.74 as the Pi default.** Both engines passed all four coding trials, and the faster coding build varied by pass. The newer build reached the first tool call faster on the retry, while 0.1.74 delivered faster cached follow-ups in both passes. [Strata issue #8478 and reproduction steps](https://github.com/Niko1221/Strata/issues/8478) · [Raw A/B and retry results](benchmarks/strata-engine-only-272k-pi.json)
+
 ## Strata context scaling
 
 | Context limit | Uncached input | Prefill (tok/s) | Generation (tok/s) | Request time | Retrieval |
