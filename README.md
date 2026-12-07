@@ -8,9 +8,9 @@ Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runti
 
 ## 272K agentic benchmark and Pi default
 
-**Pi defaults to Strata 0.1.74 with UD-IQ4_XS and `q4_0` KV.** It processed the full prompt more than twice as fast as the other tested profiles and reached a verified coding fix in both runs with zero unexpected tool errors. The profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, 16,384 GPU-resident KV cells per attention layer, and two-token suffix lookup.
+**Pi defaults to Strata 0.1.74 with UD-IQ4_XS and `q4_0` KV.** It reached a verified coding fix in both trials in under 39 seconds, with zero unexpected tool errors. The profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, 16,384 GPU-resident KV cells per attention layer, and two-token suffix lookup.
 
-All four profiles ran on native Windows CUDA with `q4_0` KV and retrieved all three values from the same uncached 272,000-token prompt.
+The four profiles below ran on native Windows CUDA with `q4_0` KV and retrieved all three values from the same uncached 272,000-token prompt.
 
 | Configuration | Retrieval time | Prefill (tok/s) | Decode (tok/s) | Pi time to passing check | Unexpected tool errors | Warm Pi follow-up median |
 |---|---:|---:|---:|---|---:|---:|
@@ -31,6 +31,25 @@ Compact without MTP used about 14 GiB less engine RAM than the default and handl
 The [Pi coding fixture](benchmarks/pi-coding/README.md) used thinking off, temperature zero, and requested seed 42. Coding time starts at the Pi user-message event. The expected initial failing check is counted separately from unexpected tool errors. All submitted fixes passed the independent 35-test suite and pre-tool invariant. Coding cache reuse was about 81% for the default, 97.7% for llama.cpp, 84.7% for Compact, and 82.3% for Compact with MTP.
 
 The warm test used about 10.5K input tokens. All four profiles returned the correct code in three of three trials. The exact code-only format passed once for the default and twice for each other profile. Warm latency sums assistant turns after the first tool call. [Raw 272K retrieval, Pi trials, and memory measurements](benchmarks/agentic-272k-comparison.json)
+
+### GSQ-RCO IQ3_S at 278,528 context
+
+The GSQ-RCO candidate used Strata PR #8514 at `4d9ab4810185a86c109d3a58c857bbdd926c2f36`, built with CUDA in WSL on the same laptop. It used ISTA-DASLab's IQ3_S weights, a 41 GB BF16 Engram table read directly from SSD, and native MTP at depth 2. Both configurations used `q4_0` KV and 16,384 GPU-resident KV cells. This compares the full configurations, including the runtime and OS. [Strata PR #8514](https://github.com/Niko1221/Strata/pull/8514) · [GSQ-RCO weights](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)
+
+| Measurement | UD-IQ4_XS (native Windows) | GSQ-RCO IQ3_S (WSL) |
+|---|---:|---:|
+| Pi coding time to first passing check | **31.5 s, 38.8 s** | 113.7 s, timed out at 240 s |
+| Independently verified coding fixes | **2/2** | 1/2 |
+| Unexpected coding tool errors | 0, 0 | 0, 0 |
+| Coding prompt cache reuse | 81.3%, 81.2% | 78.4%, 94.9% (timed-out trial) |
+| Warm Pi tool follow-up median | **4.216 s** | 14.499 s |
+| Cached decode median (256-token output) | **20.9 tok/s** | 5.0 tok/s |
+| Uncached 272,000-token prefill | 700.6–716.1 tok/s | **956.9 tok/s** |
+| Full-context retrieval | 3/3 in 381.2–389.7 s | **3/3 in 288.4 s** |
+
+The Pi coding trials used the same fixture commit, thinking off, temperature zero, and requested seed 42. The coding task ran with the 278,528-token limit. The separate retrieval test supplied the full 272,000-token prompt. Cached decode compares three requests per profile with 9,725 cached input tokens and the same 256-token output limit. Both profiles returned the expected code in all three warm Pi trials and produced the exact code-only reply once each.
+
+**UD-IQ4_XS stays the Pi default.** GSQ-RCO read the long uncached prompt faster. UD-IQ4_XS completed both coding trials, generated cached replies about 4.2× faster, and returned warm Pi follow-ups about 3.4× faster. [Raw GSQ-RCO and UD-IQ4_XS results](benchmarks/gsq-rco-272k-comparison.json)
 
 ### Engine-only A/B at 278,528 context
 
