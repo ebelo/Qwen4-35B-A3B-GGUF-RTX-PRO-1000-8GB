@@ -34,22 +34,39 @@ The warm test used about 10.5K input tokens. All four profiles returned the corr
 
 ### GSQ-RCO IQ3_S at 278,528 context
 
-The GSQ-RCO candidate used Strata PR #8514 at `4d9ab4810185a86c109d3a58c857bbdd926c2f36`, built with CUDA in WSL on the same laptop. It used ISTA-DASLab's IQ3_S weights, a 41 GB BF16 Engram table read directly from SSD, and native MTP at depth 2. Both configurations used `q4_0` KV and 16,384 GPU-resident KV cells. This compares the full configurations, including the runtime and OS. [Strata PR #8514](https://github.com/Niko1221/Strata/pull/8514) · [GSQ-RCO weights](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)
+Both GSQ-RCO runs used Strata PR #8514 at `4d9ab4810185a86c109d3a58c857bbdd926c2f36`, ISTA-DASLab's IQ3_S weights, a 41 GB BF16 Engram table read directly from SSD, and native MTP at depth 2. All three configurations used `q4_0` KV and 16,384 GPU-resident KV cells on the same laptop. [Strata PR #8514](https://github.com/Niko1221/Strata/pull/8514) · [GSQ-RCO weights](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)
 
-| Measurement | UD-IQ4_XS (native Windows) | GSQ-RCO IQ3_S (WSL) |
+| Measurement | UD-IQ4_XS (native Windows) | GSQ-RCO IQ3_S (WSL) | GSQ-RCO IQ3_S (native Windows) |
+|---|---:|---:|---:|
+| Pi coding time to first passing check | **31.5 s, 38.8 s** | 113.7 s, timed out at 240 s | 65.6 s, 51.1 s |
+| Independently verified coding fixes | 2/2 | 1/2 | 2/2 |
+| Unexpected coding tool errors | 0, 0 | 0, 0 | 3, 0 |
+| Coding prompt cache reuse | 81.3%, 81.2% | 78.4%, 94.9% (timed-out trial) | 90.3%, 82.7% |
+| Warm Pi tool follow-up median | 4.216 s | 14.499 s | **0.775 s** |
+| Warm Pi correct code / exact code-only reply | 3/3 · 1/3 | 3/3 · 1/3 | **3/3 · 3/3** |
+| Cached decode median (256-token output) | 20.9 tok/s | 5.0 tok/s | **23.2 tok/s** |
+| Uncached 272,000-token prefill | 700.6–716.1 tok/s | **956.9 tok/s** | — |
+| Full-context retrieval | 3/3 in 381.2–389.7 s | **3/3 in 288.4 s** | — |
+
+The Pi coding trials used the same fixture commit, thinking off, temperature zero, and requested seed 42. The coding task ran with the 278,528-token limit. The separate retrieval test supplied 272,000 tokens and was run on the default and WSL profiles. Cached decode compares three requests per profile with 9,725 cached input tokens and 256 output tokens.
+
+Native Windows increased GSQ-RCO cached decode from 5.0 to 23.2 tok/s. The direct Engram read probe rose from about 20K to 117K rows/s. The comparison includes differences in the CUDA build, host memory available to the engine and caching. The native Windows engine used a WSL share for the trunk file and read Engram directly from the Windows SSD. [Raw native Windows, WSL, and default results](benchmarks/gsq-rco-native-272k-comparison.json)
+
+### Previous vs updated Unsloth MTP at 278,528 context
+
+This separate native Windows A/B used the same Strata 0.1.74 executable, UD-IQ4_XS trunk, `q4_0` KV, and MTP depth 2. Both draft layers used native Q5_K experts. The updated draft came from the SHA-256-verified MTP region of Unsloth revision `400b9113d44de8dfb8541a690aebbeaf8f597d3b`. Unsloth's published test used llama.cpp on a B200 with three draft tokens. [Unsloth MTP update](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/66)
+
+| Measurement | Previous draft | Updated draft |
 |---|---:|---:|
-| Pi coding time to first passing check | **31.5 s, 38.8 s** | 113.7 s, timed out at 240 s |
-| Independently verified coding fixes | **2/2** | 1/2 |
+| Pi coding time to first passing check | 44.0 s, 30.0 s | 45.5 s, 32.0 s |
+| Independently verified coding fixes | 2/2 | 2/2 |
 | Unexpected coding tool errors | 0, 0 | 0, 0 |
-| Coding prompt cache reuse | 81.3%, 81.2% | 78.4%, 94.9% (timed-out trial) |
-| Warm Pi tool follow-up median | **4.216 s** | 14.499 s |
-| Cached decode median (256-token output) | **20.9 tok/s** | 5.0 tok/s |
-| Uncached 272,000-token prefill | 700.6–716.1 tok/s | **956.9 tok/s** |
-| Full-context retrieval | 3/3 in 381.2–389.7 s | **3/3 in 288.4 s** |
+| Coding prompt cache reuse | 81.5%, 81.3% | 81.2%, 81.5% |
+| Cached decode median (256-token output) | 18.2 tok/s | 16.8 tok/s |
+| Warm Pi tool follow-up median | 2.069 s | 6.029 s |
+| Warm Pi correct code / exact code-only reply | 3/3 · 2/3 | 3/3 · 0/3 |
 
-The Pi coding trials used the same fixture commit, thinking off, temperature zero, and requested seed 42. The coding task ran with the 278,528-token limit. The separate retrieval test supplied the full 272,000-token prompt. Cached decode compares three requests per profile with 9,725 cached input tokens and the same 256-token output limit. Both profiles returned the expected code in all three warm Pi trials and produced the exact code-only reply once each.
-
-**UD-IQ4_XS stays the Pi default.** GSQ-RCO read the long uncached prompt faster. UD-IQ4_XS completed both coding trials, generated cached replies about 4.2× faster, and returned warm Pi follow-ups about 3.4× faster. [Raw GSQ-RCO and UD-IQ4_XS results](benchmarks/gsq-rco-272k-comparison.json)
+**UD-IQ4_XS with suffix lookup stays the Pi default.** Native Windows GSQ-RCO gave the fastest cached decode and warm tool follow-up in its comparison, while the default finished both full coding tasks sooner with zero unexpected tool errors. The updated MTP draft showed no speed gain over the previous draft in these trials. [Raw previous and updated MTP results](benchmarks/unsloth-mtp-272k-comparison.json)
 
 ### Engine-only A/B at 278,528 context
 
