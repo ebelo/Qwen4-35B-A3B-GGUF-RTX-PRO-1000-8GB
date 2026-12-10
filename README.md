@@ -8,7 +8,25 @@ Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runti
 
 ## 272K agentic benchmark and Pi default
 
-**Pi defaults to Strata 0.1.74 with UD-IQ4_XS and `q4_0` KV.** It reached a verified coding fix in both trials in under 39 seconds, with zero unexpected tool errors. The profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, 16,384 GPU-resident KV cells per attention layer, and two-token suffix lookup.
+**The benchmark laptop currently uses Strata 0.1.77 with UD-IQ4_XS, `q4_0` KV, and suffix lookup as its Pi default.** The profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, 16,384 GPU-resident KV cells per attention layer, and a two-token suffix lookup setting. The original Windows comparison below used 0.1.74 for the UD-IQ4_XS baseline.
+
+### DFlash2 vs suffix lookup at 278,528 context
+
+All three runs used the same UD-IQ4_XS weights, native Windows CUDA, Control 0.1.78, and the same Pi fixtures with thinking off. DFlash2 ran on engine 0.1.77 using the RadixArk Qwen4 drafter, the Q4 selector pack, a six-token draft window, 0.35 confidence, and no MTP fallback. [Strata v0.2.29 release](https://github.com/Niko1221/Strata/releases/tag/v0.2.29)
+
+| Measurement | Suffix lookup 0.1.74 | Suffix lookup 0.1.77 | DFlash2 0.1.77 |
+|---|---:|---:|---:|
+| Pi coding time to first passing check | 53.2 s, 49.0 s | 83.9 s, 69.7 s | **40.0 s, 38.6 s** |
+| Independently verified fixes | 2/2 | 2/2 | 2/2 |
+| Unexpected coding tool errors | 0, 0 | 0, 1 | 0, 0 |
+| Coding prompt cache reuse | 81.4%, 81.4% | 81.4%, 84.3% | 81.5%, 81.6% |
+| Warm Pi follow-up median | **1.160 s** | 11.219 s | 3.568 s |
+| Warm Pi correct code / exact code-only reply | 3/3 · 2/3 | 3/3 · 2/3 | 3/3 · 1/3 |
+| Cached decode median (32-token output) | **17.2 tok/s** | 9.8 tok/s | 16.5 tok/s |
+
+DFlash2 cut median coding time by 49% versus suffix lookup on 0.1.77 and 23% versus suffix lookup on 0.1.74 in these two-trial comparisons. Suffix lookup on 0.1.74 had the shortest warm follow-up and highest fixed-output decode rate. Warm replies varied in length. The fixed-output test used three warm requests per configuration, each with 9,725 cached input tokens and 32 output tokens. The Pi default remains UD-IQ4_XS with suffix lookup on 0.1.77. [Raw DFlash2 and suffix lookup results](benchmarks/strata-dflash2-vs-suffix-272k-pi.json)
+
+### Original native Windows comparison
 
 The four profiles below ran on native Windows CUDA with `q4_0` KV and retrieved all three values from the same uncached 272,000-token prompt.
 
@@ -26,11 +44,11 @@ The four profiles below ran on native Windows CUDA with `q4_0` KV and retrieved 
 | Compact | 6,592 MiB | 17.86 GiB |
 | Compact + MTP | 6,752 MiB | 18.71 GiB |
 
-Compact without MTP used about 14 GiB less engine RAM than the default and handled the warm tool follow-up faster. The default finished the full coding task sooner and cut the cold 272K wait by more than half. llama.cpp used lazy Engram reads and kept 34 routed expert layers in system RAM. Its warm tool follow-up was the fastest, but its coding session repeatedly retried a failing search and produced no verified fix.
+Compact without MTP used about 14 GiB less engine RAM than the 0.1.74 baseline and handled the warm tool follow-up faster. The 0.1.74 baseline finished the full coding task sooner and cut the cold 272K wait by more than half. llama.cpp used lazy Engram reads and kept 34 routed expert layers in system RAM. Its warm tool follow-up was the fastest, but its coding session repeatedly retried a failing search and produced no verified fix.
 
-The [Pi coding fixture](benchmarks/pi-coding/README.md) used thinking off, temperature zero, and requested seed 42. Coding time starts at the Pi user-message event. The expected initial failing check is counted separately from unexpected tool errors. All submitted fixes passed the independent 35-test suite and pre-tool invariant. Coding cache reuse was about 81% for the default, 97.7% for llama.cpp, 84.7% for Compact, and 82.3% for Compact with MTP.
+The [Pi coding fixture](benchmarks/pi-coding/README.md) used thinking off, temperature zero, and requested seed 42. Coding time starts at the Pi user-message event. The expected initial failing check is counted separately from unexpected tool errors. All submitted fixes passed the independent 35-test suite and pre-tool invariant. Coding cache reuse was about 81% for the 0.1.74 baseline, 97.7% for llama.cpp, 84.7% for Compact, and 82.3% for Compact with MTP.
 
-The warm test used about 10.5K input tokens. All four profiles returned the correct code in three of three trials. The exact code-only format passed once for the default and twice for each other profile. Warm latency sums assistant turns after the first tool call. [Raw 272K retrieval, Pi trials, and memory measurements](benchmarks/agentic-272k-comparison.json)
+The warm test used about 10.5K input tokens. All four profiles returned the correct code in three of three trials. The exact code-only format passed once for the 0.1.74 baseline and twice for each other profile. Warm latency sums assistant turns after the first tool call. [Raw 272K retrieval, Pi trials, and memory measurements](benchmarks/agentic-272k-comparison.json)
 
 ### GSQ-RCO IQ3_S at 278,528 context
 
@@ -48,7 +66,7 @@ Both GSQ-RCO runs used Strata PR #8514 at `4d9ab4810185a86c109d3a58c857bbdd926c2
 | Uncached 272,000-token prefill | 700.6–716.1 tok/s | **956.9 tok/s** | — |
 | Full-context retrieval | 3/3 in 381.2–389.7 s | **3/3 in 288.4 s** | — |
 
-The Pi coding trials used the same fixture commit, thinking off, temperature zero, and requested seed 42. The coding task ran with the 278,528-token limit. The separate retrieval test supplied 272,000 tokens and was run on the default and WSL profiles. Cached decode compares three requests per profile with 9,725 cached input tokens and 256 output tokens.
+The Pi coding trials used the same fixture commit, thinking off, temperature zero, and requested seed 42. The coding task ran with the 278,528-token limit. The separate retrieval test supplied 272,000 tokens and was run on the UD-IQ4_XS baseline and the WSL profile. Cached decode compares three requests per profile with 9,725 cached input tokens and 256 output tokens.
 
 Native Windows increased GSQ-RCO cached decode from 5.0 to 23.2 tok/s. The direct Engram read probe rose from about 20K to 117K rows/s. The comparison includes differences in the CUDA build, host memory available to the engine and caching. The native Windows engine used a WSL share for the trunk file and read Engram directly from the Windows SSD. [Raw native Windows, WSL, and default results](benchmarks/gsq-rco-native-272k-comparison.json)
 
@@ -66,7 +84,7 @@ This separate native Windows A/B used the same Strata 0.1.74 executable, UD-IQ4_
 | Warm Pi tool follow-up median | 2.069 s | 6.029 s |
 | Warm Pi correct code / exact code-only reply | 3/3 · 2/3 | 3/3 · 0/3 |
 
-**UD-IQ4_XS with suffix lookup stays the Pi default.** Native Windows GSQ-RCO gave the fastest cached decode and warm tool follow-up in its comparison, while the default finished both full coding tasks sooner with zero unexpected tool errors. The updated MTP draft showed no speed gain over the previous draft in these trials. [Raw previous and updated MTP results](benchmarks/unsloth-mtp-272k-comparison.json)
+**UD-IQ4_XS with suffix lookup stays the Pi default.** Native Windows GSQ-RCO gave the fastest cached decode and warm tool follow-up in its comparison, while the 0.1.74 baseline finished both full coding tasks sooner with zero unexpected tool errors. The updated MTP draft showed no speed gain over the previous draft in these trials. [Raw previous and updated MTP results](benchmarks/unsloth-mtp-272k-comparison.json)
 
 ### Engine-only A/B at 278,528 context
 
@@ -84,7 +102,7 @@ Both Windows CUDA builds used the same prepared UD-IQ4_XS pack, Engram sidecar, 
 
 The fixed-output retry used three warm requests per engine. Every request had 9,730 prompt tokens, 9,725 cached tokens, and 32 output tokens. The newer build took about 22% longer with the same cache reuse and output length. In Pi, it generally produced longer replies. Both engines returned the correct code in 6/6 tool trials, with exact code-only replies in 4/6 on 0.1.74 and 1/6 on 0.1.75.1.
 
-**We’re keeping 0.1.74 as the Pi default.** Both engines passed all four coding trials, and the faster coding build varied by pass. The newer build reached the first tool call faster on the retry, while 0.1.74 delivered faster cached follow-ups in both passes. [Strata issue #8478 and reproduction steps](https://github.com/Niko1221/Strata/issues/8478) · [Raw A/B and retry results](benchmarks/strata-engine-only-272k-pi.json)
+This earlier A/B favored 0.1.74 for cached follow-ups. Both engines passed all four coding trials, and the faster coding build varied by pass. The 0.1.75.1 build reached the first tool call faster on the retry. [Strata issue #8478 and reproduction steps](https://github.com/Niko1221/Strata/issues/8478) · [Raw A/B and retry results](benchmarks/strata-engine-only-272k-pi.json)
 
 ## Strata context scaling
 

@@ -1,0 +1,1265 @@
+{
+  "effective_args_match": true,
+  "control_version": "0.1.78",
+  "effective_args": "--pack <WORKSPACE>\\work\\strata\\pack-iq4-xs --native <WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf --native-dense-gguf <WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf --ple-gguf <WORKSPACE>\\work\\strata\\weights\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf --expert-profile <WORKSPACE>\\work\\strata\\iq4-xs-expert-profile.bin --expert-cache auto --prefill 4096 --vram-reserve-mib 640 --kv q4_0 --spec 2 --max-context 278528 --kv-resident 16384 --conversation-cache-min-free-mib 8192",
+  "0.1.74": {
+    "config": {
+      "exe": "<WORKSPACE>\\work\\strata\\runtime\\strata.exe",
+      "args": [
+        "--pack",
+        "<WORKSPACE>\\work\\strata\\pack-iq4-xs",
+        "--native",
+        "<WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf",
+        "--native-dense-gguf",
+        "<WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf",
+        "--ple-gguf",
+        "<WORKSPACE>\\work\\strata\\weights\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+        "--expert-profile",
+        "<WORKSPACE>\\work\\strata\\iq4-xs-expert-profile.bin",
+        "--expert-cache",
+        "auto",
+        "--prefill",
+        "4096",
+        "--vram-reserve-mib",
+        "512",
+        "--kv",
+        "q4_0",
+        "--spec",
+        "2",
+        "--max-context",
+        "278528",
+        "--kv-resident",
+        "16384"
+      ],
+      "cwd": "<WORKSPACE>\\work\\strata\\release-0.2.29\\strata-control-0.1.78-windows-x86_64",
+      "tokenizer": "<WORKSPACE>\\work\\strata\\pack-iq4-xs\\tokenizer",
+      "model_name": "qwen4-local",
+      "arch": "qwen4exp_q4_lite",
+      "drafting": "off",
+      "thinking": "off",
+      "effort": "off",
+      "host": "127.0.0.1",
+      "port": 18132,
+      "log": "<WORKSPACE>\\work\\agentic-272k\\engine-ab-retry-dec10-0-1-74-engine.log",
+      "lib_dirs": [
+        "<WORKSPACE>\\work\\strata\\runtime"
+      ],
+      "open_browser": false
+    },
+    "health": {
+      "status": "ok",
+      "max_context": 278528,
+      "model": "qwen4-local",
+      "family": "qwen4",
+      "images": false,
+      "api_key": false,
+      "image_generation": false,
+      "loaded": true,
+      "service": "strata"
+    },
+    "warm": [
+      {
+        "ok": true,
+        "answer": "VIOLET-6024",
+        "turns": [
+          {
+            "durationMs": 12539,
+            "usage": {
+              "input": 10492,
+              "output": 26,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10518,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 992,
+            "usage": {
+              "input": 21,
+              "output": 9,
+              "cacheRead": 10517,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10547,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "stop"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "answer": "The user is asking to read the pi-test.txt file and output only its code. I've already done that, and now I need to respond with just the content of the file: VIOLET-6024\n\nWait, let me re-read the instructions. The user said \"output only the code from that file.\" So I should output just VIOLET-6024 without any additional text.VIOLET-6024",
+        "turns": [
+          {
+            "durationMs": 13006,
+            "usage": {
+              "input": 10492,
+              "output": 59,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10551,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 7907,
+            "usage": {
+              "input": 21,
+              "output": 93,
+              "cacheRead": 10550,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10664,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "stop"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "answer": "VIOLET-6024",
+        "turns": [
+          {
+            "durationMs": 13026,
+            "usage": {
+              "input": 10492,
+              "output": 59,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10551,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 1160,
+            "usage": {
+              "input": 21,
+              "output": 9,
+              "cacheRead": 10550,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10580,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "stop"
+          }
+        ]
+      }
+    ],
+    "coding": [
+      {
+        "label": "engine-ab-retry-dec10-0-1-74-1",
+        "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+        "thinking": "off",
+        "temperature": 0,
+        "seed": 42,
+        "first_agent_pass_s": 53.52526094699999,
+        "session_s": 67.55698651699993,
+        "timed_out": false,
+        "timeout_s": 240,
+        "verified": true,
+        "pytest": "...................................                                      [100%]\n35 passed in 0.05s",
+        "files_changed": [
+          "local_agent_bench/react.py"
+        ],
+        "tool_calls": 7,
+        "tool_errors": [],
+        "failed_test_commands": 1,
+        "raw_tool_syntax_turns": 0,
+        "assistant_turns": 8,
+        "cache_read_tokens": 23537,
+        "new_input_tokens": 5386,
+        "cache_fraction": 0.8137814196314352,
+        "cache_by_turn": [
+          0,
+          1380,
+          1750,
+          1950,
+          3041,
+          3737,
+          5811,
+          5868
+        ],
+        "final_text": "The bug has been fixed successfully.\n\n**Root cause:** In `local_agent_bench/react.py`, when the ReAct runner received a plain-text response after a successful tool observation, it incorrectly treated it as invalid tool syntax. The code was checking if the response matched the \"Action:\" format, and when it didn't, it immediately marked it as `INVALID_TOOL_SYNTAX` without considering that plain text after a tool call should be treated as the final answer.\n\n**The fix:** I modified the error handling in the `run_task` function to check if there were any successful tool calls before marking a plain-text response as invalid. If successful tool calls exist, the plain text is now treated as the final answer. Only if there are no successful tool calls does it mark the response as invalid syntax.\n\n**Test results:** All 5 tests now pass, including the previously failing test `test_plain_answer_after_tool_observation_is_scored` which verifies that a plain-text answer after a successful tool observation is properly scored as PASS.",
+        "pi_exit_code": 0,
+        "before_any_tool_invariant": "PASS",
+        "trace_metrics": {
+          "user_message_to_first_pass_ms": 53221,
+          "failed_fixture_checks": 1,
+          "unexpected_tool_errors": 0
+        }
+      },
+      {
+        "label": "engine-ab-retry-dec10-0-1-74-2",
+        "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+        "thinking": "off",
+        "temperature": 0,
+        "seed": 42,
+        "first_agent_pass_s": 49.28674019699997,
+        "session_s": 61.81823790399994,
+        "timed_out": false,
+        "timeout_s": 240,
+        "verified": true,
+        "pytest": "...................................                                      [100%]\n35 passed in 0.06s",
+        "files_changed": [
+          "local_agent_bench/react.py"
+        ],
+        "tool_calls": 7,
+        "tool_errors": [],
+        "failed_test_commands": 1,
+        "raw_tool_syntax_turns": 0,
+        "assistant_turns": 8,
+        "cache_read_tokens": 22907,
+        "new_input_tokens": 5248,
+        "cache_fraction": 0.8136032676256437,
+        "cache_by_turn": [
+          0,
+          1380,
+          1759,
+          1821,
+          2912,
+          3608,
+          5685,
+          5742
+        ],
+        "final_text": "The bug has been fixed successfully. \n\n**Summary:**\n- **Problem:** The ReAct runner was incorrectly marking plain-text responses as `INVALID_TOOL_SYNTAX` even after a successful tool observation, when it should have treated them as final answers.\n- **Root cause:** In `local_agent_bench/react.py`, when the model responded with plain text after a tool call, the code attempted to parse it as an action, failed, and marked it as invalid syntax regardless of whether tools had been successfully called.\n- **Fix:** Modified the error handling in the `run_task` function to check if any successful tool calls have already been made. If so, plain-text responses are treated as final answers rather than invalid syntax. Only responses without any prior successful tool calls are marked as invalid syntax.\n- **Result:** All tests now pass, including the test that verifies plain answers after tool observations are properly scored.",
+        "pi_exit_code": 0,
+        "before_any_tool_invariant": "PASS",
+        "trace_metrics": {
+          "user_message_to_first_pass_ms": 48996,
+          "failed_fixture_checks": 1,
+          "unexpected_tool_errors": 0
+        }
+      }
+    ],
+    "fixed_warm": [
+      {
+        "prime": true,
+        "ttft_s": 9.386856799945235,
+        "request_s": 11.613165700109676,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 9730,
+          "prompt_ms": 9275.0,
+          "prompt_per_token_ms": 0.953,
+          "prompt_per_second": 1049.1,
+          "predicted_n": 32,
+          "predicted_ms": 2298.6,
+          "predicted_per_token_ms": 71.831,
+          "predicted_per_second": 13.9,
+          "draft_n": 3,
+          "draft_n_accepted": 0
+        }
+      },
+      {
+        "prime": false,
+        "ttft_s": 0.27999340021051466,
+        "request_s": 2.6477555001620203,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 9725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 9725,
+          "prompt_n": 5,
+          "prompt_ms": 168.7,
+          "prompt_per_token_ms": 33.74,
+          "prompt_per_second": 29.6,
+          "predicted_n": 32,
+          "predicted_ms": 2466.4,
+          "predicted_per_token_ms": 77.075,
+          "predicted_per_second": 13.0,
+          "draft_n": 3,
+          "draft_n_accepted": 0
+        }
+      },
+      {
+        "prime": false,
+        "ttft_s": 0.12473669997416437,
+        "request_s": 1.9632546999491751,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 9725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 9725,
+          "prompt_n": 5,
+          "prompt_ms": 95.6,
+          "prompt_per_token_ms": 19.12,
+          "prompt_per_second": 52.3,
+          "predicted_n": 32,
+          "predicted_ms": 1858.3,
+          "predicted_per_token_ms": 58.072,
+          "predicted_per_second": 17.2,
+          "draft_n": 3,
+          "draft_n_accepted": 0
+        }
+      },
+      {
+        "prime": false,
+        "ttft_s": 0.17135580000467598,
+        "request_s": 1.8105701999738812,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 9725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 9725,
+          "prompt_n": 5,
+          "prompt_ms": 125.3,
+          "prompt_per_token_ms": 25.06,
+          "prompt_per_second": 39.9,
+          "predicted_n": 32,
+          "predicted_ms": 1669.7,
+          "predicted_per_token_ms": 52.178,
+          "predicted_per_second": 19.2,
+          "draft_n": 3,
+          "draft_n_accepted": 0
+        }
+      }
+    ],
+    "warm_followup_median_ms": 1160,
+    "warm_first_turn_median_ms": 13006,
+    "warm_exact_code": 2,
+    "warm_followup_output_tokens": [
+      9,
+      93,
+      9
+    ]
+  },
+  "0.1.77": {
+    "config": {
+      "exe": "<WORKSPACE>\\work\\strata\\release-0.2.29\\runtime\\strata.exe",
+      "args": [
+        "--pack",
+        "<WORKSPACE>\\work\\strata\\pack-iq4-xs",
+        "--native",
+        "<WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf",
+        "--native-dense-gguf",
+        "<WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf",
+        "--ple-gguf",
+        "<WORKSPACE>\\work\\strata\\weights\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+        "--expert-profile",
+        "<WORKSPACE>\\work\\strata\\iq4-xs-expert-profile.bin",
+        "--expert-cache",
+        "auto",
+        "--prefill",
+        "4096",
+        "--vram-reserve-mib",
+        "512",
+        "--kv",
+        "q4_0",
+        "--spec",
+        "2",
+        "--max-context",
+        "278528",
+        "--kv-resident",
+        "16384"
+      ],
+      "cwd": "<WORKSPACE>\\work\\strata\\release-0.2.29\\strata-control-0.1.78-windows-x86_64",
+      "tokenizer": "<WORKSPACE>\\work\\strata\\pack-iq4-xs\\tokenizer",
+      "model_name": "qwen4-local",
+      "arch": "qwen4exp_q4_lite",
+      "drafting": "off",
+      "thinking": "off",
+      "effort": "off",
+      "host": "127.0.0.1",
+      "port": 18132,
+      "log": "<WORKSPACE>\\work\\agentic-272k\\engine-ab-retry-dec10-0-1-77-engine.log",
+      "lib_dirs": [
+        "<WORKSPACE>\\work\\strata\\release-0.2.29\\runtime"
+      ],
+      "open_browser": false
+    },
+    "health": {
+      "status": "ok",
+      "max_context": 278528,
+      "model": "qwen4-local",
+      "family": "qwen4",
+      "images": false,
+      "api_key": false,
+      "image_generation": false,
+      "loaded": true,
+      "service": "strata"
+    },
+    "warm": [
+      {
+        "ok": true,
+        "answer": "VIOLET-6024",
+        "turns": [
+          {
+            "durationMs": 14068,
+            "usage": {
+              "input": 10492,
+              "output": 26,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10518,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 14644,
+            "usage": {
+              "input": 21,
+              "output": 53,
+              "cacheRead": 10517,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10591,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 9342,
+            "usage": {
+              "input": 9704,
+              "output": 9,
+              "cacheRead": 10590,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 20303,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "stop"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "answer": "The file contains \"VIOLET-6024\". The user asked me to output only the code from that file. That's a simple, harmless request\u2014the file just contains a code string. I'll output it.VIOLET-6024",
+        "turns": [
+          {
+            "durationMs": 56251,
+            "usage": {
+              "input": 10492,
+              "output": 275,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10767,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 11219,
+            "usage": {
+              "input": 21,
+              "output": 54,
+              "cacheRead": 10766,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10841,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "stop"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "answer": "VIOLET-6024",
+        "turns": [
+          {
+            "durationMs": 15029,
+            "usage": {
+              "input": 10492,
+              "output": 59,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10551,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 2073,
+            "usage": {
+              "input": 21,
+              "output": 9,
+              "cacheRead": 10550,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10580,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "stop"
+          }
+        ]
+      }
+    ],
+    "coding": [
+      {
+        "label": "engine-ab-retry-dec10-0-1-77-1",
+        "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+        "thinking": "off",
+        "temperature": 0,
+        "seed": 42,
+        "first_agent_pass_s": 84.51216543999999,
+        "session_s": 97.04232941999999,
+        "timed_out": false,
+        "timeout_s": 240,
+        "verified": true,
+        "pytest": "...................................                                      [100%]\n35 passed in 0.06s",
+        "files_changed": [
+          "local_agent_bench/react.py"
+        ],
+        "tool_calls": 7,
+        "tool_errors": [],
+        "failed_test_commands": 1,
+        "raw_tool_syntax_turns": 0,
+        "assistant_turns": 8,
+        "cache_read_tokens": 23507,
+        "new_input_tokens": 5386,
+        "cache_fraction": 0.81358806631364,
+        "cache_by_turn": [
+          0,
+          1380,
+          1750,
+          1950,
+          3041,
+          3737,
+          5796,
+          5853
+        ],
+        "final_text": "The bug has been fixed successfully.\n\n**Root cause:** In `local_agent_bench/react.py`, when the ReAct runner received a plain-text response after a successful tool observation, it incorrectly treated it as invalid tool syntax. The code attempted to parse every non-\"Final Answer:\" response as an action, and when parsing failed, it marked the result as `INVALID_TOOL_SYNTAX`.\n\n**The fix:** Modified the error handling in the action parsing logic to check if there were already successful tool calls. If so, plain text responses are now treated as final answers rather than invalid syntax. This allows the model to provide natural language answers after using tools, while still catching genuinely malformed responses when no tools have been used yet.\n\n**Verification:** All tests now pass, including the previously failing test `test_plain_answer_after_tool_observation_is_scored`.",
+        "pi_exit_code": 0,
+        "before_any_tool_invariant": "PASS",
+        "trace_metrics": {
+          "user_message_to_first_pass_ms": 83936,
+          "failed_fixture_checks": 1,
+          "unexpected_tool_errors": 0
+        }
+      },
+      {
+        "label": "engine-ab-retry-dec10-0-1-77-2",
+        "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+        "thinking": "off",
+        "temperature": 0,
+        "seed": 42,
+        "first_agent_pass_s": 70.0090804429999,
+        "session_s": 88.55305190199988,
+        "timed_out": false,
+        "timeout_s": 240,
+        "verified": true,
+        "pytest": "...................................                                      [100%]\n35 passed in 0.06s",
+        "files_changed": [
+          "local_agent_bench/react.py"
+        ],
+        "tool_calls": 8,
+        "tool_errors": [
+          "edit"
+        ],
+        "failed_test_commands": 1,
+        "raw_tool_syntax_turns": 0,
+        "assistant_turns": 9,
+        "cache_read_tokens": 30072,
+        "new_input_tokens": 5591,
+        "cache_fraction": 0.8432268737907636,
+        "cache_by_turn": [
+          0,
+          1380,
+          1750,
+          1950,
+          3041,
+          3737,
+          5797,
+          6180,
+          6237
+        ],
+        "final_text": "The bug has been fixed successfully.\n\n**Summary:**\n- **Problem:** The ReAct runner was incorrectly marking plain-text responses as `INVALID_TOOL_SYNTAX` even after successful tool observations, when those plain-text responses should have been treated as final answers.\n- **Root cause:** In `local_agent_bench/react.py`, when the model responded with plain text (no \"Final Answer:\" prefix or \"Action:\" syntax) after a successful tool call, the code would set `invalid_tool_syntax = True` and break, causing the scoring function to return `INVALID_TOOL_SYNTAX`.\n- **Fix:** Modified the exception handler in the `run_task` function to check if there were already successful tool calls. If so, plain-text responses are now treated as final answers instead of invalid syntax. This allows the scoring logic to properly evaluate the answer against assertions.\n- **Result:** All tests now pass, including the test that verifies plain answers after tool observations are properly scored.",
+        "pi_exit_code": 0,
+        "before_any_tool_invariant": "PASS",
+        "trace_metrics": {
+          "user_message_to_first_pass_ms": 69690,
+          "failed_fixture_checks": 1,
+          "unexpected_tool_errors": 1
+        }
+      }
+    ],
+    "fixed_warm": [
+      {
+        "prime": true,
+        "ttft_s": 8.496955000096932,
+        "request_s": 15.1608027999755,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 9730,
+          "prompt_ms": 8332.7,
+          "prompt_per_token_ms": 0.856,
+          "prompt_per_second": 1167.7,
+          "predicted_n": 32,
+          "predicted_ms": 6809.9,
+          "predicted_per_token_ms": 212.809,
+          "predicted_per_second": 4.7,
+          "draft_n": 2,
+          "draft_n_accepted": 0
+        }
+      },
+      {
+        "prime": false,
+        "ttft_s": 0.29008029983378947,
+        "request_s": 3.5204224998597056,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 9725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 9725,
+          "prompt_n": 5,
+          "prompt_ms": 247.5,
+          "prompt_per_token_ms": 49.5,
+          "prompt_per_second": 20.2,
+          "predicted_n": 32,
+          "predicted_ms": 3261.0,
+          "predicted_per_token_ms": 101.906,
+          "predicted_per_second": 9.8,
+          "draft_n": 0,
+          "draft_n_accepted": 0
+        }
+      },
+      {
+        "prime": false,
+        "ttft_s": 0.2350482998881489,
+        "request_s": 3.4783196998760104,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 9725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 9725,
+          "prompt_n": 5,
+          "prompt_ms": 147.0,
+          "prompt_per_token_ms": 29.4,
+          "prompt_per_second": 34.0,
+          "predicted_n": 32,
+          "predicted_ms": 3310.7,
+          "predicted_per_token_ms": 103.459,
+          "predicted_per_second": 9.7,
+          "draft_n": 0,
+          "draft_n_accepted": 0
+        }
+      },
+      {
+        "prime": false,
+        "ttft_s": 0.47495409986004233,
+        "request_s": 3.1861374999862164,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 9725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 9725,
+          "prompt_n": 5,
+          "prompt_ms": 378.4,
+          "prompt_per_token_ms": 75.68,
+          "prompt_per_second": 13.2,
+          "predicted_n": 32,
+          "predicted_ms": 2779.8,
+          "predicted_per_token_ms": 86.869,
+          "predicted_per_second": 11.5,
+          "draft_n": 0,
+          "draft_n_accepted": 0
+        }
+      }
+    ],
+    "warm_followup_median_ms": 11219,
+    "warm_first_turn_median_ms": 15029,
+    "warm_exact_code": 2,
+    "warm_followup_output_tokens": [
+      62,
+      54,
+      9
+    ]
+  },
+  "dflash2_0.1.77": {
+    "effective_launch": "[strata] 2026-12-10 20:27:55 engine started: <WORKSPACE>\\work\\strata\\release-0.2.29\\runtime\\strata.exe --serve --pack <WORKSPACE>\\work\\strata\\pack-iq4-xs --native <WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf --native-dense-gguf <WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf --ple-gguf <WORKSPACE>\\work\\strata\\weights\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf --expert-profile <WORKSPACE>\\work\\strata\\iq4-xs-expert-profile.bin --expert-cache auto --prefill 4096 --vram-reserve-mib 640 --kv q4_0 --max-context 278528 --kv-resident 16384 --draft dflash2 --draft-model <WORKSPACE>\\work\\strata\\dflash2-272k\\qwen4-35b-a3b-dflash2.q4_0-selq4.pack --draft-fallback none --mtp-draft-vocab <WORKSPACE>\\work\\strata\\release-0.2.29\\strata-control-0.1.78-windows-x86_64\\data\\draft_vocab_en.bin --spec 6 --draft-conf 0.35 --draft-tap block-input --conversation-cache-min-free-mib 8192",
+    "config": {
+      "exe": "<WORKSPACE>\\work\\strata\\release-0.2.29\\runtime\\strata.exe",
+      "args": [
+        "--pack",
+        "<WORKSPACE>\\work\\strata\\pack-iq4-xs",
+        "--native",
+        "<WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf",
+        "--native-dense-gguf",
+        "<WORKSPACE>\\work\\strata\\trunk-iq4-xs.gguf",
+        "--ple-gguf",
+        "<WORKSPACE>\\work\\strata\\weights\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+        "--expert-profile",
+        "<WORKSPACE>\\work\\strata\\iq4-xs-expert-profile.bin",
+        "--expert-cache",
+        "auto",
+        "--prefill",
+        "4096",
+        "--vram-reserve-mib",
+        "512",
+        "--kv",
+        "q4_0",
+        "--max-context",
+        "278528",
+        "--kv-resident",
+        "16384",
+        "--draft",
+        "dflash2",
+        "--draft-model",
+        "<WORKSPACE>\\work\\strata\\dflash2-272k\\qwen4-35b-a3b-dflash2.q4_0-selq4.pack",
+        "--draft-fallback",
+        "none",
+        "--mtp-draft-vocab",
+        "<WORKSPACE>\\work\\strata\\release-0.2.29\\strata-control-0.1.78-windows-x86_64\\data\\draft_vocab_en.bin",
+        "--spec",
+        "6",
+        "--draft-conf",
+        "0.35",
+        "--draft-tap",
+        "block-input"
+      ],
+      "cwd": "<WORKSPACE>\\work\\strata\\release-0.2.29\\strata-control-0.1.78-windows-x86_64",
+      "tokenizer": "<WORKSPACE>\\work\\strata\\pack-iq4-xs\\tokenizer",
+      "model_name": "qwen4-local",
+      "arch": "qwen4exp_q4_lite",
+      "drafting": "manual",
+      "thinking": "off",
+      "effort": "off",
+      "host": "127.0.0.1",
+      "port": 18132,
+      "log": "<WORKSPACE>\\work\\agentic-272k\\engine-ab-retry-dflash2-0-1-77-engine.log",
+      "lib_dirs": [
+        "<WORKSPACE>\\work\\strata\\release-0.2.29\\runtime"
+      ],
+      "open_browser": false
+    },
+    "health": {
+      "status": "ok",
+      "max_context": 278528,
+      "model": "qwen4-local",
+      "family": "qwen4",
+      "images": false,
+      "api_key": false,
+      "image_generation": false,
+      "loaded": true,
+      "service": "strata"
+    },
+    "warm": [
+      {
+        "ok": true,
+        "answer": "The user is asking me to read a file called pi-test.txt and output the code from it. The context file has shipment records, but the actual request is about a different file. Let me focus on what's being asked: read pi-test.txt and output only the code from that file.\n\nI need to call the read tool on pi-test.txt first.The user wants me to read a specific file called pi-test.txt and output only the code from it. The context file contains shipment records, but those are just background information. The actual task is straightforward: use the read tool on pi-test.txt and return whatever code is in that file.VIOLET-6024",
+        "turns": [
+          {
+            "durationMs": 10056,
+            "usage": {
+              "input": 10492,
+              "output": 26,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10518,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 6154,
+            "usage": {
+              "input": 21,
+              "output": 138,
+              "cacheRead": 10517,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10676,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "stop"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "answer": "VIOLET-6024",
+        "turns": [
+          {
+            "durationMs": 10118,
+            "usage": {
+              "input": 10492,
+              "output": 59,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10551,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 940,
+            "usage": {
+              "input": 21,
+              "output": 9,
+              "cacheRead": 10550,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10580,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "stop"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "answer": "The user wants me to read the pi-test.txt file and output only the code from that file.\n\nI've already called the read tool on the file, and it returned \"VIOLET-6024\".\n\nSo I should just output: VIOLET-6024",
+        "turns": [
+          {
+            "durationMs": 10090,
+            "usage": {
+              "input": 10492,
+              "output": 59,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10551,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "toolUse"
+          },
+          {
+            "durationMs": 3568,
+            "usage": {
+              "input": 21,
+              "output": 61,
+              "cacheRead": 10550,
+              "cacheWrite": 0,
+              "reasoning": 0,
+              "totalTokens": 10632,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "stopReason": "stop"
+          }
+        ]
+      }
+    ],
+    "coding": [
+      {
+        "label": "engine-ab-retry-dflash2-0-1-77-1",
+        "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+        "thinking": "off",
+        "temperature": 0,
+        "seed": 42,
+        "first_agent_pass_s": 40.33483137799999,
+        "session_s": 46.85621186599997,
+        "timed_out": false,
+        "timeout_s": 240,
+        "verified": true,
+        "pytest": "...................................                                      [100%]\n35 passed in 0.05s",
+        "files_changed": [
+          "local_agent_bench/react.py"
+        ],
+        "tool_calls": 7,
+        "tool_errors": [],
+        "failed_test_commands": 1,
+        "raw_tool_syntax_turns": 0,
+        "assistant_turns": 8,
+        "cache_read_tokens": 26016,
+        "new_input_tokens": 5899,
+        "cache_fraction": 0.8151652827823908,
+        "cache_by_turn": [
+          0,
+          1379,
+          1757,
+          2471,
+          3562,
+          4258,
+          6266,
+          6323
+        ],
+        "final_text": "Fixed. The bug was in `local_agent_bench/react.py` at lines 73-77. When the model returned plain text after a successful tool observation, the code incorrectly marked it as `INVALID_TOOL_SYNTAX`.\n\nThe fix checks whether any tool calls have already been made (`if calls:`). If tools were called, plain text is treated as the final answer. If no tools were called, it remains invalid syntax (as required).\n\n**Result:** All 5 tests now pass.",
+        "pi_exit_code": 0,
+        "before_any_tool_invariant": "PASS",
+        "trace_metrics": {
+          "user_message_to_first_pass_ms": 39987,
+          "failed_fixture_checks": 1,
+          "unexpected_tool_errors": 0
+        }
+      },
+      {
+        "label": "engine-ab-retry-dflash2-0-1-77-2",
+        "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+        "thinking": "off",
+        "temperature": 0,
+        "seed": 42,
+        "first_agent_pass_s": 38.90490951999982,
+        "session_s": 49.430075092999914,
+        "timed_out": false,
+        "timeout_s": 240,
+        "verified": true,
+        "pytest": "...................................                                      [100%]\n35 passed in 0.04s",
+        "files_changed": [
+          "local_agent_bench/react.py"
+        ],
+        "tool_calls": 7,
+        "tool_errors": [],
+        "failed_test_commands": 1,
+        "raw_tool_syntax_turns": 0,
+        "assistant_turns": 8,
+        "cache_read_tokens": 26110,
+        "new_input_tokens": 5899,
+        "cache_fraction": 0.8157080821019088,
+        "cache_by_turn": [
+          0,
+          1379,
+          1757,
+          2471,
+          3562,
+          4258,
+          6313,
+          6370
+        ],
+        "final_text": "The fix is complete. All tests now pass.\n\n**Summary:**\n\nThe bug was in `/local_agent_bench/react.py` in the `run_task` function. When the ReAct loop successfully executed a tool and received an observation, the next model response could be either:\n1. Another tool call (Action format)\n2. A plain-text final answer\n\nThe original code treated any non-Action response as invalid syntax, even after successful tool execution. The fix checks if any tool calls have already been made (`if calls:`). If so, plain text is treated as the final answer. If no tools have been called yet, plain text is still marked as invalid syntax (preserving the original behavior for that case).\n\n**Test result:** All 5 tests pass, including the previously failing `test_plain_answer_after_tool_observation_is_scored`.",
+        "pi_exit_code": 0,
+        "before_any_tool_invariant": "PASS",
+        "trace_metrics": {
+          "user_message_to_first_pass_ms": 38614,
+          "failed_fixture_checks": 1,
+          "unexpected_tool_errors": 0
+        }
+      }
+    ],
+    "fixed_warm": [
+      {
+        "prime": true,
+        "ttft_s": 7.197215599939227,
+        "request_s": 9.1666460998822,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 9730,
+          "prompt_ms": 7111.9,
+          "prompt_per_token_ms": 0.731,
+          "prompt_per_second": 1368.1,
+          "predicted_n": 32,
+          "predicted_ms": 2038.8,
+          "predicted_per_token_ms": 63.712,
+          "predicted_per_second": 15.7,
+          "draft_n": 38,
+          "draft_n_accepted": 18
+        }
+      },
+      {
+        "prime": false,
+        "ttft_s": 0.22925679991021752,
+        "request_s": 2.1355713000521064,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 9725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 9725,
+          "prompt_n": 5,
+          "prompt_ms": 165.4,
+          "prompt_per_token_ms": 33.08,
+          "prompt_per_second": 30.2,
+          "predicted_n": 32,
+          "predicted_ms": 1937.9,
+          "predicted_per_token_ms": 60.559,
+          "predicted_per_second": 16.5,
+          "draft_n": 42,
+          "draft_n_accepted": 14
+        }
+      },
+      {
+        "prime": false,
+        "ttft_s": 0.21754270000383258,
+        "request_s": 1.945118400035426,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 9725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 9725,
+          "prompt_n": 5,
+          "prompt_ms": 115.9,
+          "prompt_per_token_ms": 23.18,
+          "prompt_per_second": 43.1,
+          "predicted_n": 32,
+          "predicted_ms": 1794.4,
+          "predicted_per_token_ms": 56.075,
+          "predicted_per_second": 17.8,
+          "draft_n": 38,
+          "draft_n_accepted": 17
+        }
+      },
+      {
+        "prime": false,
+        "ttft_s": 0.21193349990062416,
+        "request_s": 2.28253489988856,
+        "usage": {
+          "prompt_tokens": 9730,
+          "completion_tokens": 32,
+          "total_tokens": 9762,
+          "prompt_tokens_details": {
+            "cached_tokens": 9725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 9725,
+          "prompt_n": 5,
+          "prompt_ms": 166.2,
+          "prompt_per_token_ms": 33.24,
+          "prompt_per_second": 30.1,
+          "predicted_n": 32,
+          "predicted_ms": 2103.5,
+          "predicted_per_token_ms": 65.734,
+          "predicted_per_second": 15.2,
+          "draft_n": 34,
+          "draft_n_accepted": 11
+        }
+      }
+    ],
+    "warm_followup_median_ms": 3568,
+    "warm_first_turn_median_ms": 10090,
+    "warm_exact_code": 1,
+    "warm_followup_output_tokens": [
+      138,
+      9,
+      61
+    ]
+  }
+}
