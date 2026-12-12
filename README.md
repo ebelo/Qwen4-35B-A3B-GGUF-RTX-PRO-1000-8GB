@@ -4,11 +4,33 @@ Native Windows CUDA profiles for Qwen 4 on an Intel Core Ultra 7 265H laptop wit
 
 ## Quick start with Strata
 
-Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights and prepare the model. The launcher now defaults to `Pi272K`. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
+Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights and prepare the model. The checked-in launcher defaults to `Pi272K` with suffix lookup; the benchmark laptop's separately configured default uses DFlash2. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
 
 ## 272K agentic benchmark and Pi default
 
-**The benchmark laptop currently uses Strata 0.1.77 with UD-IQ4_XS, `q4_0` KV, and suffix lookup as its Pi default.** The profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, 16,384 GPU-resident KV cells per attention layer, and a two-token suffix lookup setting. The original Windows comparison below used 0.1.74 for the UD-IQ4_XS baseline.
+**The benchmark laptop uses Strata 0.1.77 with UD-IQ4_XS, `q4_0` KV, and DFlash2 as its Pi and OpenClaw default.** Its profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, and 16,384 GPU-resident KV cells per attention layer. Suffix lookup remains available for rollback. The checked-in setup uses the earlier 0.1.74 suffix profile and does not install the DFlash2 drafter.
+
+### December 11–12 engine retest at 278,528 context
+
+The same laptop ran one native Windows CUDA server at a time. Each profile processed the same **272,000-token prompt** and retrieved three markers. Pi coding used the same [fixture and prompt](benchmarks/pi-coding/README.md), starting commit, thinking off, temperature zero, and requested seed 42. Pi prompts were shorter than the retrieval prompt; 278,528 is the configured context capacity. Each coding profile ran twice; the warm Pi test ran three times.
+
+| Engine and model | 272K prefill (tok/s) | Cached decode (tok/s) | Pi time to passing tests (s) | Coding cache reuse | Unexpected coding tool errors | Warm follow-up median | Warm success / exact-only | Retrieval |
+|---|---:|---:|---|---|---|---:|---|---|
+| **Strata 0.1.77, UD-IQ4_XS + DFlash2** | **776.1** | 37.5 | **23.2, 24.0** | 81.4%, 86.4% | 0, 1 | **0.455 s** | 3/3 · 2/3 | 3/3 |
+| Atomic Engine r5, UD-IQ4_XS | 673.3 | **39.1** | 34.9, 26.5 | 82.7%, 81.4% | 0, 0 | 0.606 s | 2/3 · 2/3 | 3/3 |
+| llama.cpp b13171, UD-IQ4_XS | 356.4 | 27.7 | 44.1, 38.2 | 81.6%, 84.2% | 0, 0 | 0.639 s | 3/3 · 3/3 | 3/3 |
+| Strata Compact + DFlash2 | 294.3 | 16.6 | 132.4, 104.8 | 40.8%, 40.6% | 0, 0 | 45.397 s | 3/3 · 3/3 | 3/3 |
+| Atomic TurboQuant b13047, UD-IQ4_XS, `q4_0` KV | 241.3 | 25.1 | 54.7, 40.7 | 81.4%, 84.2% | 0, 0 | 2.193 s | 3/3 · 1/3 | 3/3 |
+
+Prefill is the engine-reported cold prompt rate. Cached decode is the median of three requests with a fixed 32-token output; unlike the other rows, Compact reported zero cached tokens for these requests, so its number is not a cached-decode measurement. Coding times are the harness's `first_agent_pass_s`; all ten fixes passed the independent 35-test suite and pre-tool invariant. Unexpected tool errors exclude the expected failing initial fixture check. Warm latency is the median sum of assistant turns after the tool response for successful trials; output lengths vary. Warm success requires the file-read tool and the correct code; exact-only also requires no additional text. Atomic's median covers two successful trials.
+
+The comparison uses UD-IQ4_XS except for the different Compact pack. Strata and the llama.cpp variants used `q4_0` KV; Atomic Engine used its int8 BasinKV and automatic MTP. The Strata DFlash2 run used a six-token draft window; Compact used a five-token window and a different confidence setting. llama.cpp used 34 CPU expert layers, while the completed TurboQuant run used 36. TurboQuant's initial 34-layer Pi run slowed substantially and was stopped; errors after the server was stopped are not counted. These placement, cache, draft and model differences make this a practical engine comparison, not an engine-only A/B.
+
+The current DFlash2 profile had the fastest cold prefill and both fastest coding runs here, though Atomic had the highest fixed-output decode median. Compact's lower Pi cache reuse coincided with substantially slower follow-ups. The sample is two coding runs on one bug, so results are directional rather than a broad coding-quality ranking. [Strata and llama.cpp raw results](benchmarks/release-retest-272k.json) · [Atomic raw results](benchmarks/atomic-r5-retest-272k.json) · [Compact + DFlash2 raw results](benchmarks/compact-dflash2-retest-272k.json) · [TurboQuant raw results](benchmarks/turboquant-q4-retest-272k.json)
+
+TurboQuant's `turbo4` KV mode was screened separately with 40 CPU expert layers at 278,528 capacity. It retrieved 3/3 markers from a shorter 33,438-token prompt at 221.7 tok/s, completed 3/3 warm tool trials with exact-only answers and a 0.759 s median follow-up, and produced 22.6 tok/s median on the cached 32-token test. It was **not** tested on the full 272K retrieval prompt or the coding fixture. Its first 36-layer attempt was interrupted after severe slowdown; the resulting connection errors were caused by stopping the test server. [Raw turbo4 screen](benchmarks/turboquant-turbo4-screen.json)
+
+The JSON files preserve per-trial outcomes and settings, with local user and workspace paths anonymized. vLLM was not benchmarked in this retest.
 
 ### DFlash2 vs suffix lookup at 278,528 context
 
@@ -24,7 +46,7 @@ All three runs used the same UD-IQ4_XS weights, native Windows CUDA, Control 0.1
 | Warm Pi correct code / exact code-only reply | 3/3 · 2/3 | 3/3 · 2/3 | 3/3 · 1/3 |
 | Cached decode median (32-token output) | **17.2 tok/s** | 9.8 tok/s | 16.5 tok/s |
 
-DFlash2 cut median coding time by 49% versus suffix lookup on 0.1.77 and 23% versus suffix lookup on 0.1.74 in these two-trial comparisons. Suffix lookup on 0.1.74 had the shortest warm follow-up and highest fixed-output decode rate. Warm replies varied in length. The fixed-output test used three warm requests per configuration, each with 9,725 cached input tokens and 32 output tokens. The Pi default remains UD-IQ4_XS with suffix lookup on 0.1.77. [Raw DFlash2 and suffix lookup results](benchmarks/strata-dflash2-vs-suffix-272k-pi.json)
+DFlash2 cut median coding time by 49% versus suffix lookup on 0.1.77 and 23% versus suffix lookup on 0.1.74 in these two-trial comparisons. Suffix lookup on 0.1.74 had the shortest warm follow-up and highest fixed-output decode rate. Warm replies varied in length. The fixed-output test used three warm requests per configuration, each with 9,725 cached input tokens and 32 output tokens. [Raw DFlash2 and suffix lookup results](benchmarks/strata-dflash2-vs-suffix-272k-pi.json)
 
 ### Original native Windows comparison
 
@@ -84,7 +106,7 @@ This separate native Windows A/B used the same Strata 0.1.74 executable, UD-IQ4_
 | Warm Pi tool follow-up median | 2.069 s | 6.029 s |
 | Warm Pi correct code / exact code-only reply | 3/3 · 2/3 | 3/3 · 0/3 |
 
-**UD-IQ4_XS with suffix lookup stays the Pi default.** Native Windows GSQ-RCO gave the fastest cached decode and warm tool follow-up in its comparison, while the 0.1.74 baseline finished both full coding tasks sooner with zero unexpected tool errors. The updated MTP draft showed no speed gain over the previous draft in these trials. [Raw previous and updated MTP results](benchmarks/unsloth-mtp-272k-comparison.json)
+In that earlier comparison, native Windows GSQ-RCO gave the fastest cached decode and warm tool follow-up, while the 0.1.74 suffix baseline finished both full coding tasks sooner with zero unexpected tool errors. The updated MTP draft showed no speed gain over the previous draft in these trials. [Raw previous and updated MTP results](benchmarks/unsloth-mtp-272k-comparison.json)
 
 ### Engine-only A/B at 278,528 context
 

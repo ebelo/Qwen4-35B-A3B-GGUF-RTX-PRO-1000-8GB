@@ -2,6 +2,8 @@
 
 Tested with Strata **v0.2.26**, engine **0.1.74** (`4b13772d7b0a`), CUDA 13.0, and NVIDIA driver 597.13. This recipe uses the `strata.exe` GGUF entry point inside the Qwen 4 release archive. Strata and llama.cpp share the original **UD-IQ4_XS** GGUF shards.
 
+This checked-in recipe uses suffix lookup. The benchmark laptop was later switched to a separate Strata 0.1.77 DFlash2 configuration; see the [272K engine retest](../README.md#december-1112-engine-retest-at-278528-context). This recipe does not install or configure its DFlash2 draft pack.
+
 ## Prepare
 
 From the repository root in PowerShell, with Git, Python 3.12, and `tar.exe` available:
