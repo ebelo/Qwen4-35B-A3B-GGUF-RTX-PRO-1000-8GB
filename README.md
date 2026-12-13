@@ -10,6 +10,30 @@ Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runti
 
 **The benchmark laptop uses Strata 0.1.77 with UD-IQ4_XS, `q4_0` KV, and DFlash2 as its Pi and OpenClaw default.** Its profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, and 16,384 GPU-resident KV cells per attention layer. Suffix lookup remains available for rollback. The checked-in setup uses the earlier 0.1.74 suffix profile and does not install the DFlash2 drafter.
 
+### December 13: Strata 0.1.79 and Compact v3
+
+[Strata 0.2.30](https://github.com/Niko1221/Strata/releases/tag/v0.2.30) introduced the 0.1.79 Qwen4 engine and Compact v3. On the same laptop, native Windows CUDA servers ran sequentially with 278,528-token capacity. The UD-IQ4_XS A/B retained the same model pack, DFlash2 draft pack, Control, and launch settings; only the engine executable changed. Compact v3 used 0.1.79's main `strata` engine, its converted dense pack and in-place `.strata` experts, with the Q4 Engram sidecar. All profiles used `q4_0` KV. The Compact main route and its model differ from the UD profiles, so that comparison is not engine-only.
+
+| Measurement | UD-IQ4_XS 0.1.77 + DFlash2 | UD-IQ4_XS 0.1.79 + DFlash2 | Compact v3 0.1.79 + DFlash2 | Compact v3 0.1.79 + suffix |
+|---|---:|---:|---:|---:|
+| Uncached 272,000-token prefill | **787.0 tok/s** | 776.0 tok/s | 651.3 tok/s | Not tested |
+| Full-prompt retrieval | 3/3 | 3/3 | 3/3 | Not tested |
+| Cached decode, median of three 32-token requests | 38.5 tok/s | **41.1 tok/s** | 5.3 tok/s | 21.3 tok/s |
+| Warm Pi follow-up median | 0.444 s | **0.430 s** | 0.701 s | 0.811 s |
+| Warm Pi correct code / exact-only | 3/3 · 2/3 | 3/3 · 2/3 | 3/3 · 3/3 | 3/3 · 3/3 |
+| Pi time to first passing check, two runs | **16.5 s, 19.2 s** | 30.8 s, 16.3 s | 56.7 s, timed out | Timed out, timed out |
+| Independently verified fixes | 2/2 | 2/2 | 1/2 | 0/2 |
+| Unexpected coding tool errors | 0, 0 | 0, 0 | 0, 0 | 2, 0 |
+| Coding prompt cache reuse | 81.9%, 83.9% | 87.6%, 81.9% | 82.2%, 98.5% | 99.0%, 99.0% |
+
+The retrieval test used the same uncached 272,000-token prompt and three markers as the earlier engine retest. The [Pi coding fixture](benchmarks/pi-coding/README.md) used the same starting commit, thinking off, temperature zero, and requested seed 42. Pi coding and warm prompts were shorter than 272K. The coding time is measured from the Pi user-message event to the first successful designated check in the event trace; each submitted patch also received an independent 35-test verification. Unexpected errors exclude the expected initial failing fixture check. Warm latency sums assistant turns after the tool response, and reply lengths vary.
+
+The Compact + DFlash2 first run passed the designated check in 56.7 s and its patch passed independent verification. Its original `first_agent_pass_s` is null because the agent prefixed the check command with `cd … &&`, which the original timer did not recognize; the trace-based timer recognizes it. Its second run timed out at 240 s after 85 tool calls without a verified fix. Both suffix-only coding runs timed out after 240 s with 140 and 141 calls. The high cache reuse in timed-out looping runs does not indicate task success. The suffix-only run was a Pi and decode screen; it did not repeat full-context retrieval.
+
+**We are keeping 0.1.77 with UD-IQ4_XS and DFlash2 as the laptop's Pi default.** In these two coding trials both engine versions passed, but 0.1.79 was slower on one trial and showed only a modest fixed-output decode gain; the single full-prompt prefill was slightly slower. Compact v3 improved prefill compared with the earlier Compact v2 standalone test, but its coding reliability and DFlash2 cached decode were worse in this fixture. Suffix lookup improved Compact's cached decode without completing either coding task. These are small samples on one bug, not a general model-quality ranking.
+
+[Raw 0.1.77 vs 0.1.79 results](benchmarks/strata-0179-ab-272k.json) · [Compact v3 + DFlash2 raw results](benchmarks/compact-v3-dflash2-272k.json) · [Compact v3 suffix raw results](benchmarks/compact-v3-suffix-272k.json) · [Anonymized Pi event traces](benchmarks/dec13-pi-traces/)
+
 ### December 11–12 engine retest at 278,528 context
 
 The same laptop ran one native Windows CUDA server at a time. Each profile processed the same **272,000-token prompt** and retrieved three markers. Pi coding used the same [fixture and prompt](benchmarks/pi-coding/README.md), starting commit, thinking off, temperature zero, and requested seed 42. Pi prompts were shorter than the retrieval prompt; 278,528 is the configured context capacity. Each coding profile ran twice; the warm Pi test ran three times.

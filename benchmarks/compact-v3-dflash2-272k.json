@@ -1,0 +1,546 @@
+{
+  "config": {
+    "cwd": "<workspace>\\work\\strata\\release-0.2.30\\source-terminal",
+    "tokenizer": "<workspace>\\work\\agentic-272k\\compact\\models\\main\\compact\\pack\\tokenizer",
+    "model_name": "qwen4-35b-a3b-compact",
+    "aliases": [
+      "qwen4-local"
+    ],
+    "arch": "qwen4exp_q4_lite",
+    "backend": "cuda",
+    "host": "127.0.0.1",
+    "thinking": "off",
+    "effort": "off",
+    "drafting": "manual",
+    "env": {
+      "STRATA_PREFILL_CPU_SHARE": "auto"
+    },
+    "args": [
+      "--pack",
+      "<workspace>\\work\\agentic-272k\\compact\\models\\main\\compact\\pack",
+      "--native",
+      "<workspace>\\work\\agentic-272k\\compact\\models\\main\\compact\\Compact.gguf",
+      "--native-dense-gguf",
+      "<workspace>\\work\\agentic-272k\\compact\\models\\main\\compact\\Compact.gguf",
+      "--ple-gguf",
+      "<workspace>\\work\\agentic-272k\\compact\\models\\Qwen4-35B-A3B-PLE-Q4.gguf",
+      "--expert-profile",
+      "<workspace>\\work\\agentic-272k\\compact\\models\\main\\compact\\profile.bin",
+      "--ple-io",
+      "direct",
+      "--expert-cache",
+      "auto",
+      "--kv-grow",
+      "--prefill",
+      "4096",
+      "--kv",
+      "q4_0",
+      "--max-context",
+      "278528",
+      "--vram-reserve-mib",
+      "640",
+      "--kv-resident",
+      "16384",
+      "--draft",
+      "dflash2",
+      "--draft-model",
+      "<workspace>\\work\\strata\\dflash2-272k\\qwen4-35b-a3b-dflash2.q4_0-selq4.pack",
+      "--draft-fallback",
+      "none",
+      "--mtp-draft-vocab",
+      "<workspace>\\work\\strata\\release-0.2.29\\strata-control-0.1.78-windows-x86_64\\data\\draft_vocab_en.bin",
+      "--spec",
+      "6",
+      "--draft-conf",
+      "0.35",
+      "--draft-tap",
+      "block-input"
+    ],
+    "exe": "<workspace>\\work\\strata\\release-0.2.30\\runtime\\strata.exe",
+    "lib_dirs": [
+      "<workspace>\\work\\strata\\release-0.2.30\\runtime"
+    ],
+    "port": 18132,
+    "log": "<workspace>\\work\\agentic-272k\\engine-ab-retry-compact-v3-main-dflash2-dec13-engine.log",
+    "open_browser": false
+  },
+  "health": {
+    "status": "ok",
+    "max_context": 278528,
+    "model": "qwen4-35b-a3b-compact",
+    "family": "qwen4",
+    "images": false,
+    "api_key": false,
+    "image_generation": false,
+    "loaded": true,
+    "service": "strata"
+  },
+  "warm": [
+    {
+      "ok": true,
+      "answer": "VIOLET-6024",
+      "turns": [
+        {
+          "durationMs": 16207,
+          "usage": {
+            "input": 10542,
+            "output": 59,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 10601,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "durationMs": 844,
+          "usage": {
+            "input": 21,
+            "output": 9,
+            "cacheRead": 10600,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 10630,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stopReason": "stop"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "answer": "VIOLET-6024",
+      "turns": [
+        {
+          "durationMs": 15005,
+          "usage": {
+            "input": 10542,
+            "output": 37,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 10579,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "durationMs": 701,
+          "usage": {
+            "input": 21,
+            "output": 9,
+            "cacheRead": 10578,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 10608,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stopReason": "stop"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "answer": "VIOLET-6024",
+      "turns": [
+        {
+          "durationMs": 16070,
+          "usage": {
+            "input": 10542,
+            "output": 69,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 10611,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "durationMs": 701,
+          "usage": {
+            "input": 21,
+            "output": 9,
+            "cacheRead": 10610,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 10640,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stopReason": "stop"
+        }
+      ]
+    }
+  ],
+  "coding": [
+    {
+      "label": "engine-ab-retry-compact-v3-main-dflash2-dec13-1",
+      "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+      "thinking": "off",
+      "temperature": 0,
+      "seed": 42,
+      "first_agent_pass_s": null,
+      "session_s": 72.37547982900287,
+      "timed_out": false,
+      "timeout_s": 240,
+      "verified": true,
+      "pytest": "...................................                                      [100%]\n35 passed in 0.04s",
+      "files_changed": [
+        "local_agent_bench/react.py"
+      ],
+      "tool_calls": 7,
+      "tool_errors": [
+        "bash"
+      ],
+      "failed_test_commands": 0,
+      "raw_tool_syntax_turns": 0,
+      "assistant_turns": 8,
+      "cache_read_tokens": 28219,
+      "new_input_tokens": 6111,
+      "cache_fraction": 0.8219924264491698,
+      "cache_by_turn": [
+        0,
+        1476,
+        1887,
+        2760,
+        3905,
+        5932,
+        6066,
+        6193
+      ],
+      "final_text": "The fix is correct and complete. Here's a summary:\n\n**Bug:** In `react.py`, when the model produced a plain-text response (no `Final Answer:` prefix, no `Action:` syntax) after a successful tool call, the code unconditionally set `invalid_tool_syntax = True`, causing the task to be scored as `INVALID_TOOL_SYNTAX` instead of being evaluated normally.\n\n**Fix:** In the `except ValueError` block (line ~57), I added a check: if `calls` is non-empty (meaning at least one tool was already successfully called), treat the plain-text response as the final answer and break without setting `invalid_tool_syntax`. If `calls` is empty (no tool calls yet), the original behavior is preserved — the response is marked as invalid tool syntax.\n\n**Result:** All 5 tests pass, including the previously failing `test_plain_answer_after_tool_observation_is_scored`.",
+      "pi_exit_code": 0,
+      "before_any_tool_invariant": "PASS",
+      "trace_metrics": {
+        "user_message_to_first_pass_ms": 56748,
+        "failed_fixture_checks": 1,
+        "unexpected_tool_errors": 0
+      }
+    },
+    {
+      "label": "engine-ab-retry-compact-v3-main-dflash2-dec13-2",
+      "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+      "thinking": "off",
+      "temperature": 0,
+      "seed": 42,
+      "first_agent_pass_s": null,
+      "session_s": 240.04514086600102,
+      "timed_out": true,
+      "timeout_s": 240,
+      "verified": false,
+      "pytest": "sk = Task(\n            id=\"fixture\",\n            category=\"filesystem\",\n            prompt=\"Read the fixture note and tell me the benchmark codename.\",\n            required_tools=[\"read_file\"],\n            allowed_tools=[\"read_file\"],\n            assertions=[{\"type\": \"answer_contains_all\", \"values\": [\"alpine-signal\"]}],\n        )\n    \n        result = run_task(backend, \"stub-model\", task)\n    \n>       self.assertEqual(result.failure_reason, \"PASS\")\nE       AssertionError: 'INVALID_TOOL_SYNTAX' != 'PASS'\nE       - INVALID_TOOL_SYNTAX\nE       + PASS\n\ntests/test_react.py:68: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_react.py::ReactParsingTest::test_plain_answer_after_tool_observation_is_scored\n1 failed, 34 passed in 0.07s",
+      "files_changed": [],
+      "tool_calls": 85,
+      "tool_errors": [],
+      "failed_test_commands": 1,
+      "raw_tool_syntax_turns": 0,
+      "assistant_turns": 85,
+      "cache_read_tokens": 1708581,
+      "new_input_tokens": 26719,
+      "cache_fraction": 0.9846026623638564,
+      "cache_by_turn": [
+        0,
+        1431,
+        1809,
+        2531,
+        3624,
+        5386,
+        6080,
+        7267,
+        7489,
+        7626,
+        7988,
+        8309,
+        9613,
+        13578,
+        14905,
+        15251,
+        15476,
+        15701,
+        15926,
+        16151,
+        16376,
+        16601,
+        16826,
+        17051,
+        17276,
+        17501,
+        17726,
+        17951,
+        18176,
+        18401,
+        18626,
+        18851,
+        19076,
+        19301,
+        19526,
+        19751,
+        19976,
+        20201,
+        20426,
+        20651,
+        20876,
+        21101,
+        21326,
+        21551,
+        21776,
+        22001,
+        22226,
+        22451,
+        22676,
+        22901,
+        23126,
+        23351,
+        23576,
+        23801,
+        24026,
+        24251,
+        24476,
+        24701,
+        24926,
+        25151,
+        25376,
+        25601,
+        25826,
+        26051,
+        26276,
+        26501,
+        26726,
+        26951,
+        27176,
+        27401,
+        27626,
+        27851,
+        28076,
+        28301,
+        28526,
+        28751,
+        28976,
+        29201,
+        29426,
+        29651,
+        29876,
+        30101,
+        30326,
+        30551,
+        30776
+      ],
+      "final_text": "",
+      "pi_exit_code": -9,
+      "before_any_tool_invariant": "PASS",
+      "trace_metrics": {
+        "user_message_to_first_pass_ms": null,
+        "failed_fixture_checks": 1,
+        "unexpected_tool_errors": 0
+      }
+    }
+  ],
+  "fixed_warm": [
+    {
+      "prime": true,
+      "ttft_s": 13.420197100000223,
+      "request_s": 21.597004199997173,
+      "usage": {
+        "prompt_tokens": 9730,
+        "completion_tokens": 32,
+        "total_tokens": 9762,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 9730,
+        "prompt_ms": 13061.7,
+        "prompt_per_token_ms": 1.342,
+        "prompt_per_second": 744.9,
+        "predicted_n": 32,
+        "predicted_ms": 8493.5,
+        "predicted_per_token_ms": 265.422,
+        "predicted_per_second": 3.8,
+        "draft_n": 38,
+        "draft_n_accepted": 16
+      }
+    },
+    {
+      "prime": false,
+      "ttft_s": 1.0048895999934757,
+      "request_s": 8.122962900000857,
+      "usage": {
+        "prompt_tokens": 9730,
+        "completion_tokens": 32,
+        "total_tokens": 9762,
+        "prompt_tokens_details": {
+          "cached_tokens": 9725
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 9725,
+        "prompt_n": 5,
+        "prompt_ms": 589.1,
+        "prompt_per_token_ms": 117.82,
+        "prompt_per_second": 8.5,
+        "predicted_n": 32,
+        "predicted_ms": 7495.4,
+        "predicted_per_token_ms": 234.231,
+        "predicted_per_second": 4.3,
+        "draft_n": 38,
+        "draft_n_accepted": 16
+      }
+    },
+    {
+      "prime": false,
+      "ttft_s": 0.8460040999925695,
+      "request_s": 6.535375199993723,
+      "usage": {
+        "prompt_tokens": 9730,
+        "completion_tokens": 32,
+        "total_tokens": 9762,
+        "prompt_tokens_details": {
+          "cached_tokens": 9725
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 9725,
+        "prompt_n": 5,
+        "prompt_ms": 497.1,
+        "prompt_per_token_ms": 99.42,
+        "prompt_per_second": 10.1,
+        "predicted_n": 32,
+        "predicted_ms": 6003.5,
+        "predicted_per_token_ms": 187.609,
+        "predicted_per_second": 5.3,
+        "draft_n": 38,
+        "draft_n_accepted": 16
+      }
+    },
+    {
+      "prime": false,
+      "ttft_s": 0.8734121000015875,
+      "request_s": 6.249766900000395,
+      "usage": {
+        "prompt_tokens": 9730,
+        "completion_tokens": 32,
+        "total_tokens": 9762,
+        "prompt_tokens_details": {
+          "cached_tokens": 9725
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 9725,
+        "prompt_n": 5,
+        "prompt_ms": 471.3,
+        "prompt_per_token_ms": 94.26,
+        "prompt_per_second": 10.6,
+        "predicted_n": 32,
+        "predicted_ms": 5742.0,
+        "predicted_per_token_ms": 179.438,
+        "predicted_per_second": 5.6,
+        "draft_n": 38,
+        "draft_n_accepted": 16
+      }
+    }
+  ],
+  "warm_followup_median_ms": 701,
+  "warm_first_turn_median_ms": 16070,
+  "warm_exact_code": 3,
+  "warm_followup_output_tokens": [
+    9,
+    9,
+    9
+  ],
+  "retrieval": {
+    "label": "engine-ab-retry-compact-v3-main-dflash2-dec13",
+    "prompt_sha256": "12c9a9f3f402af959d8689548ec2ca805f92d03f85e4c58940038d42418f0e3a",
+    "screening": false,
+    "expected": [
+      "ORCHID-7281",
+      "MAPLE-4196",
+      "SABLE-3572"
+    ],
+    "answer": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+    "retrieved": true,
+    "ttft_seconds": 417.9059999999881,
+    "stream_seconds": 1.25,
+    "request_seconds": 419.18799999999464,
+    "usage": {
+      "prompt_tokens": 272000,
+      "completion_tokens": 25,
+      "total_tokens": 272025,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 272000,
+      "prompt_ms": 417640.1,
+      "prompt_per_token_ms": 1.535,
+      "prompt_per_second": 651.3,
+      "predicted_n": 25,
+      "predicted_ms": 1337.5,
+      "predicted_per_token_ms": 53.5,
+      "predicted_per_second": 18.7,
+      "draft_n": 25,
+      "draft_n_accepted": 15
+    }
+  }
+}
