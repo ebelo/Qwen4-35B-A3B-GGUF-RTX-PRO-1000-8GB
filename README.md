@@ -4,7 +4,7 @@ Native Windows CUDA profiles for Qwen 4 on an Intel Core Ultra 7 265H laptop wit
 
 ## Quick start with Strata
 
-Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights and prepare the model. The checked-in launcher defaults to `Pi272K` with suffix lookup; the benchmark laptop's separately configured default uses DFlash2. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
+Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights and prepare the model. Run `.\strata\Start-Strata.ps1` from the repository root. First launch downloads and builds the pinned Strata 0.2.34 profile with DFlash2 and a 278,528-token window. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
 
 ## Current Pi configuration · 18 December 2026
 
@@ -14,7 +14,7 @@ Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runti
 
 ## Earlier 272K agentic benchmark
 
-**The benchmark laptop used Strata 0.1.77 with UD-IQ4_XS, `q4_0` KV, and DFlash2 as its Pi and OpenClaw default.** Its profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, and 16,384 GPU-resident KV cells per attention layer. Suffix lookup remains available for rollback. The checked-in setup uses the earlier 0.1.74 suffix profile and does not install the DFlash2 drafter.
+**The benchmark laptop used Strata 0.1.77 with UD-IQ4_XS, `q4_0` KV, and DFlash2 as its Pi and OpenClaw default.** Its profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, and 16,384 GPU-resident KV cells per attention layer. Suffix lookup remains available for rollback. The original suffix profile is available as `Pi272KSuffix` after legacy preparation.
 
 ### December 13: Strata 0.1.79 and Compact v3
 

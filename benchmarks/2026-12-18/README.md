@@ -17,7 +17,7 @@ Each engine ran alone on the RTX PRO 1000 laptop using the same December 4 UD-IQ
 
 ## Reproduce the settings
 
-The [Pi profile template](strata-084.template.json) records the deployed paths relative to the prepared Strata directory. Replace every <STRATA_ROOT> placeholder with its absolute forward-slash path. Supply the native pack, trunk, expert profile, DFlash2 Q4 selector pack and the retained 0.1.78 draft vocabulary shown there. The older suffix installer does not build these artifacts. Run from the 0.2.34 Control directory using its bundled Python and an absolute config path.
+The [Pi profile template](strata-084.template.json) records the deployed paths relative to the prepared Strata directory. Replace every <STRATA_ROOT> placeholder with its absolute forward-slash path. Supply the native pack, trunk, expert profile, DFlash2 Q4 selector pack and the retained 0.1.78 draft vocabulary shown there. The [default launcher](../../strata/README.md) now prepares these artifacts automatically and uses the byte-identical vocabulary bundled with Control 0.1.84. Run from the 0.2.34 Control directory using its bundled Python and an absolute config path.
 
 ```powershell
 .\python\python.exe -u -m serve.server --engine strata --config $ConfigPath --port 18099

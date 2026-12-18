@@ -2,11 +2,25 @@
 
 [December 18 update · Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](../benchmarks/2026-12-18/)
 
+## Default Windows CUDA launch
+
+Use Windows x64, a CUDA 13 compatible NVIDIA driver, Python 3.11+ and tar.exe. Allow roughly 33 GB of downloads and at least 85 GB free for archives, weights and derived files. From the repository root run:
+
+```powershell
+.\strata\Start-Strata.ps1
+```
+
+First launch runs [prepare-dflash2.py](prepare-dflash2.py), verifies [the pinned inputs](artifacts.sha256), extracts Strata 0.2.34 Control and CUDA engine 0.1.84, and builds the native UD-IQ4_XS pack and RadixArk DFlash2 Q4 selector. The bundled Python runs the server. Later launches reuse `.data/pi-272k-dflash2.json`. Use `-Python` to specify the bootstrap interpreter or `-DataDir` for another volume. Keep the data directory in place because the generated profile uses absolute paths.
+
+For a preflight check, run `.\strata\Start-Strata.ps1 -ValidateOnly`. This prepares missing files and checks the engine version and paths without starting a server.
+
+The local endpoint is `http://127.0.0.1:18099/v1`, alias `qwen4-local`. Stop other model servers before launch. The [tested settings](../benchmarks/2026-12-18/) use six draft tokens, confidence 0.35, no MTP fallback and thinking off. The bundled vocabulary matches the older file by SHA-256. The engine may raise the configured 512 MiB display reserve to 640 MiB.
+
+Existing suffix installs keep their original profiles. Use a separate empty data directory if your shards differ from the pinned December 4 revision. To rebuild a moved profile, run `python strata/prepare-dflash2.py --data-dir PATH` while the server is stopped.
+
+## Optional legacy profiles
+
 Tested with Strata **v0.2.26**, engine **0.1.74** (`4b13772d7b0a`), CUDA 13.0, and NVIDIA driver 597.13. This recipe uses the `strata.exe` GGUF entry point inside the Qwen 4 release archive. Strata and llama.cpp share the original **UD-IQ4_XS** GGUF shards.
-
-This checked-in recipe uses suffix lookup. The benchmark laptop was later switched to a separate Strata 0.1.84 DFlash2 configuration; see the [272K engine retest](../benchmarks/2026-12-18/). This recipe does not install or configure its DFlash2 draft pack.
-
-## Prepare
 
 From the repository root in PowerShell, with Git, Python 3.12, and `tar.exe` available:
 
@@ -18,11 +32,11 @@ $py = (Resolve-Path strata/.data/venv/Scripts/python.exe).Path
 & $py -m pip install -r strata/.data/source/terminal/requirements.txt
 ```
 
-Download the [Windows x64 CUDA 13 q4-lite archive](https://github.com/Niko1221/Strata/releases/tag/v0.2.26) and the two [UD-IQ4_XS GGUF shards](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS). Confirm their SHA-256 hashes using [artifacts.sha256](artifacts.sha256) before use. Extract the archive into `strata/.data/runtime` and place both shards in `strata/.data/weights`. Allow about 55 GB for the weights, derived files, and runtime.
+Download the [Windows x64 CUDA 13 q4-lite archive](https://github.com/Niko1221/Strata/releases/tag/v0.2.26) and the two [UD-IQ4_XS GGUF shards](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ4_XS). Confirm their SHA-256 hashes using [artifacts.sha256](artifacts.sha256) before use. Extract the archive into `strata/.data/runtime` and place both shards in `strata/.data/weights`. Allow about 55 GB for the weights, derived files, and runtime.
 
 ```powershell
 & $py strata/prepare.py
-.\strata\Start-Strata.ps1 -Python $py
+.\strata\Start-Strata.ps1 -Profile Pi272KSuffix -Python $py
 # Stop the first server before switching profiles on the 8 GB GPU.
 .\strata\Start-Strata.ps1 -Python $py -Profile Pi128K
 ```
@@ -31,12 +45,13 @@ The server binds to Windows loopback and accepts model alias `qwen4-local`. The 
 
 | Launcher profile | Context | Windows port | Prefill chunk | Drafting |
 |---|---:|---:|---:|---|
-| `Pi272K` (default) | 278,528 | 18099 | 4,096 | Two-token suffix lookup |
+| `Pi272K` (default) | 278,528 | 18099 | 4,096 | DFlash2, six draft tokens |
+| `Pi272KSuffix` | 278,528 | 18099 | 4,096 | Two-token suffix lookup |
 | `Pi128K` | 131,072 | 18097 | 4,096 | Two-token suffix lookup |
 | `Pi` | 98,304 | 18094 | 4,096 | Two-token suffix lookup |
 | `LongPromptMtp` | 98,304 | 18094 | 2,048 | Neural MTP, up to two tokens |
 
-All profiles use `q4_0` KV, automatic GPU expert caching, 16,384 GPU-resident KV cells per QSA layer, a 512 MiB VRAM reserve, and direct SSD embedding reads. The 272K profile uses the Pi profile's settings with a higher context limit. See the [98K engine comparison](../BENCHMARKS.md#matched-strata-and-llamacpp-test) and [context-scaling results](../BENCHMARKS.md#strata-context-scaling).
+All profiles use `q4_0` KV, automatic GPU expert caching, 16,384 GPU-resident KV cells per QSA layer, a 512 MiB VRAM reserve, and direct SSD embedding reads. The legacy 272K suffix profile uses the Pi profile's settings with a higher context limit. See the [98K engine comparison](../BENCHMARKS.md#matched-strata-and-llamacpp-test) and [context-scaling results](../BENCHMARKS.md#strata-context-scaling).
 
 ## Use Pi in WSL
 
