@@ -1,5 +1,7 @@
 # Benchmark methodology
 
+[December 18 update · Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](benchmarks/2026-12-18/)
+
 The comparison uses the same [synthetic warehouse-audit prompt](benchmarks/long-context-prompt.txt) and three planted codes. Each server applies its own chat template and tokenizer with thinking disabled. The two Qwen 4 profiles evaluate exactly 73,012 tokens. The Qwen 3.6 setup evaluates 73,000. Each runs alone on the same GPU with one slot at 98,304 context, temperature zero, prompt reuse disabled, and a cap of 64 generated tokens. Each generated 25 tokens. Retrieval succeeds when all three codes are present in the correct order.
 
 The runner treats prompt truncation, a token-count mismatch during prefill, or a reported prefix-cache hit as an error. Prefill and decode rates are server timings. Request time is wall time around the completion call, excluding startup, templating, and tokenization. The Qwen 3.6 baseline uses the installed WSL b11515 96K service with locally composed Q4_K_M MTP weights, Q8 KV, a 2,048 batch, a 3,072 MiB dynamic expert cache, and two MTP draft tokens. These are results for the installed serving stacks, with one run per comparison row.

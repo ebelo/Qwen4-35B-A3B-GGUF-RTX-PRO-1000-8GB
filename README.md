@@ -6,9 +6,15 @@ Native Windows CUDA profiles for Qwen 4 on an Intel Core Ultra 7 265H laptop wit
 
 Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights and prepare the model. The checked-in launcher defaults to `Pi272K` with suffix lookup; the benchmark laptop's separately configured default uses DFlash2. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
 
-## 272K agentic benchmark and Pi default
+## Current Pi configuration · 18 December 2026
 
-**The benchmark laptop uses Strata 0.1.77 with UD-IQ4_XS, `q4_0` KV, and DFlash2 as its Pi and OpenClaw default.** Its profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, and 16,384 GPU-resident KV cells per attention layer. Suffix lookup remains available for rollback. The checked-in setup uses the earlier 0.1.74 suffix profile and does not install the DFlash2 drafter.
+**Strata 0.2.34 (engine 0.1.84) with DFlash2** processed 272,000 uncached tokens at **788 tok/s** and generated the 25-token answer at **47.9 tok/s**. Time to first token fell from 363.5 to 345.4 seconds versus the previous Pi profile. Tuned llama.cpp b13408 took 493.5 seconds but answered the cached correction in 4.1 seconds versus Strata’s 16.0. Both retrieved all three codes and applied the correction.
+
+[Configuration template, results, limitations and raw data](benchmarks/2026-12-18/)
+
+## Earlier 272K agentic benchmark
+
+**The benchmark laptop used Strata 0.1.77 with UD-IQ4_XS, `q4_0` KV, and DFlash2 as its Pi and OpenClaw default.** Its profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, and 16,384 GPU-resident KV cells per attention layer. Suffix lookup remains available for rollback. The checked-in setup uses the earlier 0.1.74 suffix profile and does not install the DFlash2 drafter.
 
 ### December 13: Strata 0.1.79 and Compact v3
 
@@ -30,7 +36,7 @@ The retrieval test used the same uncached 272,000-token prompt and three markers
 
 The Compact + DFlash2 first run passed the designated check in 56.7 s and its patch passed independent verification. Its original `first_agent_pass_s` is null because the agent prefixed the check command with `cd … &&`, which the original timer did not recognize; the trace-based timer recognizes it. Its second run timed out at 240 s after 85 tool calls without a verified fix. Both suffix-only coding runs timed out after 240 s with 140 and 141 calls. The high cache reuse in timed-out looping runs does not indicate task success. The suffix-only run was a Pi and decode screen; it did not repeat full-context retrieval.
 
-**We are keeping 0.1.77 with UD-IQ4_XS and DFlash2 as the laptop's Pi default.** In these two coding trials both engine versions passed, but 0.1.79 was slower on one trial and showed only a modest fixed-output decode gain; the single full-prompt prefill was slightly slower. Compact v3 improved prefill compared with the earlier Compact v2 standalone test, but its coding reliability and DFlash2 cached decode were worse in this fixture. Suffix lookup improved Compact's cached decode without completing either coding task. These are small samples on one bug, not a general model-quality ranking.
+**The December 13 comparison retained 0.1.77 with UD-IQ4_XS and DFlash2 as the laptop's Pi default.** In these two coding trials both engine versions passed, but 0.1.79 was slower on one trial and showed only a modest fixed-output decode gain; the single full-prompt prefill was slightly slower. Compact v3 improved prefill compared with the earlier Compact v2 standalone test, but its coding reliability and DFlash2 cached decode were worse in this fixture. Suffix lookup improved Compact's cached decode without completing either coding task. These are small samples on one bug, not a general model-quality ranking.
 
 [Raw 0.1.77 vs 0.1.79 results](benchmarks/strata-0179-ab-272k.json) · [Compact v3 + DFlash2 raw results](benchmarks/compact-v3-dflash2-272k.json) · [Compact v3 suffix raw results](benchmarks/compact-v3-suffix-272k.json) · [Anonymized Pi event traces](benchmarks/dec13-pi-traces/)
 

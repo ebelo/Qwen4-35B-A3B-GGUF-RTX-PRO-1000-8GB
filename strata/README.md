@@ -1,8 +1,10 @@
 # Native Windows Strata q4-lite
 
+[December 18 update · Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](../benchmarks/2026-12-18/)
+
 Tested with Strata **v0.2.26**, engine **0.1.74** (`4b13772d7b0a`), CUDA 13.0, and NVIDIA driver 597.13. This recipe uses the `strata.exe` GGUF entry point inside the Qwen 4 release archive. Strata and llama.cpp share the original **UD-IQ4_XS** GGUF shards.
 
-This checked-in recipe uses suffix lookup. The benchmark laptop was later switched to a separate Strata 0.1.77 DFlash2 configuration; see the [272K engine retest](../README.md#december-1112-engine-retest-at-278528-context). This recipe does not install or configure its DFlash2 draft pack.
+This checked-in recipe uses suffix lookup. The benchmark laptop was later switched to a separate Strata 0.1.84 DFlash2 configuration; see the [272K engine retest](../benchmarks/2026-12-18/). This recipe does not install or configure its DFlash2 draft pack.
 
 ## Prepare
 

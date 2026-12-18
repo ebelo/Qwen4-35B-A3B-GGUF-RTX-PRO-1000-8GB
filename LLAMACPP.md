@@ -1,5 +1,7 @@
 # Optional llama.cpp setup
 
+[December 18 update · Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](benchmarks/2026-12-18/)
+
 This is the original Q4_K_M profile and is only needed if you want to run llama.cpp. The [Strata quick start](strata/README.md) uses the Strata runtime. The [matched IQ4_XS comparison](strata/README.md#reproduce-the-matched-comparison) has its own llama.cpp command.
 
 1. Download the two Windows x64 CUDA 12.4 archives from [llama.cpp b12973](https://github.com/ggml-org/llama.cpp/releases/tag/b12973) and extract both into `runtime/`. The driver used for testing was NVIDIA 597.13.
