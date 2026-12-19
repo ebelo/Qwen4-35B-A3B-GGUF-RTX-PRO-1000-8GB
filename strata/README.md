@@ -4,6 +4,8 @@
 
 [December 18 update · Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](../benchmarks/2026-12-18/)
 
+[Strata 0.2.34 model comparison at 272K](../benchmarks/2026-12-19/).
+
 ## Default Windows CUDA launch
 
 Use Windows x64, a CUDA 13 compatible NVIDIA driver, Python 3.11+ and tar.exe. Allow roughly 33 GB of downloads and at least 85 GB free for archives, weights and derived files. From the repository root run:

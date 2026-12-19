@@ -14,6 +14,10 @@ Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runti
 
 [Configuration template, results, limitations and raw data](benchmarks/2026-12-18/)
 
+## Strata model comparison · 19 December 2026
+
+[Compact v3, UD-IQ4_XS, and both IQ3_XXS variants on the same 272K prompt](benchmarks/2026-12-19/).
+
 ## Earlier 272K agentic benchmark
 
 **The benchmark laptop used Strata 0.1.77 with UD-IQ4_XS, `q4_0` KV, and DFlash2 as its Pi and OpenClaw default.** Its profile uses 278,528 configured tokens, a 4,096-token prefill chunk, automatic GPU expert caching, and 16,384 GPU-resident KV cells per attention layer. Suffix lookup remains available for rollback. The original suffix profile is available as `Pi272KSuffix` after legacy preparation.

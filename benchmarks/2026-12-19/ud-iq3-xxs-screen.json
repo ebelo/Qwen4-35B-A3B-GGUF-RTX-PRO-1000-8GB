@@ -1,0 +1,39 @@
+{
+  "label": "strata-ud-iq3-screen",
+  "prompt_sha256": "b37fbf14b4cca4ee09db0a66e30db606766a38d5e2ecb796ef556797dfd69492",
+  "screening": true,
+  "expected": [
+    "ORCHID-7281",
+    "MAPLE-4196",
+    "SABLE-3572"
+  ],
+  "answer": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+  "retrieved": true,
+  "ttft_seconds": 11.35999999998603,
+  "stream_seconds": 0.23400000005494803,
+  "request_seconds": 11.594000000040978,
+  "usage": {
+    "prompt_tokens": 11266,
+    "completion_tokens": 25,
+    "total_tokens": 11291,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 11266,
+    "prompt_ms": 11304.0,
+    "prompt_per_token_ms": 1.003,
+    "prompt_per_second": 996.6,
+    "predicted_n": 25,
+    "predicted_ms": 253.5,
+    "predicted_per_token_ms": 10.14,
+    "predicted_per_second": 98.6,
+    "draft_n": 20,
+    "draft_n_accepted": 20
+  }
+}
