@@ -1,5 +1,7 @@
 # Native Windows Strata q4-lite
 
+**Current default** · Unsloth UD-IQ3_XXS with DFlash2 at 272K. [Matched results and IQ4 rollback](../benchmarks/ud-iq3-272k/).
+
 [December 18 update Â· Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](../benchmarks/2026-12-18/)
 
 ## Default Windows CUDA launch
@@ -10,7 +12,7 @@ Use Windows x64, a CUDA 13 compatible NVIDIA driver, Python 3.11+ and tar.exe. A
 .\strata\Start-Strata.ps1
 ```
 
-First launch runs [prepare-dflash2.py](prepare-dflash2.py), verifies [the pinned inputs](artifacts.sha256), extracts Strata 0.2.34 Control and CUDA engine 0.1.84, and builds the native UD-IQ4_XS pack and RadixArk DFlash2 Q4 selector. The bundled Python runs the server. Later launches reuse `.data/pi-272k-dflash2.json`. Use `-Python` to specify the bootstrap interpreter or `-DataDir` for another volume. Keep the data directory in place because the generated profile uses absolute paths.
+First launch runs [prepare-dflash2.py](prepare-dflash2.py), verifies [the pinned inputs](artifacts.sha256), extracts Strata 0.2.34 Control and CUDA engine 0.1.84, and builds the native UD-IQ3_XXS pack and RadixArk DFlash2 Q4 selector. The bundled Python runs the server. Later launches reuse `.data/pi-272k-iq3-dflash2.json`. Use `-Profile Pi272KIQ4` to return to UD-IQ4_XS with DFlash2. Use `-Python` to specify the bootstrap interpreter or `-DataDir` for another volume. Keep the data directory in place because the generated profile uses absolute paths.
 
 For a preflight check, run `.\strata\Start-Strata.ps1 -ValidateOnly`. This prepares missing files and checks the engine version and paths without starting a server.
 

@@ -1,14 +1,16 @@
 param(
-    [ValidateSet('Pi','LongPromptMtp','Pi128K','Pi272KSuffix','Pi272K')][string]$Profile = 'Pi272K',
+    [ValidateSet('Pi','LongPromptMtp','Pi128K','Pi272KSuffix','Pi272K','Pi272KIQ4','OpenClaw512K')][string]$Profile = 'Pi272K',
     [string]$DataDir = (Join-Path $PSScriptRoot '.data'),
     [string]$Python = 'python',
     [switch]$ValidateOnly
 )
 $ErrorActionPreference = 'Stop'
-if ($Profile -eq 'Pi272K') {
-    $configPath = Join-Path $DataDir 'pi-272k-dflash2.json'
+if ($Profile -in 'Pi272K','Pi272KIQ4','OpenClaw512K') {
+    $quant = if ($Profile -ne 'Pi272KIQ4') { 'UD-IQ3_XXS' } else { 'UD-IQ4_XS' }
+    $fileName = if ($Profile -ne 'Pi272KIQ4') { 'pi-272k-iq3-dflash2.json' } else { 'pi-272k-dflash2.json' }
+    $configPath = Join-Path $DataDir $fileName
     if (!(Test-Path -LiteralPath $configPath)) {
-        & $Python (Join-Path $PSScriptRoot 'prepare-dflash2.py') --data-dir $DataDir
+        & $Python (Join-Path $PSScriptRoot 'prepare-dflash2.py') --data-dir $DataDir --quant $quant
         if ($LASTEXITCODE -ne 0) { throw 'DFlash2 setup failed. Check the error above and rerun the launcher.' }
     }
     $configPath = (Resolve-Path -LiteralPath $configPath).Path
@@ -16,6 +18,14 @@ if ($Profile -eq 'Pi272K') {
     $bundled = Join-Path $config.cwd 'python/python.exe'
     foreach ($file in @($bundled, $config.exe, $config.tokenizer, (Join-Path $config.cwd 'serve/server.py')) + @($config.args | Where-Object { [IO.Path]::IsPathRooted($_) })) {
         if (!(Test-Path -LiteralPath $file)) { throw "Missing DFlash2 dependency: $file" }
+    }
+    if ($Profile -eq 'OpenClaw512K') {
+        $position = [array]::IndexOf($config.args, '--max-context')
+        if ($position -lt 0) { throw 'Missing --max-context in the IQ3 profile.' }
+        $config.args[$position + 1] = '524288'
+        $config.log = Join-Path $DataDir 'iq3-xxs-512k-engine.log'
+        $configPath = Join-Path (Resolve-Path -LiteralPath $DataDir).Path 'openclaw-512k-iq3-dflash2.json'
+        [IO.File]::WriteAllText($configPath, ($config | ConvertTo-Json -Depth 20), [Text.UTF8Encoding]::new($false))
     }
     if ($ValidateOnly) {
         & $config.exe --version
@@ -32,7 +42,7 @@ if ($Profile -eq 'Pi272K') {
     }
     exit $code
 }
-if ($ValidateOnly) { throw 'Validation is supported for Pi272K only.' }
+if ($ValidateOnly) { throw 'Validation is supported for the DFlash2 profiles only.' }
 $root = (Resolve-Path -LiteralPath $DataDir).Path
 $file = @{
     Pi = 'pi.json'

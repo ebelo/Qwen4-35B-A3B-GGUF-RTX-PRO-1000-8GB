@@ -58,7 +58,9 @@ def transfer(url, tmp):
             shutil.copyfileobj(response, out, 1024 * 1024)
 
 
-def prepare(root):
+IQ3_MODEL = "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-IQ3_XXS/"
+
+def prepare(root, quant):
     release = root / "release-0.2.34"
     control = release / "control"
     for folder, name in [("runtime", "strata-q4-lite-0.1.84-windows-x86_64-cuda-cuda13.tar.gz"),
@@ -71,9 +73,11 @@ def prepare(root):
     python = control / "python/python.exe"
     vocab = control / "data/draft_vocab_en.bin"
     verify(vocab)
-    first, second = [root / "weights" / f"Qwen4-35B-A3B-UD-IQ4_XS-0000{i}-of-00002.gguf" for i in (1, 2)]
-    for shard in (first, second):
-        fetch(MODEL, shard)
+    first = root / "weights" / f"Qwen4-35B-A3B-{quant}-00001-of-00002.gguf"
+    second = root / "weights" / "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+    fetch(IQ3_MODEL if quant == "UD-IQ3_XXS" else MODEL, first)
+    fetch(MODEL, second)
+    suffix = "iq3-xxs" if quant == "UD-IQ3_XXS" else "iq4-xs"
     draft = root / "dflash2-272k"
     selector = draft / "qwen4-35b-a3b-dflash2.q4_0-selq4.pack"
 
@@ -86,12 +90,12 @@ def prepare(root):
         tool("dflash2_pack.py", draft / "model.safetensors", draft / "config.json",
              selector, "--q4_0", "--q4_0-selector")
     verify(selector)
-    trunk = root / "trunk-iq4-xs.gguf"
+    trunk = root / f"trunk-{suffix}.gguf"
     if not trunk.exists():
-        tmp = root / "trunk-building.gguf"
+        tmp = root / f"trunk-{suffix}-building.gguf"
         tool("qwen4_split_gguf.py", "--gguf", first, "--out", tmp)
         tmp.replace(trunk)
-    pack = root / "pack-iq4-xs"
+    pack = root / f"pack-{suffix}"
     if not all((pack / f).is_file() for f in ("native_experts.txt", "tokenizer/vocab.json")):
         tool("iq_pack.py", "--gguf", trunk, "--out", pack, "--compat-bf16")
     profile = root / "iq4-xs-expert-profile.bin"
@@ -103,10 +107,17 @@ def prepare(root):
     cfg = json.loads(template.read_text().replace("<STRATA_ROOT>", root.as_posix()))
     args = cfg["args"]
     args[args.index("--mtp-draft-vocab") + 1] = str(vocab)
-    (root / "pi-272k-dflash2.json").write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+    for flag, path in {"--pack": pack, "--native": trunk, "--native-dense-gguf": trunk,
+                       "--ple-gguf": second}.items():
+        args[args.index(flag) + 1] = str(path)
+    cfg.update(tokenizer=str(pack / "tokenizer"), log=str(root / f"{suffix}-engine.log"))
+    name = "pi-272k-iq3-dflash2.json" if quant == "UD-IQ3_XXS" else "pi-272k-dflash2.json"
+    (root / name).write_text(json.dumps(cfg, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=HERE / ".data")
-    prepare(parser.parse_args().data_dir.resolve())
+    parser.add_argument("--quant", choices=("UD-IQ3_XXS", "UD-IQ4_XS"), default="UD-IQ3_XXS")
+    args = parser.parse_args()
+    prepare(args.data_dir.resolve(), args.quant)

@@ -1,5 +1,7 @@
 # Benchmark methodology
 
+**Current default** · Unsloth UD-IQ3_XXS with DFlash2 at 272K. [Matched results and IQ4 rollback](benchmarks/ud-iq3-272k/).
+
 [December 18 update Â· Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](benchmarks/2026-12-18/)
 
 The comparison uses the same [synthetic warehouse-audit prompt](benchmarks/long-context-prompt.txt) and three planted codes. Each server applies its own chat template and tokenizer with thinking disabled. The two Qwen 4 profiles evaluate exactly 73,012 tokens. The Qwen 3.6 setup evaluates 73,000. Each runs alone on the same GPU with one slot at 98,304 context, temperature zero, prompt reuse disabled, and a cap of 64 generated tokens. Each generated 25 tokens. Retrieval succeeds when all three codes are present in the correct order.

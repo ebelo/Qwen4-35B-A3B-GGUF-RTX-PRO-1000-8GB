@@ -31,3 +31,13 @@ openclaw agent --session-id strata-272k-smoke --model strata-qwen4-272k/qwen4-lo
 ```
 
 The model is served on Windows loopback and the relay listens on WSL loopback. Start the Windows server before selecting the model.
+
+## Optional 512K Windows server
+
+Stop the existing Strata server and run from the repository root.
+
+```powershell
+.\strata\Start-Strata.ps1 -Profile OpenClaw512K
+```
+
+This profile uses UD-IQ3_XXS and reserves a 524,288-token window on the same endpoint. Set the OpenClaw provider model's contextWindow to 524288 only while this profile is the one started on Windows. Keep Pi's model context at 278528 to match the tested Pi limit. Starting the default 272K server again requires resetting OpenClaw's advertised context to 278528. Startup and short generation were checked at 512K. Accuracy with a filled 512K prompt has not been benchmarked.
