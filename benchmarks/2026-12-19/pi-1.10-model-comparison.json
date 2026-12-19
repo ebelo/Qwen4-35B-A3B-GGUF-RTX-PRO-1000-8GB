@@ -1,0 +1,165 @@
+[
+  {
+    "label": "gsq-pi110-20261219-204245-a",
+    "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+    "thinking": "off",
+    "temperature": 0,
+    "seed": 42,
+    "first_agent_pass_s": null,
+    "session_s": 73.51460658799999,
+    "timed_out": false,
+    "timeout_s": 240,
+    "verified": true,
+    "pytest": "...................................                                      [100%]\n35 passed in 0.03s",
+    "files_changed": [
+      "local_agent_bench/react.py"
+    ],
+    "tool_calls": 17,
+    "tool_errors": [
+      "bash",
+      "bash"
+    ],
+    "failed_test_commands": 0,
+    "raw_tool_syntax_turns": 0,
+    "assistant_turns": 18,
+    "cache_read_tokens": 127505,
+    "new_input_tokens": 10960,
+    "cache_fraction": 0.9208464232838623,
+    "pi_exit_code": 0,
+    "before_any_tool_invariant": "PASS"
+  },
+  {
+    "label": "gsq-pi110-20261219-204245-b",
+    "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+    "thinking": "off",
+    "temperature": 0,
+    "seed": 42,
+    "first_agent_pass_s": null,
+    "session_s": 37.37063100199998,
+    "timed_out": false,
+    "timeout_s": 240,
+    "verified": true,
+    "pytest": "...................................                                      [100%]\n35 passed in 0.03s",
+    "files_changed": [
+      "local_agent_bench/react.py"
+    ],
+    "tool_calls": 10,
+    "tool_errors": [
+      "bash"
+    ],
+    "failed_test_commands": 0,
+    "raw_tool_syntax_turns": 0,
+    "assistant_turns": 8,
+    "cache_read_tokens": 32994,
+    "new_input_tokens": 6086,
+    "cache_fraction": 0.8442681678607984,
+    "pi_exit_code": 0,
+    "before_any_tool_invariant": "PASS"
+  },
+  {
+    "label": "gsq-pi110-deep-20261219",
+    "commit": "73de4d6afb627477f520c8747f6843efd153c7a1",
+    "thinking": "off",
+    "temperature": 0,
+    "seed": 42,
+    "first_agent_pass_s": null,
+    "session_s": 417.90956232199983,
+    "timed_out": false,
+    "timeout_s": 1200,
+    "verified": false,
+    "pytest": "required_tool_and_assertion_pass(self) -> None:\n        task = Task(\n            id=\"fs\",\n            category=\"filesystem\",\n            prompt=\"List files\",\n            required_tools=[\"list_directory\"],\n            assertions=[{\"type\": \"answer_contains_all\", \"values\": [\"README.md\"]}],\n        )\n        calls = [ToolCall(name=\"list_directory\", args={\"path\": \".\"}, ok=True, result={})]\n        score, reason, assertions = score_task(task, \"README.md is present\", calls, False)\n>       self.assertEqual(score, 1.0)\nE       AssertionError: 0.5 != 1.0\n\ntests/test_scoring.py:18: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_scoring.py::ScoringTest::test_scores_pass_when_required_tool_and_assertion_pass\n1 failed, 34 passed in 0.04s",
+    "files_changed": [],
+    "tool_calls": 57,
+    "tool_errors": [
+      "bash"
+    ],
+    "failed_test_commands": 0,
+    "raw_tool_syntax_turns": 1,
+    "assistant_turns": 55,
+    "cache_read_tokens": 14522876,
+    "new_input_tokens": 266195,
+    "cache_fraction": 0.9820005597376603,
+    "pi_exit_code": 0,
+    "before_any_tool_invariant": "PASS"
+  },
+  {
+    "label": "ud-pi110-20261219-a",
+    "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+    "thinking": "off",
+    "temperature": 0,
+    "seed": 42,
+    "first_agent_pass_s": 17.080545753999786,
+    "session_s": 23.100183715999947,
+    "timed_out": false,
+    "timeout_s": 240,
+    "verified": true,
+    "pytest": "...................................                                      [100%]\n35 passed in 0.03s",
+    "files_changed": [
+      "local_agent_bench/react.py"
+    ],
+    "tool_calls": 7,
+    "tool_errors": [],
+    "failed_test_commands": 1,
+    "raw_tool_syntax_turns": 0,
+    "assistant_turns": 8,
+    "cache_read_tokens": 27198,
+    "new_input_tokens": 5953,
+    "cache_fraction": 0.8204277397363579,
+    "pi_exit_code": 0,
+    "before_any_tool_invariant": "PASS"
+  },
+  {
+    "label": "ud-pi110-20261219-b",
+    "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+    "thinking": "off",
+    "temperature": 0,
+    "seed": 42,
+    "first_agent_pass_s": null,
+    "session_s": 240.01068025699988,
+    "timed_out": true,
+    "timeout_s": 240,
+    "verified": false,
+    "pytest": "sk = Task(\n            id=\"fixture\",\n            category=\"filesystem\",\n            prompt=\"Read the fixture note and tell me the benchmark codename.\",\n            required_tools=[\"read_file\"],\n            allowed_tools=[\"read_file\"],\n            assertions=[{\"type\": \"answer_contains_all\", \"values\": [\"alpine-signal\"]}],\n        )\n    \n        result = run_task(backend, \"stub-model\", task)\n    \n>       self.assertEqual(result.failure_reason, \"PASS\")\nE       AssertionError: 'INVALID_TOOL_SYNTAX' != 'PASS'\nE       - INVALID_TOOL_SYNTAX\nE       + PASS\n\ntests/test_react.py:68: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_react.py::ReactParsingTest::test_plain_answer_after_tool_observation_is_scored\n1 failed, 34 passed in 0.06s",
+    "files_changed": [],
+    "tool_calls": 236,
+    "tool_errors": [
+      "bash"
+    ],
+    "failed_test_commands": 1,
+    "raw_tool_syntax_turns": 0,
+    "assistant_turns": 236,
+    "cache_read_tokens": 3389725,
+    "new_input_tokens": 10411,
+    "cache_fraction": 0.9969380636539245,
+    "pi_exit_code": -9,
+    "before_any_tool_invariant": "PASS"
+  },
+  {
+    "label": "ud-pi110-deep-20261219",
+    "commit": "73de4d6afb627477f520c8747f6843efd153c7a1",
+    "thinking": "off",
+    "temperature": 0,
+    "seed": 42,
+    "first_agent_pass_s": null,
+    "session_s": 530.193730748,
+    "timed_out": false,
+    "timeout_s": 1200,
+    "verified": true,
+    "pytest": "...................................                                      [100%]\n35 passed in 0.03s",
+    "files_changed": [
+      "local_agent_bench/scoring.py"
+    ],
+    "tool_calls": 86,
+    "tool_errors": [
+      "bash"
+    ],
+    "failed_test_commands": 0,
+    "raw_tool_syntax_turns": 1,
+    "assistant_turns": 84,
+    "cache_read_tokens": 22408129,
+    "new_input_tokens": 268577,
+    "cache_fraction": 0.9881562604374727,
+    "pi_exit_code": 0,
+    "before_any_tool_invariant": "PASS"
+  }
+]

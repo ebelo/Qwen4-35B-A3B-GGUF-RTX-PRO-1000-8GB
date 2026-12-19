@@ -22,3 +22,18 @@ The runs used DFlash2, a 4,096-token prefill chunk, `q4_0` KV, and 16,384 GPU-re
 |---|---:|---:|---:|---:|
 | [UD-IQ3_XXS](ud-iq3-xxs-screen.json) | 996.6 | 98.6 | 11.59 | 3/3 |
 | [GSQ-RCO-IQ3_XXS](gsq-rco-iq3-xxs-screen.json) | 1346.6 | 98.4 | 8.66 | 3/3 |
+
+## Pi 1.10.0 coding comparison
+
+**We kept UD-IQ3_XXS as the default for Pi.** It was the only profile to produce a verified fix on the long-context scoring task. GSQ-RCO-IQ3_XXS passed both short trials and remains an option for shorter work. The earlier retrieval lead did not consistently reproduce. A later cold 272K GSQ-RCO run took 357.33 s and its exact cached correction passed in 15.86 s with 263,900 cached tokens.
+
+| Fixture | UD-IQ3_XXS | GSQ-RCO-IQ3_XXS |
+|---|---|---|
+| Short ReAct regression | 1/2 verified. 23.10 s pass, 240.01 s timeout | 2/2 verified. 73.51 s and 37.37 s passes |
+| Long-context scoring regression | 1/1 verified. 530.19 s, all 35 tests passed | 0/1 verified. 417.91 s, regression still failing |
+
+Times are full Pi session durations and include tool calls. Verification ran the full test suite independently and checked that only production files changed and that the pre-tool invariant held. Each model used the same starting commit per fixture, with thinking off, temperature zero, and a requested seed of 42. Strata 0.2.34 ran one model at a time with OpenClaw stopped. GSQ-RCO ran first, then UD. With two short trials and one long trial per profile, these results support a local default choice for long-context coding but provide limited evidence about general coding reliability.
+
+The later UD run included Windows thermal-zone and GPU telemetry. HWiNFO did not produce a CPU package log. The measured Windows thermal zone ranged from about 73 to 82 °C. GPU power limiting was reported frequently, while GPU thermal slowdown was not reported in the recorded samples. CPU throttling and the effect of run order on speed remain unverified.
+
+[Six Pi trial summaries](pi-1.10-model-comparison.json) · [Short coding fixture and scoring](../pi-coding/)
