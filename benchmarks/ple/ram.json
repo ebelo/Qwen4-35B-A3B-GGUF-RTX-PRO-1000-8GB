@@ -1,0 +1,312 @@
+{
+  "start_s": 21.1,
+  "locked": true,
+  "released": false,
+  "layers": [
+    {
+      "tokens": 8187,
+      "timeline_ms": 6688,
+      "ple_ms": 41
+    },
+    {
+      "tokens": 8187,
+      "timeline_ms": 5894,
+      "ple_ms": 40
+    },
+    {
+      "tokens": 271995,
+      "timeline_ms": 210135,
+      "ple_ms": 1151
+    }
+  ],
+  "trials": {
+    "pi-1": {
+      "rss_mib": 30081,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 14652,
+      "watt": 24.6,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "session_s": 27.387136487000006,
+      "verified": false,
+      "completed": false,
+      "tool_calls": 18,
+      "pytest": "1 failed, 34 passed in 0.03s",
+      "loop_stopped": true,
+      "in_flight": {
+        "span_s": 26.74,
+        "hard_faults": 36.0,
+        "all_faults": 141055.0,
+        "read_bytes": 537712.0,
+        "page_file_mib": 0.0
+      }
+    },
+    "correction": {
+      "rss_mib": 32637,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 19787,
+      "watt": 22.78,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "fce31b6a27ce137fab3aa0119bb3c7f7739f332e118bb68f721c3d029194c326",
+      "answer": "ec73483fd42a784e4c2b72a83dc21c379c80dc2245760d14b09e7b4f3908f4c6",
+      "prompt_n": 1681,
+      "reused": 270336,
+      "prefill": 520.4,
+      "ttft_s": 3.4399,
+      "decode": 60.2,
+      "output": "TOPAZ-6802\nMAPLE-4196\nSABLE-3572",
+      "correct": true,
+      "in_flight": {
+        "span_s": 3.06,
+        "hard_faults": 0.0,
+        "all_faults": 401733.0,
+        "read_bytes": 0.0,
+        "page_file_mib": 0.0
+      }
+    },
+    "json": {
+      "rss_mib": 32073,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 20363,
+      "watt": 21.88,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "4083a94b4332e4b45bc43ce579545ccf459e779b98089e43d0a57db5016222fb",
+      "answer": "48b7794ed1b96d3a7a1752aa7a8232b7f6d2b9c88d9497bb115a034f5911b74c",
+      "prompt_n": 60,
+      "reused": 0,
+      "prefill": 160.3,
+      "ttft_s": 0.4144,
+      "decode": 90.7,
+      "output": "```json\n{\"out\":[4,6,8]}\n```",
+      "correct": false
+    },
+    "patch": {
+      "rss_mib": 32452,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 19983,
+      "watt": 20.98,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "a060bc8adc3663efdb56d2a8e92da05bdfe7b66f200bbdb219809899962c6013",
+      "answer": "51f4dfd07c27a4777b77579dbdb9040338b62c74ec06c70b6c3a0786f10e3c63",
+      "prompt_n": 57,
+      "reused": 0,
+      "prefill": 170.6,
+      "ttft_s": 0.3724,
+      "decode": 53.1,
+      "output": "`/`",
+      "correct": false
+    },
+    "python": {
+      "rss_mib": 32569,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 19860,
+      "watt": 21.03,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "1b8cbc5b837bd4a89430a677726c622529c0ac88571db7280b830b4503b325a8",
+      "answer": "b5cdd0f5b268bcd7be644aebe557b5b72477c4a8ea9732433519680d0068c6bf",
+      "prompt_n": 54,
+      "reused": 0,
+      "prefill": 160.0,
+      "ttft_s": 0.3853,
+      "decode": 41.1,
+      "output": "**65**",
+      "correct": false
+    },
+    "retrieval": {
+      "rss_mib": 30422,
+      "peak_gpu_mib": 6816,
+      "min_free_mib": 14442,
+      "watt": 36.7,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "12c9a9f3f402af959d8689548ec2ca805f92d03f85e4c58940038d42418f0e3a",
+      "answer": "99e925783b2a6bb2219ba8780e8cb22d678cf2310c66d41517ad61824ad6e3a0",
+      "prompt_n": 272000,
+      "reused": 0,
+      "prefill": 1292.5,
+      "ttft_s": 210.6729,
+      "decode": 50.1,
+      "output": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+      "correct": true,
+      "in_flight": {
+        "span_s": 210.7,
+        "hard_faults": 0.0,
+        "all_faults": 123540.0,
+        "read_bytes": 1125920.0,
+        "page_file_mib": 0.0
+      }
+    },
+    "rollover": {
+      "rss_mib": 32886,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 19541,
+      "watt": 19.66,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "7c93e47b88cb7c2c8b751ed4a90b358082bfa0dc6b2136e2a71862e3eb06321a",
+      "answer": "068fb455656c6ebc704e7016c5dacdda2c0e4b5dcda23e5b9edfb19440a7c5fe",
+      "prompt_n": 48,
+      "reused": 0,
+      "prefill": 32.9,
+      "ttft_s": 1.4988,
+      "decode": 51.4,
+      "output": "01:25",
+      "correct": true,
+      "in_flight": {
+        "span_s": 1.02,
+        "hard_faults": 0.0,
+        "all_faults": 469291.0,
+        "read_bytes": 0.0,
+        "page_file_mib": 0.0
+      }
+    },
+    "scope": {
+      "rss_mib": 29929,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 22514,
+      "watt": 20.51,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "acd8d3b8717dffcbafda733faf441257cc7aef858790769d7406b1497771e364",
+      "answer": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a",
+      "prompt_n": 52,
+      "reused": 0,
+      "prefill": 170.5,
+      "ttft_s": 0.3409,
+      "decode": 27.7,
+      "output": "NO",
+      "correct": true
+    },
+    "sort": {
+      "rss_mib": 32511,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 19914,
+      "watt": 18.21,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "1483a2e8402f41563df6ff5efbfdbce998ce6cdc484873a07916946e75ffbfb0",
+      "answer": "f7a93caaec62e0b225e4275908bf2931486778562e1dfe95c679033a7ec995d6",
+      "prompt_n": 57,
+      "reused": 0,
+      "prefill": 192.5,
+      "ttft_s": 0.3369,
+      "decode": 42.6,
+      "output": "Bea Leo Ada Max",
+      "correct": true
+    },
+    "8192-512-1-cold": {
+      "rss_mib": 29286,
+      "peak_gpu_mib": 6810,
+      "min_free_mib": 18092,
+      "watt": 24.92,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "ed1daad8e84ca550df95dd9d4b866f0fda900434c506d75eb66e4688066e083f",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 8192,
+      "reused": 0,
+      "prefill": 1196.3,
+      "ttft_s": 6.9083,
+      "decode": 90.1,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 14319,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    },
+    "8192-512-1-warm": {
+      "rss_mib": 29351,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 18772,
+      "watt": 24.71,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "ed1daad8e84ca550df95dd9d4b866f0fda900434c506d75eb66e4688066e083f",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 5,
+      "reused": 8187,
+      "prefill": 104.6,
+      "ttft_s": 0.0761,
+      "decode": 86.8,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 785,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    },
+    "8192-512-2-cold": {
+      "rss_mib": 29416,
+      "peak_gpu_mib": 6816,
+      "min_free_mib": 19572,
+      "watt": 25.4,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "ebcce47966a2ba0ee9da01d75083be2542f3fe9c371754183bdb98864de2148e",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 8192,
+      "reused": 0,
+      "prefill": 1344.0,
+      "ttft_s": 6.1408,
+      "decode": 90.4,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 41855,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    },
+    "8192-512-2-warm": {
+      "rss_mib": 29544,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 21055,
+      "watt": 24.84,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "ebcce47966a2ba0ee9da01d75083be2542f3fe9c371754183bdb98864de2148e",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 5,
+      "reused": 8187,
+      "prefill": 108.7,
+      "ttft_s": 0.0877,
+      "decode": 87.4,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 1729,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "start_s": 10.57,
+  "locked": false,
+  "released": false,
+  "layers": [
+    {
+      "tokens": 8187,
+      "timeline_ms": 5369,
+      "ple_ms": 35
+    },
+    {
+      "tokens": 8187,
+      "timeline_ms": 5695,
+      "ple_ms": 40
+    }
+  ],
+  "trials": {
+    "pi-1": {
+      "rss_mib": 19387,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 24481,
+      "watt": 23.63,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "session_s": 35.470393195,
+      "verified": false,
+      "completed": false,
+      "tool_calls": 18,
+      "pytest": "1 failed, 34 passed in 0.04s",
+      "loop_stopped": true,
+      "in_flight": {
+        "span_s": 35.4,
+        "hard_faults": 49892.0,
+        "all_faults": 204184.0,
+        "read_bytes": 537748.0,
+        "page_file_mib": 0.0
+      }
+    },
+    "json": {
+      "rss_mib": 19597,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 24367,
+      "watt": 21.56,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "4083a94b4332e4b45bc43ce579545ccf459e779b98089e43d0a57db5016222fb",
+      "answer": "404169e51963ee94cd3589b7fdf6c7472f550cf181917c87db1ddbb052748e3a",
+      "prompt_n": 60,
+      "reused": 0,
+      "prefill": 165.5,
+      "ttft_s": 0.4027,
+      "decode": 49.8,
+      "output": "{\"out\":[4,6,8]}",
+      "correct": false
+    },
+    "patch": {
+      "rss_mib": 19653,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 24311,
+      "watt": 22.16,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "a060bc8adc3663efdb56d2a8e92da05bdfe7b66f200bbdb219809899962c6013",
+      "answer": "51f4dfd07c27a4777b77579dbdb9040338b62c74ec06c70b6c3a0786f10e3c63",
+      "prompt_n": 57,
+      "reused": 0,
+      "prefill": 169.6,
+      "ttft_s": 0.3751,
+      "decode": 51.2,
+      "output": "`/`",
+      "correct": false
+    },
+    "python": {
+      "rss_mib": 19583,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 24374,
+      "watt": 30.95,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "1b8cbc5b837bd4a89430a677726c622529c0ac88571db7280b830b4503b325a8",
+      "answer": "b5cdd0f5b268bcd7be644aebe557b5b72477c4a8ea9732433519680d0068c6bf",
+      "prompt_n": 54,
+      "reused": 0,
+      "prefill": 153.3,
+      "ttft_s": 0.3975,
+      "decode": 37.9,
+      "output": "**65**",
+      "correct": false
+    },
+    "rollover": {
+      "rss_mib": 19517,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 24445,
+      "watt": 8.09,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "7c93e47b88cb7c2c8b751ed4a90b358082bfa0dc6b2136e2a71862e3eb06321a",
+      "answer": "068fb455656c6ebc704e7016c5dacdda2c0e4b5dcda23e5b9edfb19440a7c5fe",
+      "prompt_n": 48,
+      "reused": 0,
+      "prefill": 120.2,
+      "ttft_s": 0.4577,
+      "decode": 52.9,
+      "output": "01:25",
+      "correct": true
+    },
+    "scope": {
+      "rss_mib": 19220,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 24750,
+      "watt": 21.16,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "acd8d3b8717dffcbafda733faf441257cc7aef858790769d7406b1497771e364",
+      "answer": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a",
+      "prompt_n": 52,
+      "reused": 0,
+      "prefill": 163.1,
+      "ttft_s": 0.3423,
+      "decode": 25.3,
+      "output": "NO",
+      "correct": true
+    },
+    "sort": {
+      "rss_mib": 19709,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 24251,
+      "watt": 23.33,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "1483a2e8402f41563df6ff5efbfdbce998ce6cdc484873a07916946e75ffbfb0",
+      "answer": "357b63a8b88b07e0105faf7c3077fb110aa2c58ab44fa9ef8df2cd50b780fb91",
+      "prompt_n": 57,
+      "reused": 0,
+      "prefill": 161.7,
+      "ttft_s": 0.3889,
+      "decode": 36.3,
+      "output": "Leo Bea Ada Max",
+      "correct": false
+    },
+    "8192-512-1-cold": {
+      "rss_mib": 18350,
+      "peak_gpu_mib": 6810,
+      "min_free_mib": 33595,
+      "watt": 29.29,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "ed1daad8e84ca550df95dd9d4b866f0fda900434c506d75eb66e4688066e083f",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 8192,
+      "reused": 0,
+      "prefill": 1481.8,
+      "ttft_s": 5.6,
+      "decode": 91.7,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 40001,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    },
+    "8192-512-1-warm": {
+      "rss_mib": 18415,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 33579,
+      "watt": 24.91,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "ed1daad8e84ca550df95dd9d4b866f0fda900434c506d75eb66e4688066e083f",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 5,
+      "reused": 8187,
+      "prefill": 101.2,
+      "ttft_s": 0.1004,
+      "decode": 90.2,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 870,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    },
+    "8192-512-2-cold": {
+      "rss_mib": 18480,
+      "peak_gpu_mib": 6816,
+      "min_free_mib": 31230,
+      "watt": 25.13,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "ebcce47966a2ba0ee9da01d75083be2542f3fe9c371754183bdb98864de2148e",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 8192,
+      "reused": 0,
+      "prefill": 1389.9,
+      "ttft_s": 5.9402,
+      "decode": 86.4,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 46075,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    },
+    "8192-512-2-warm": {
+      "rss_mib": 18608,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 28096,
+      "watt": 24.73,
+      "page_file_mib": [
+        1103,
+        1103
+      ],
+      "prompt": "ebcce47966a2ba0ee9da01d75083be2542f3fe9c371754183bdb98864de2148e",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 5,
+      "reused": 8187,
+      "prefill": 73.2,
+      "ttft_s": 0.1448,
+      "decode": 79.3,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 816,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "start_s": 24.63,
+  "locked": true,
+  "released": true,
+  "layers": [
+    {
+      "tokens": 8187,
+      "timeline_ms": 5574,
+      "ple_ms": 35
+    },
+    {
+      "tokens": 8187,
+      "timeline_ms": 5247,
+      "ple_ms": 31
+    },
+    {
+      "tokens": 271995,
+      "timeline_ms": 220797,
+      "ple_ms": 1211
+    }
+  ],
+  "trials": {
+    "pi-1": {
+      "rss_mib": 19534,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 23746,
+      "watt": 24.71,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "session_s": 23.756048416000013,
+      "verified": true,
+      "completed": true,
+      "tool_calls": 10,
+      "pytest": "35 passed in 0.03s",
+      "loop_stopped": false
+    },
+    "correction": {
+      "rss_mib": 22106,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 30097,
+      "watt": 23.95,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "fce31b6a27ce137fab3aa0119bb3c7f7739f332e118bb68f721c3d029194c326",
+      "answer": "ec73483fd42a784e4c2b72a83dc21c379c80dc2245760d14b09e7b4f3908f4c6",
+      "prompt_n": 1681,
+      "reused": 270336,
+      "prefill": 527.5,
+      "ttft_s": 3.3843,
+      "decode": 44.8,
+      "output": "TOPAZ-6802\nMAPLE-4196\nSABLE-3572",
+      "correct": true,
+      "in_flight": {
+        "span_s": 3.06,
+        "hard_faults": 0.0,
+        "all_faults": 449444.0,
+        "read_bytes": 0.0,
+        "page_file_mib": 0.0
+      }
+    },
+    "json": {
+      "rss_mib": 21576,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 30648,
+      "watt": 22.79,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "4083a94b4332e4b45bc43ce579545ccf459e779b98089e43d0a57db5016222fb",
+      "answer": "48b7794ed1b96d3a7a1752aa7a8232b7f6d2b9c88d9497bb115a034f5911b74c",
+      "prompt_n": 60,
+      "reused": 0,
+      "prefill": 159.4,
+      "ttft_s": 0.429,
+      "decode": 60.0,
+      "output": "```json\n{\"out\":[4,6,8]}\n```",
+      "correct": false
+    },
+    "patch": {
+      "rss_mib": 21927,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 30288,
+      "watt": 22.61,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "a060bc8adc3663efdb56d2a8e92da05bdfe7b66f200bbdb219809899962c6013",
+      "answer": "51f4dfd07c27a4777b77579dbdb9040338b62c74ec06c70b6c3a0786f10e3c63",
+      "prompt_n": 57,
+      "reused": 0,
+      "prefill": 163.7,
+      "ttft_s": 0.4032,
+      "decode": 38.6,
+      "output": "`/`",
+      "correct": false
+    },
+    "python": {
+      "rss_mib": 22040,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 30171,
+      "watt": 30.63,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "1b8cbc5b837bd4a89430a677726c622529c0ac88571db7280b830b4503b325a8",
+      "answer": "b5cdd0f5b268bcd7be644aebe557b5b72477c4a8ea9732433519680d0068c6bf",
+      "prompt_n": 54,
+      "reused": 0,
+      "prefill": 177.4,
+      "ttft_s": 0.3522,
+      "decode": 25.5,
+      "output": "**65**",
+      "correct": false
+    },
+    "retrieval": {
+      "rss_mib": 19890,
+      "peak_gpu_mib": 6816,
+      "min_free_mib": 23610,
+      "watt": 35.81,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "12c9a9f3f402af959d8689548ec2ca805f92d03f85e4c58940038d42418f0e3a",
+      "answer": "99e925783b2a6bb2219ba8780e8cb22d678cf2310c66d41517ad61824ad6e3a0",
+      "prompt_n": 272000,
+      "reused": 0,
+      "prefill": 1230.4,
+      "ttft_s": 221.2988,
+      "decode": 36.6,
+      "output": "ORCHID-7281\nMAPLE-4196\nSABLE-3572",
+      "correct": true,
+      "in_flight": {
+        "span_s": 136.29,
+        "hard_faults": 0.0,
+        "all_faults": 41910.0,
+        "read_bytes": 0.0,
+        "page_file_mib": 0.0
+      }
+    },
+    "rollover": {
+      "rss_mib": 22317,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 29895,
+      "watt": 21.69,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "7c93e47b88cb7c2c8b751ed4a90b358082bfa0dc6b2136e2a71862e3eb06321a",
+      "answer": "068fb455656c6ebc704e7016c5dacdda2c0e4b5dcda23e5b9edfb19440a7c5fe",
+      "prompt_n": 48,
+      "reused": 0,
+      "prefill": 33.3,
+      "ttft_s": 1.4868,
+      "decode": 35.4,
+      "output": "01:25",
+      "correct": true,
+      "in_flight": {
+        "span_s": 1.02,
+        "hard_faults": 0.0,
+        "all_faults": 348462.0,
+        "read_bytes": 0.0,
+        "page_file_mib": 0.0
+      }
+    },
+    "scope": {
+      "rss_mib": 19435,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 32788,
+      "watt": 21.76,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "acd8d3b8717dffcbafda733faf441257cc7aef858790769d7406b1497771e364",
+      "answer": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a",
+      "prompt_n": 52,
+      "reused": 0,
+      "prefill": 184.6,
+      "ttft_s": 0.3273,
+      "decode": 17.2,
+      "output": "NO",
+      "correct": true
+    },
+    "sort": {
+      "rss_mib": 21983,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 30233,
+      "watt": 21.88,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "1483a2e8402f41563df6ff5efbfdbce998ce6cdc484873a07916946e75ffbfb0",
+      "answer": "f7a93caaec62e0b225e4275908bf2931486778562e1dfe95c679033a7ec995d6",
+      "prompt_n": 57,
+      "reused": 0,
+      "prefill": 165.4,
+      "ttft_s": 0.4017,
+      "decode": 29.7,
+      "output": "Bea Leo Ada Max",
+      "correct": true
+    },
+    "8192-512-1-cold": {
+      "rss_mib": 18424,
+      "peak_gpu_mib": 6810,
+      "min_free_mib": 26015,
+      "watt": 25.09,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "ed1daad8e84ca550df95dd9d4b866f0fda900434c506d75eb66e4688066e083f",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 8192,
+      "reused": 0,
+      "prefill": 1424.2,
+      "ttft_s": 5.8331,
+      "decode": 86.1,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 33639,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    },
+    "8192-512-1-warm": {
+      "rss_mib": 18489,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 25820,
+      "watt": 31.06,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "ed1daad8e84ca550df95dd9d4b866f0fda900434c506d75eb66e4688066e083f",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 5,
+      "reused": 8187,
+      "prefill": 65.4,
+      "ttft_s": 0.1368,
+      "decode": 109.8,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 800,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    },
+    "8192-512-2-cold": {
+      "rss_mib": 18554,
+      "peak_gpu_mib": 6816,
+      "min_free_mib": 25680,
+      "watt": 34.17,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "ebcce47966a2ba0ee9da01d75083be2542f3fe9c371754183bdb98864de2148e",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 8192,
+      "reused": 0,
+      "prefill": 1498.5,
+      "ttft_s": 5.5266,
+      "decode": 122.3,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 41214,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    },
+    "8192-512-2-warm": {
+      "rss_mib": 18683,
+      "peak_gpu_mib": 6364,
+      "min_free_mib": 25578,
+      "watt": 37.58,
+      "page_file_mib": [
+        1116,
+        1116
+      ],
+      "prompt": "ebcce47966a2ba0ee9da01d75083be2542f3fe9c371754183bdb98864de2148e",
+      "answer": "1aebec866ebcd78b53f971a71888eeda2133d119586287445fc3a2fa0015f8f0",
+      "prompt_n": 5,
+      "reused": 8187,
+      "prefill": 74.0,
+      "ttft_s": 0.12,
+      "decode": 120.8,
+      "process": {
+        "hard_faults": 0,
+        "all_faults": 860,
+        "read_bytes": 33973,
+        "page_file_mib": 0
+      }
+    }
+  }
+}
