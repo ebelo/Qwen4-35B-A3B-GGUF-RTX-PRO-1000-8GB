@@ -1,6 +1,6 @@
 # Native Windows Strata q4-lite
 
-**Current default** � Unsloth UD-IQ3_XXS with DFlash2 at 272K. [Matched results and IQ4 rollback](../benchmarks/ud-iq3-272k/).
+**Current default** · Unsloth UD-IQ3_XXS with DFlash2 at 272K. [Matched results and IQ4 rollback](../benchmarks/ud-iq3-272k/).
 
 [December 18 update · Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](../benchmarks/2026-12-18/)
 
@@ -14,13 +14,15 @@ Use Windows x64, a CUDA 13 compatible NVIDIA driver, Python 3.11+ and tar.exe. A
 .\strata\Start-Strata.ps1
 ```
 
-First launch runs [prepare-dflash2.py](prepare-dflash2.py), verifies [the pinned inputs](artifacts.sha256), extracts Strata 0.2.34 Control and CUDA engine 0.1.84, and builds the native UD-IQ3_XXS pack and RadixArk DFlash2 Q4 selector. The bundled Python runs the server. Later launches reuse `.data/pi-272k-iq3-dflash2.json`. Use `-Profile Pi272KIQ4` to return to UD-IQ4_XS with DFlash2. Use `-Python` to specify the bootstrap interpreter or `-DataDir` for another volume. Keep the data directory in place because the generated profile uses absolute paths.
+First launch runs [prepare-dflash2.py](prepare-dflash2.py), verifies [the pinned inputs](artifacts-0.2.40.sha256), extracts Strata 0.2.40 Control 0.1.92 and Qwen4 Lite CUDA engine 0.1.89, and builds the native UD-IQ3_XXS pack and RadixArk DFlash2 Q4 selector. The bundled Python runs the server. Later launches reuse `.data/release-0.2.40/pi-272k-iq3-dflash2.json`. Use `-Profile Pi272KIQ4` to return to UD-IQ4_XS with DFlash2. Use `-Python` to specify the bootstrap interpreter or `-DataDir` for another volume. Keep the data directory in place because the generated profile uses absolute paths.
 
 For a preflight check, run `.\strata\Start-Strata.ps1 -ValidateOnly`. This prepares missing files and checks the engine version and paths without starting a server.
 
 The local endpoint is `http://127.0.0.1:18099/v1`, alias `qwen4-local`. Stop other model servers before launch. The [tested settings](../benchmarks/2026-12-18/) use six draft tokens, confidence 0.35, no MTP fallback and thinking off. The bundled vocabulary matches the older file by SHA-256. The engine may raise the configured 512 MiB display reserve to 640 MiB.
 
-Existing suffix installs keep their original profiles. Use a separate empty data directory if your shards differ from the pinned December 4 revision. To rebuild a moved profile, run `python strata/prepare-dflash2.py --data-dir PATH` while the server is stopped.
+The [0.2.40 feed](https://github.com/Niko1221/Strata/releases/download/v0.2.40/strata-feed.json) reuses [0.2.37's Qwen4 Lite engine](https://github.com/Niko1221/Strata/releases/tag/v0.2.37). General engine 0.1.91 is a different component. On this laptop the first 8K request with default layer-major prefill failed with an illegal memory access. Generated profiles set STRATA_PREFILL_LAYER_MAJOR=0 only for this engine. See [the upstream report](https://github.com/Niko1221/Strata/issues/11057). The engine can reduce the requested prefill chunk to fit its expert cache.
+
+Existing suffix installs and the 0.2.34 profile files stay in place. A verified existing trunk avoids a new first-shard download. The updated IQ4 first shard lives under weights/3260a77d on fresh builds. Its changed MTP block is excluded from the trunk. Both profiles use the identical second shard. The draft pack is rebuilt under the new release directory with causal-attention metadata. To rebuild a moved profile, run `python strata/prepare-dflash2.py --data-dir PATH` while the server is stopped.
 
 ## Optional legacy profiles
 
@@ -55,7 +57,7 @@ The server binds to Windows loopback and accepts model alias `qwen4-local`. The 
 | `Pi` | 98,304 | 18094 | 4,096 | Two-token suffix lookup |
 | `LongPromptMtp` | 98,304 | 18094 | 2,048 | Neural MTP, up to two tokens |
 
-All profiles use `q4_0` KV, automatic GPU expert caching, 16,384 GPU-resident KV cells per QSA layer, a 512 MiB VRAM reserve, and direct SSD embedding reads. The legacy 272K suffix profile uses the Pi profile's settings with a higher context limit. See the [98K engine comparison](../BENCHMARKS.md#matched-strata-and-llamacpp-test) and [context-scaling results](../BENCHMARKS.md#strata-context-scaling).
+All profiles use `q4_0` KV, automatic GPU expert caching, 16,384 GPU-resident KV cells per QSA layer, a requested 512 MiB VRAM reserve, and the configured GGUF embedding table. Current DFlash2 profiles leave embedding residency to Strata. The legacy 272K suffix profile uses the Pi profile's settings with a higher context limit. See the [98K engine comparison](../BENCHMARKS.md#matched-strata-and-llamacpp-test) and [context-scaling results](../BENCHMARKS.md#strata-context-scaling).
 
 ## Use Pi in WSL
 

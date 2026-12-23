@@ -8,7 +8,8 @@ $ErrorActionPreference = 'Stop'
 if ($Profile -in 'Pi272K','Pi272KIQ4','OpenClaw512K') {
     $quant = if ($Profile -ne 'Pi272KIQ4') { 'UD-IQ3_XXS' } else { 'UD-IQ4_XS' }
     $fileName = if ($Profile -ne 'Pi272KIQ4') { 'pi-272k-iq3-dflash2.json' } else { 'pi-272k-dflash2.json' }
-    $configPath = Join-Path $DataDir $fileName
+    $releaseDir = Join-Path $DataDir 'release-0.2.40'
+    $configPath = Join-Path $releaseDir $fileName
     if (!(Test-Path -LiteralPath $configPath)) {
         & $Python (Join-Path $PSScriptRoot 'prepare-dflash2.py') --data-dir $DataDir --quant $quant
         if ($LASTEXITCODE -ne 0) { throw 'DFlash2 setup failed. Check the error above and rerun the launcher.' }
@@ -23,8 +24,8 @@ if ($Profile -in 'Pi272K','Pi272KIQ4','OpenClaw512K') {
         $position = [array]::IndexOf($config.args, '--max-context')
         if ($position -lt 0) { throw 'Missing --max-context in the IQ3 profile.' }
         $config.args[$position + 1] = '524288'
-        $config.log = Join-Path $DataDir 'iq3-xxs-512k-engine.log'
-        $configPath = Join-Path (Resolve-Path -LiteralPath $DataDir).Path 'openclaw-512k-iq3-dflash2.json'
+        $config.log = Join-Path $releaseDir 'iq3-xxs-512k-engine.log'
+        $configPath = Join-Path (Resolve-Path -LiteralPath $releaseDir).Path 'openclaw-512k-iq3-dflash2.json'
         [IO.File]::WriteAllText($configPath, ($config | ConvertTo-Json -Depth 20), [Text.UTF8Encoding]::new($false))
     }
     if ($ValidateOnly) {

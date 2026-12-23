@@ -1,12 +1,12 @@
 # Qwen4-35B-A3B on the RTX PRO 1000 8 GB
 
-**Current default** � Unsloth UD-IQ3_XXS with DFlash2 at 272K. [Matched results and IQ4 rollback](benchmarks/ud-iq3-272k/).
+**Current default** · Unsloth UD-IQ3_XXS with DFlash2 at 272K. [Matched results and IQ4 rollback](benchmarks/ud-iq3-272k/).
 
 Native Windows CUDA profiles for Qwen 4 on an Intel Core Ultra 7 265H laptop with 64 GB RAM and an RTX PRO 1000 Blackwell laptop GPU. Strata was tested at 98,304, 131,072, and 278,528 context, with an actual 272,000-token prompt at the deepest setting.
 
 ## Quick start with Strata
 
-Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and IQ4_XS weights and prepare the model. Run `.\strata\Start-Strata.ps1` from the repository root. First launch downloads and builds the pinned Strata 0.2.34 profile with DFlash2 and a 278,528-token window. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
+Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and UD-IQ3_XXS weights and prepare the model. Run `.\strata\Start-Strata.ps1` from the repository root. First launch downloads and builds the pinned Strata 0.2.40 profile with DFlash2 and a 278,528-token window. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
 
 ## Current Pi configuration · 18 December 2026
 
