@@ -2,7 +2,29 @@
 
 [Issue #1](https://github.com/ebelo/Qwen4-35B-A3B-GGUF-RTX-PRO-1000-8GB/issues/1) asks how performance changes beyond the [historical 25-token retrieval](../ud-iq3-272k/). The current series uses Strata 0.2.40, Control 0.1.92 and Windows CUDA 13 Qwen4 Lite engine 0.1.89. Keep the two series separate.
 
-## IQ3 results
+## 272K comparison on 23 December 2026
+
+| Workload | UD-IQ3_XXS | UD-IQ4_XS |
+|---|---:|---:|
+| Cold prefill, 4,096 output budget, median tok/s | 1,131.0 | 1,391.4 |
+| Cold time to first token, median s | 240.69 | 195.69 |
+| Counting decode, cold median tok/s | 70.0 | 104.1 |
+| Counting decode, warm median tok/s | 78.8 | 108.2 |
+| Ordered retrieval, one cold request | 3/3 | 3/3 |
+| Retrieval decode, 25 tokens, tok/s | 26.4 | 45.8 |
+| Late correction, exact, total s | 10.01 | 7.54 |
+| Short answers, exact | 3/6 | 3/6 |
+| Verified Pi coding fixes | 2/3 | 3/3 |
+
+**IQ4 was faster in this series and completed all three coding trials.** The size of the gain is uncertain. IQ3 ran first. Two of its 4,096-token cold decodes ran at about 25 W and all three IQ4 decodes at about 35 W. Comparing only the third IQ3 run (34.29 W) with the three IQ4 runs (34.48–34.61 W) narrows the gap to 94.6 versus 104.1 tok/s. That is one IQ3 observation at comparable power. The profile also changes the number of expert slots and the effective prefill chunk. Keep the existing default pending a controlled comparison on the replacement engine.
+
+[IQ4 measurements and trial summaries](results/iq4/summary.md) · [Raw IQ4 data](results/iq4/)
+
+The IQ4 engine selected 1,366 slots and a 3,328-token prefill chunk. Available physical memory stayed above 15,845 MiB, sampled VRAM reached 6,368 MiB and the engine working set reached 27,846 MiB. There was no OOM. System page-file usage ranged from 309 to 339 MiB. Its three Pi sessions took 28.09, 47.65 and 25.05 seconds. All three passed the independent suite and the pre-tool invariant. Both models miscalculated the Python expression. IQ4 supplied the right JSON and operator with extra formatting. Exact scoring counts those as failures. The 272K retrieval, cached correction, short checks and coding trials are separate tasks. The Pi fixture itself does not fill the 272K window.
+
+One initial IQ4 272K/1,024 pair overlapped an accidental second server startup during launcher diagnostics. The cold request saw GPU use reach 7,861 MiB. Both measurements are [retained separately](results/excluded/iq4-interference/) and excluded. The pair was repeated after the Pi trials with the same first-pass prompt. The report checks that the replacement prefill was cold and the replay used the cache. [IQ3 pilot requests](results/excluded/) are also separate. One additional pilot was cancelled after the model refused the task.
+
+### IQ3 details
 
 [All 72 measurements, eight quality answers and three Pi trials](results/iq3/summary.md) · [Raw IQ3 data](results/iq3/)
 
@@ -54,6 +76,15 @@ The runner retains the original Pi events, patches and full pytest output locall
 Each sample records Unix seconds, available physical MiB, system page-file usage MiB, engine working set MiB, cumulative engine page faults, GPU memory MiB, GPU °C, watts, GPU utilization %, SM MHz, software power-cap flag and software thermal-slowdown flag. Sampling is approximately every 500 ms, including one pre-request reading. GPU values cover the whole device. CPU memory covers the native process and excludes the server wrapper. Sampled peaks can miss brief spikes. Page faults include soft faults, and system page-file usage includes other applications. Neither counter alone establishes engine paging. There is no CPU package temperature sensor in these measurements.
 
 ## Runtime provenance
+
+[IQ3 profile](results/iq3/profile.json) · [IQ3 startup excerpts](results/iq3/startup.txt) · [Stock crash](results/iq3/failed-prefill.txt) · [IQ4 profile](results/iq4/profile.json) · [IQ4 startup excerpts](results/iq4/startup.txt)
+
+The profiles replace local filesystem roots with `<DATA>` and `<LOG>`. Set them to the prepared data directory and a writable log directory. IQ3 received the workaround from the parent environment. The sanitized config expresses it in the profile as it is set on IQ4. For both, launch from the profile's Control directory using the bundled Python and a separate port.
+
+```powershell
+.\python\python.exe -u -m serve.server --engine strata --config PATH_TO_PROFILE --port 18391
+```
+
 
 - Control commit [715c2c3](https://github.com/Niko1221/Strata/commit/715c2c3b1d19d4b87b1a930e20a3286d25765d11), engine commit [eeafb7e](https://github.com/Niko1221/Strata/commit/eeafb7efee3c04d9770dccb5f8368bdc30bccd63), [pinned hashes](../../strata/artifacts-0.2.40.sha256), [profile generator](../../strata/prepare-dflash2.py). The Unsloth source revision is `3260a77d6f04ad2a5b227b1915b6a1d148140fad`. The RadixArk revision is `162f0a55c9d0649a91eaf7d4514df15f6c5c95c8`.
 - Windows build 26300, Balanced plan on AC, Intel Core Ultra 7 265H, 16 cores and 16 logical processors, 66,507,580 KiB visible RAM, RTX PRO 1000 Blackwell Generation Laptop GPU with 8 GiB and 20 SMs, driver 597.34. The driver and system power plan are unchanged.

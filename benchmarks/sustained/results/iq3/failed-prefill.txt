@@ -1,0 +1,4 @@
+strata prefill: layer-major pp-pool prefill auto-enabled for spilled experts (each layer's experts stream once per super-chunk of up to 32768 tokens; STRATA_PREFILL_LAYER_MAJOR=0 disables)
+prefill fused experts (native): expert blobs must be in device memory at 2-byte aligned addresses (expert 8: 0000000000000000, memory type 0); this launch and every later one in this process take the unstaged kernel (same results, slower)
+strata serve: prefill: the PLE rows' upload failed: an illegal memory access was encountered
+[strata] 2026-12-23 19:05:30 native ERR prefill: the PLE rows' upload failed: an illegal memory access was encountered
