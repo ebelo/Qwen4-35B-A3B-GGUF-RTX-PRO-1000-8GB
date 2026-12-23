@@ -16,7 +16,9 @@ Use Windows x64, a CUDA 13 compatible NVIDIA driver, Python 3.11+ and tar.exe. A
 
 First launch runs [prepare-dflash2.py](prepare-dflash2.py), verifies [the pinned inputs](artifacts-0.2.40.sha256), extracts Strata 0.2.40 Control 0.1.92 and Qwen4 Lite CUDA engine 0.1.89, and builds the native UD-IQ3_XXS pack and RadixArk DFlash2 Q4 selector. The bundled Python runs the server. Later launches reuse `.data/release-0.2.40/pi-272k-iq3-dflash2.json`. Use `-Profile Pi272KIQ4` to return to UD-IQ4_XS with DFlash2. Use `-Python` to specify the bootstrap interpreter or `-DataDir` for another volume. Keep the data directory in place because the generated profile uses absolute paths.
 
-For a preflight check, run `.\strata\Start-Strata.ps1 -ValidateOnly`. This prepares missing files and checks the engine version and paths without starting a server.
+For read-only diagnostics, run `.\strata\Start-Strata.ps1 -Doctor` with the same profile and data directory you would launch. It checks GPU 0, the driver, RAM, free disk, the local port, version metadata and required files. It works before installation and never downloads, starts a server or writes a 512K profile. It checks file presence and essential pack sizes. Setup verifies SHA-256. On a normal launch an occupied port stops startup, while resource estimates are warnings. They reflect the measured 8 GB laptop and do not guarantee a given context will fit.
+
+For setup and validation, run `.\strata\Start-Strata.ps1 -ValidateOnly`. This prepares missing files and checks the engine version and paths without starting a server.
 
 The local endpoint is `http://127.0.0.1:18099/v1`, alias `qwen4-local`. Stop other model servers before launch. The [tested settings](../benchmarks/2026-12-18/) use six draft tokens, confidence 0.35, no MTP fallback and thinking off. The bundled vocabulary matches the older file by SHA-256. The engine may raise the configured 512 MiB display reserve to 640 MiB.
 

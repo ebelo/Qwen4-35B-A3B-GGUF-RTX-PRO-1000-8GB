@@ -1,7 +1,9 @@
+[CmdletBinding()]
 param(
     [ValidateSet('Pi','LongPromptMtp','Pi128K','Pi272KSuffix','Pi272K','Pi272KIQ4','OpenClaw512K')][string]$Profile = 'Pi272K',
     [string]$DataDir = (Join-Path $PSScriptRoot '.data'),
     [string]$Python = 'python',
+    [switch]$Doctor,
     [switch]$ValidateOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -10,6 +12,13 @@ if ($Profile -in 'Pi272K','Pi272KIQ4','OpenClaw512K') {
     $fileName = if ($Profile -ne 'Pi272KIQ4') { 'pi-272k-iq3-dflash2.json' } else { 'pi-272k-dflash2.json' }
     $releaseDir = Join-Path $DataDir 'release-0.2.40'
     $configPath = Join-Path $releaseDir $fileName
+    if ($Doctor -or !$ValidateOnly) {
+        & (Join-Path $PSScriptRoot 'Test-StrataHost.ps1') -ConfigPath $configPath -Report:$Doctor
+    }
+    if ($Doctor -and !(Test-Path -LiteralPath $configPath)) {
+        Write-Warning 'Profile not prepared. Run the launcher without -Doctor for setup.'
+        return
+    }
     if (!(Test-Path -LiteralPath $configPath)) {
         & $Python (Join-Path $PSScriptRoot 'prepare-dflash2.py') --data-dir $DataDir --quant $quant
         if ($LASTEXITCODE -ne 0) { throw 'DFlash2 setup failed. Check the error above and rerun the launcher.' }
@@ -19,6 +28,22 @@ if ($Profile -in 'Pi272K','Pi272KIQ4','OpenClaw512K') {
     $bundled = Join-Path $config.cwd 'python/python.exe'
     foreach ($file in @($bundled, $config.exe, $config.tokenizer, (Join-Path $config.cwd 'serve/server.py')) + @($config.args | Where-Object { [IO.Path]::IsPathRooted($_) })) {
         if (!(Test-Path -LiteralPath $file)) { throw "Missing DFlash2 dependency: $file" }
+    }
+    $packIndex = [array]::IndexOf($config.args, '--pack')
+    if ($packIndex -lt 0) { throw 'Missing --pack in DFlash2 profile.' }
+    $pack = $config.args[$packIndex + 1]
+    foreach ($name in 'dense.bin','index.txt','native_experts.txt','tokenizer/vocab.json','tokenizer/merges.txt','tokenizer/token_type.json','tokenizer/tokenizer.json') {
+        $part = Join-Path $pack $name
+        if (!(Test-Path -LiteralPath $part -PathType Leaf) -or (Get-Item -LiteralPath $part).Length -eq 0) {
+            throw "Missing or empty pack component: $part"
+        }
+    }
+    if ($Doctor) {
+        $build = Get-Content -Raw -LiteralPath (Join-Path (Split-Path $config.exe) 'BUILD.json') | ConvertFrom-Json
+        $bundle = Get-Content -Raw -LiteralPath (Join-Path $config.cwd 'BUNDLE.json') | ConvertFrom-Json
+        $context = if ($Profile -eq 'OpenClaw512K') { 524288 } else { $config.args[[array]::IndexOf($config.args, '--max-context') + 1] }
+        Write-Output "$Profile $quant context $context, Control $($bundle.version), CUDA engine $($build.version) ($($build.commit)). Required files present."
+        return
     }
     if ($Profile -eq 'OpenClaw512K') {
         $position = [array]::IndexOf($config.args, '--max-context')
@@ -43,7 +68,7 @@ if ($Profile -in 'Pi272K','Pi272KIQ4','OpenClaw512K') {
     }
     exit $code
 }
-if ($ValidateOnly) { throw 'Validation is supported for the DFlash2 profiles only.' }
+if ($Doctor -or $ValidateOnly) { throw 'Validation is supported for the DFlash2 profiles only.' }
 $root = (Resolve-Path -LiteralPath $DataDir).Path
 $file = @{
     Pi = 'pi.json'
