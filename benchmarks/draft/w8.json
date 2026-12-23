@@ -1,0 +1,272 @@
+{
+  "samples": {
+    "cold": {
+      "prompt": "ff721bd40f9b9c1b94413296648effa33d5e05c86385099eb3c10e29de3dd35a",
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "usage": 8192,
+      "ttft": 7.162,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 7128.6,
+        "prompt_per_token_ms": 0.87,
+        "prompt_per_second": 1149.2,
+        "predicted_n": 1024,
+        "predicted_ms": 13233.6,
+        "predicted_per_token_ms": 12.923,
+        "predicted_per_second": 77.4,
+        "draft_n": 910,
+        "draft_n_accepted": 893
+      },
+      "peak_gpu_mib": 6836,
+      "peak_rss_mib": 18452,
+      "watt": 24.96,
+      "clock": 918.5,
+      "thermal": false,
+      "windows": 131.0,
+      "tokens_per_window": 7.82,
+      "verify_ms": 96.84,
+      "draft_ms": 3.86,
+      "histogram": {
+        "rounds": 130,
+        "width": {
+          "8": 130
+        },
+        "accepted": {
+          "7": 123,
+          "6": 3,
+          "5": 1,
+          "3": 3
+        },
+        "suffix": 0
+      }
+    },
+    "warm": {
+      "prompt": "ff721bd40f9b9c1b94413296648effa33d5e05c86385099eb3c10e29de3dd35a",
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "usage": 8192,
+      "ttft": 0.0951,
+      "timing": {
+        "cache_n": 8187,
+        "prompt_n": 5,
+        "prompt_ms": 50.2,
+        "prompt_per_token_ms": 10.04,
+        "prompt_per_second": 99.6,
+        "predicted_n": 1024,
+        "predicted_ms": 13249.3,
+        "predicted_per_token_ms": 12.939,
+        "predicted_per_second": 77.3,
+        "draft_n": 903,
+        "draft_n_accepted": 894
+      },
+      "peak_gpu_mib": 6390,
+      "peak_rss_mib": 18518,
+      "watt": 24.94,
+      "clock": 907,
+      "thermal": false,
+      "windows": 130.0,
+      "tokens_per_window": 7.88,
+      "verify_ms": 97.63,
+      "draft_ms": 3.96,
+      "histogram": {
+        "rounds": 129,
+        "width": {
+          "8": 129
+        },
+        "accepted": {
+          "7": 124,
+          "5": 2,
+          "6": 2,
+          "4": 1
+        },
+        "suffix": 0
+      }
+    },
+    "code": {
+      "prompt": "b314c4eff71f3760b860053b3fa2215e5785938cca2549517779023a33d3223f",
+      "answer": "c4a198b1a2665d5135b39d08e8703cf683a8ebea9d039ea19ed6ecdafea02dde",
+      "usage": 126,
+      "ttft": 0.4356,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 126,
+        "prompt_ms": 387.7,
+        "prompt_per_token_ms": 3.077,
+        "prompt_per_second": 325.0,
+        "predicted_n": 512,
+        "predicted_ms": 8471.3,
+        "predicted_per_token_ms": 16.546,
+        "predicted_per_second": 60.4,
+        "draft_n": 569,
+        "draft_n_accepted": 392
+      },
+      "peak_gpu_mib": 6390,
+      "peak_rss_mib": 18618,
+      "watt": 24.89,
+      "clock": 926.0,
+      "thermal": false,
+      "windows": 120.0,
+      "tokens_per_window": 4.27,
+      "verify_ms": 66.94,
+      "draft_ms": 3.39,
+      "histogram": {
+        "rounds": 119,
+        "width": {
+          "8": 46,
+          "3": 16,
+          "5": 13,
+          "4": 8,
+          "1": 3,
+          "6": 14,
+          "7": 10,
+          "2": 9
+        },
+        "accepted": {
+          "3": 12,
+          "2": 22,
+          "0": 14,
+          "7": 21,
+          "4": 11,
+          "5": 13,
+          "6": 6,
+          "1": 20
+        },
+        "suffix": 1
+      }
+    },
+    "code-repeat": {
+      "prompt": "b314c4eff71f3760b860053b3fa2215e5785938cca2549517779023a33d3223f",
+      "answer": "b5c4e3f34d9c6b540a074f0a5defbb26c7710b4c86caea9f2b9bedac17ebacbb",
+      "usage": 126,
+      "ttft": 0.0651,
+      "timing": {
+        "cache_n": 121,
+        "prompt_n": 5,
+        "prompt_ms": 42.4,
+        "prompt_per_token_ms": 8.48,
+        "prompt_per_second": 117.9,
+        "predicted_n": 512,
+        "predicted_ms": 8600.0,
+        "predicted_per_token_ms": 16.797,
+        "predicted_per_second": 59.5,
+        "draft_n": 575,
+        "draft_n_accepted": 395
+      },
+      "peak_gpu_mib": 6390,
+      "peak_rss_mib": 18755,
+      "watt": 24.92,
+      "clock": 915,
+      "thermal": false,
+      "windows": 117.0,
+      "tokens_per_window": 4.38,
+      "verify_ms": 69.69,
+      "draft_ms": 3.57,
+      "histogram": {
+        "rounds": 116,
+        "width": {
+          "6": 15,
+          "3": 15,
+          "5": 12,
+          "4": 5,
+          "8": 49,
+          "7": 9,
+          "2": 10,
+          "1": 1
+        },
+        "accepted": {
+          "3": 4,
+          "1": 19,
+          "0": 18,
+          "2": 21,
+          "7": 25,
+          "4": 8,
+          "5": 11,
+          "6": 10
+        },
+        "suffix": 4
+      }
+    }
+  },
+  "quality": {
+    "json": {
+      "answer": "```json\n{\"out\":[8,12,16]}\n```",
+      "expected": "{\"out\":[8,12,16]}",
+      "exact": false
+    },
+    "patch": {
+      "answer": "`/`",
+      "expected": "/",
+      "exact": false
+    },
+    "python": {
+      "answer": "**29**",
+      "expected": "126",
+      "exact": false
+    },
+    "rollover": {
+      "answer": "01:25",
+      "expected": "01:25",
+      "exact": true
+    },
+    "scope": {
+      "answer": "NO",
+      "expected": "NO",
+      "exact": true
+    },
+    "sort": {
+      "answer": "Leo Bea Ada Max",
+      "expected": "Bea Leo Ada Max",
+      "exact": false
+    }
+  },
+  "pi": {
+    "session_s": 88.86973033800001,
+    "verified": true,
+    "pytest": "35 passed in 0.03s",
+    "tool_calls": 63,
+    "timed_out": false,
+    "assistant_turns": 63,
+    "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+    "pi_version": "1.11.0",
+    "cache_fraction": 0.9844978914587288,
+    "exit_code": -15,
+    "first_pass": 17.635260783,
+    "completed": false,
+    "loop_stopped": null,
+    "tool_errors": 0,
+    "peak_gpu_mib": 6390,
+    "peak_rss_mib": 19761,
+    "watt": 23.09,
+    "clock": 1125.0,
+    "thermal": false,
+    "histogram": {
+      "rounds": 763,
+      "width": {
+        "6": 77,
+        "8": 18,
+        "7": 418,
+        "4": 41,
+        "1": 34,
+        "2": 75,
+        "3": 66,
+        "5": 34
+      },
+      "accepted": {
+        "3": 34,
+        "5": 56,
+        "7": 3,
+        "2": 23,
+        "0": 212,
+        "1": 35,
+        "4": 18,
+        "6": 382
+      },
+      "suffix": 490
+    },
+    "tokens": 3675,
+    "generated_ms": 52926,
+    "decode": 69.44,
+    "accepted": 2848,
+    "drafted": 3485
+  }
+}

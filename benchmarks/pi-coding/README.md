@@ -30,3 +30,7 @@ python3 run.py mtp-2
 Run one model server and one trial at a time. Set `PI_BIN` if Pi lives outside PATH or `BENCH_PORT` if the Windows server uses a different port. Use a new label for each rerun. The runner creates a separate shallow checkout per trial under `runs/` and saves the Pi JSONL events, patch, independent pytest output, and trial summary there.
 
 Time to pass is measured at the first successful `bash check-bug.sh` tool result. It excludes server startup and independent verification. Each patch is independently checked with the full pytest suite and the [pre-tool invariant](check-invariant.py). The initial expected test failure is counted separately from other tool errors. Cache reuse is the sum of Pi's cached input tokens divided by the sum of cached and newly processed input tokens. See the [published per-trial results](../strata-pi-coding.json).
+
+### Repeated tool calls
+
+The isolated runner stops the trial's process group after eight consecutive calls with identical tool names and arguments. Set BENCH_REPEAT_LIMIT to a positive integer for another limit or 0 to disable it in the fixture. The previous 240-second timeout still applies. A verified edit and a completed session are separate outcomes. Check both flags and the process exit code before counting a trial as a successful completion. Historical trials without these fields need their original exit status and timeout checked. Run python3 test_repeat.py under WSL to test without starting a model.

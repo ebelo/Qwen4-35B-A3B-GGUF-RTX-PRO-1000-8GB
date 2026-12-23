@@ -1,0 +1,259 @@
+{
+  "samples": {
+    "cold": {
+      "prompt": "ff721bd40f9b9c1b94413296648effa33d5e05c86385099eb3c10e29de3dd35a",
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "usage": 8192,
+      "ttft": 6.6374,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 6607.6,
+        "prompt_per_token_ms": 0.807,
+        "prompt_per_second": 1239.8,
+        "predicted_n": 1024,
+        "predicted_ms": 11512.4,
+        "predicted_per_token_ms": 11.243,
+        "predicted_per_second": 88.9,
+        "draft_n": 854,
+        "draft_n_accepted": 852
+      },
+      "peak_gpu_mib": 6810,
+      "peak_rss_mib": 18428,
+      "watt": 24.98,
+      "clock": 907.0,
+      "thermal": false,
+      "windows": 172.0,
+      "tokens_per_window": 5.95,
+      "verify_ms": 63.04,
+      "draft_ms": 3.57,
+      "histogram": {
+        "rounds": 171,
+        "width": {
+          "6": 170,
+          "5": 1
+        },
+        "accepted": {
+          "5": 169,
+          "4": 1,
+          "3": 1
+        },
+        "suffix": 0
+      }
+    },
+    "warm": {
+      "prompt": "ff721bd40f9b9c1b94413296648effa33d5e05c86385099eb3c10e29de3dd35a",
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "usage": 8192,
+      "ttft": 0.0924,
+      "timing": {
+        "cache_n": 8187,
+        "prompt_n": 5,
+        "prompt_ms": 53.7,
+        "prompt_per_token_ms": 10.74,
+        "prompt_per_second": 93.1,
+        "predicted_n": 1024,
+        "predicted_ms": 11632.0,
+        "predicted_per_token_ms": 11.359,
+        "predicted_per_second": 88.0,
+        "draft_n": 854,
+        "draft_n_accepted": 852
+      },
+      "peak_gpu_mib": 6364,
+      "peak_rss_mib": 18494,
+      "watt": 24.9,
+      "clock": 900,
+      "thermal": false,
+      "windows": 172.0,
+      "tokens_per_window": 5.95,
+      "verify_ms": 63.56,
+      "draft_ms": 3.76,
+      "histogram": {
+        "rounds": 171,
+        "width": {
+          "6": 170,
+          "5": 1
+        },
+        "accepted": {
+          "5": 168,
+          "4": 3
+        },
+        "suffix": 0
+      }
+    },
+    "code": {
+      "prompt": "b314c4eff71f3760b860053b3fa2215e5785938cca2549517779023a33d3223f",
+      "answer": "036ec920d44f2fd401e472918fa26c85b17341e459c94a9dccc7bb160af55366",
+      "usage": 126,
+      "ttft": 0.4428,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 126,
+        "prompt_ms": 404.8,
+        "prompt_per_token_ms": 3.213,
+        "prompt_per_second": 311.3,
+        "predicted_n": 512,
+        "predicted_ms": 7569.7,
+        "predicted_per_token_ms": 14.785,
+        "predicted_per_second": 67.6,
+        "draft_n": 448,
+        "draft_n_accepted": 366
+      },
+      "peak_gpu_mib": 6364,
+      "peak_rss_mib": 18591,
+      "watt": 24.9,
+      "clock": 892.0,
+      "thermal": false,
+      "windows": 146.0,
+      "tokens_per_window": 3.51,
+      "verify_ms": 48.31,
+      "draft_ms": 3.28,
+      "histogram": {
+        "rounds": 145,
+        "width": {
+          "6": 56,
+          "2": 13,
+          "4": 17,
+          "3": 24,
+          "1": 21,
+          "5": 14
+        },
+        "accepted": {
+          "3": 16,
+          "1": 19,
+          "2": 26,
+          "0": 32,
+          "5": 39,
+          "4": 13
+        },
+        "suffix": 0
+      }
+    },
+    "code-repeat": {
+      "prompt": "b314c4eff71f3760b860053b3fa2215e5785938cca2549517779023a33d3223f",
+      "answer": "2eca44b216bc8e6ee1aca8537aa239f0418a683e4fafa2ead4215e3891d7b7a7",
+      "usage": 126,
+      "ttft": 0.0668,
+      "timing": {
+        "cache_n": 121,
+        "prompt_n": 5,
+        "prompt_ms": 42.8,
+        "prompt_per_token_ms": 8.56,
+        "prompt_per_second": 116.8,
+        "predicted_n": 512,
+        "predicted_ms": 7821.0,
+        "predicted_per_token_ms": 15.275,
+        "predicted_per_second": 65.5,
+        "draft_n": 459,
+        "draft_n_accepted": 363
+      },
+      "peak_gpu_mib": 6364,
+      "peak_rss_mib": 18732,
+      "watt": 24.93,
+      "clock": 918.5,
+      "thermal": false,
+      "windows": 149.0,
+      "tokens_per_window": 3.44,
+      "verify_ms": 48.88,
+      "draft_ms": 3.36,
+      "histogram": {
+        "rounds": 148,
+        "width": {
+          "6": 61,
+          "2": 18,
+          "3": 16,
+          "1": 22,
+          "4": 20,
+          "5": 11
+        },
+        "accepted": {
+          "3": 16,
+          "1": 19,
+          "0": 39,
+          "2": 21,
+          "5": 42,
+          "4": 11
+        },
+        "suffix": 3
+      }
+    }
+  },
+  "quality": {
+    "json": {
+      "answer": "```json\n{\"out\":[4,6,8,10,12,14,16]}\n```",
+      "expected": "{\"out\":[8,12,16]}",
+      "exact": false
+    },
+    "patch": {
+      "answer": "`/`",
+      "expected": "/",
+      "exact": false
+    },
+    "python": {
+      "answer": "**65**",
+      "expected": "126",
+      "exact": false
+    },
+    "rollover": {
+      "answer": "01:25",
+      "expected": "01:25",
+      "exact": true
+    },
+    "scope": {
+      "answer": "NO",
+      "expected": "NO",
+      "exact": true
+    },
+    "sort": {
+      "answer": "Bea Leo Ada Max",
+      "expected": "Bea Leo Ada Max",
+      "exact": true
+    }
+  },
+  "pi": {
+    "session_s": 21.74417389,
+    "verified": true,
+    "pytest": "35 passed in 0.03s",
+    "tool_calls": 8,
+    "timed_out": false,
+    "assistant_turns": 9,
+    "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+    "pi_version": "1.11.0",
+    "cache_fraction": 0.8465552712128055,
+    "exit_code": 0,
+    "first_pass": 16.724446736,
+    "completed": true,
+    "loop_stopped": null,
+    "tool_errors": 0,
+    "peak_gpu_mib": 6364,
+    "peak_rss_mib": 19716,
+    "watt": 24.64,
+    "clock": 1113.5,
+    "thermal": false,
+    "histogram": {
+      "rounds": 237,
+      "width": {
+        "6": 44,
+        "4": 20,
+        "3": 48,
+        "2": 52,
+        "1": 40,
+        "5": 33
+      },
+      "accepted": {
+        "3": 23,
+        "5": 15,
+        "0": 78,
+        "2": 42,
+        "4": 19,
+        "1": 60
+      },
+      "suffix": 33
+    },
+    "tokens": 610,
+    "generated_ms": 12258,
+    "decode": 49.76,
+    "accepted": 364,
+    "drafted": 560
+  }
+}

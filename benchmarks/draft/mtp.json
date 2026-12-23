@@ -1,0 +1,235 @@
+{
+  "samples": {
+    "cold": {
+      "prompt": "ff721bd40f9b9c1b94413296648effa33d5e05c86385099eb3c10e29de3dd35a",
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "usage": 8192,
+      "ttft": 5.8609,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 5813.0,
+        "prompt_per_token_ms": 0.71,
+        "prompt_per_second": 1409.3,
+        "predicted_n": 1024,
+        "predicted_ms": 14856.9,
+        "predicted_per_token_ms": 14.509,
+        "predicted_per_second": 68.9,
+        "draft_n": 768,
+        "draft_n_accepted": 767
+      },
+      "peak_gpu_mib": 6866,
+      "peak_rss_mib": 18496,
+      "watt": 24.94,
+      "clock": 877,
+      "thermal": false,
+      "windows": 257.0,
+      "tokens_per_window": 3.98,
+      "verify_ms": 52.84,
+      "draft_ms": 4.71,
+      "histogram": {
+        "rounds": 256,
+        "width": {
+          "4": 256
+        },
+        "accepted": {
+          "3": 255,
+          "2": 1
+        },
+        "suffix": 0
+      }
+    },
+    "warm": {
+      "prompt": "ff721bd40f9b9c1b94413296648effa33d5e05c86385099eb3c10e29de3dd35a",
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "usage": 8192,
+      "ttft": 0.0821,
+      "timing": {
+        "cache_n": 8187,
+        "prompt_n": 5,
+        "prompt_ms": 46.4,
+        "prompt_per_token_ms": 9.28,
+        "prompt_per_second": 107.8,
+        "predicted_n": 1024,
+        "predicted_ms": 15151.7,
+        "predicted_per_token_ms": 14.797,
+        "predicted_per_second": 67.6,
+        "draft_n": 768,
+        "draft_n_accepted": 767
+      },
+      "peak_gpu_mib": 6424,
+      "peak_rss_mib": 18559,
+      "watt": 24.92,
+      "clock": 847,
+      "thermal": false,
+      "windows": 257.0,
+      "tokens_per_window": 3.98,
+      "verify_ms": 53.95,
+      "draft_ms": 4.76,
+      "histogram": {
+        "rounds": 256,
+        "width": {
+          "4": 256
+        },
+        "accepted": {
+          "3": 255,
+          "2": 1
+        },
+        "suffix": 0
+      }
+    },
+    "code": {
+      "prompt": "b314c4eff71f3760b860053b3fa2215e5785938cca2549517779023a33d3223f",
+      "answer": "ed08363205f2895c86e5bafb51871db273ad2da4c1c1c9622f5ff5b9ede46d45",
+      "usage": 126,
+      "ttft": 0.4348,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 126,
+        "prompt_ms": 401.9,
+        "prompt_per_token_ms": 3.19,
+        "prompt_per_second": 313.5,
+        "predicted_n": 512,
+        "predicted_ms": 8933.7,
+        "predicted_per_token_ms": 17.449,
+        "predicted_per_second": 57.3,
+        "draft_n": 477,
+        "draft_n_accepted": 352
+      },
+      "peak_gpu_mib": 6424,
+      "peak_rss_mib": 18663,
+      "watt": 24.78,
+      "clock": 900,
+      "thermal": false,
+      "windows": 160.0,
+      "tokens_per_window": 3.2,
+      "verify_ms": 51.03,
+      "draft_ms": 3.9,
+      "histogram": {
+        "rounds": 159,
+        "width": {
+          "4": 159
+        },
+        "accepted": {
+          "2": 23,
+          "0": 24,
+          "1": 15,
+          "3": 97
+        },
+        "suffix": 0
+      }
+    },
+    "code-repeat": {
+      "prompt": "b314c4eff71f3760b860053b3fa2215e5785938cca2549517779023a33d3223f",
+      "answer": "1da9601b049bf7c1dcfad7f7401c4cf7387a08b8fdfbab632c91b0eb159e22b3",
+      "usage": 126,
+      "ttft": 0.0673,
+      "timing": {
+        "cache_n": 121,
+        "prompt_n": 5,
+        "prompt_ms": 43.4,
+        "prompt_per_token_ms": 8.68,
+        "prompt_per_second": 115.2,
+        "predicted_n": 512,
+        "predicted_ms": 9511.7,
+        "predicted_per_token_ms": 18.578,
+        "predicted_per_second": 53.8,
+        "draft_n": 483,
+        "draft_n_accepted": 350
+      },
+      "peak_gpu_mib": 6424,
+      "peak_rss_mib": 18798,
+      "watt": 24.73,
+      "clock": 1095,
+      "thermal": false,
+      "windows": 162.0,
+      "tokens_per_window": 3.16,
+      "verify_ms": 54.58,
+      "draft_ms": 3.62,
+      "histogram": {
+        "rounds": 161,
+        "width": {
+          "4": 161
+        },
+        "accepted": {
+          "2": 19,
+          "0": 24,
+          "1": 21,
+          "3": 97
+        },
+        "suffix": 0
+      }
+    }
+  },
+  "quality": {
+    "json": {
+      "answer": "```json\n{\"out\":[4,6,8]}\n```",
+      "expected": "{\"out\":[8,12,16]}",
+      "exact": false
+    },
+    "patch": {
+      "answer": "`/`",
+      "expected": "/",
+      "exact": false
+    },
+    "python": {
+      "answer": "**65**",
+      "expected": "126",
+      "exact": false
+    },
+    "rollover": {
+      "answer": "01:25",
+      "expected": "01:25",
+      "exact": true
+    },
+    "scope": {
+      "answer": "NO",
+      "expected": "NO",
+      "exact": true
+    },
+    "sort": {
+      "answer": "Bea Leo Ada Max",
+      "expected": "Bea Leo Ada Max",
+      "exact": true
+    }
+  },
+  "pi": {
+    "session_s": 39.65068926799998,
+    "verified": true,
+    "pytest": "35 passed in 0.02s",
+    "tool_calls": 10,
+    "timed_out": false,
+    "assistant_turns": 9,
+    "commit": "2d297096700d3c0e09951b12d5b4d30f2cc3ac6a",
+    "pi_version": "1.11.0",
+    "cache_fraction": 0.8557233995746865,
+    "exit_code": 0,
+    "first_pass": null,
+    "completed": true,
+    "loop_stopped": false,
+    "tool_errors": 0,
+    "peak_gpu_mib": 6424,
+    "peak_rss_mib": 19731,
+    "watt": 24.8,
+    "clock": 1117,
+    "thermal": false,
+    "histogram": {
+      "rounds": 480,
+      "width": {
+        "4": 480
+      },
+      "accepted": {
+        "3": 321,
+        "0": 50,
+        "2": 59,
+        "1": 50
+      },
+      "suffix": 0
+    },
+    "tokens": 1620,
+    "generated_ms": 28425,
+    "decode": 56.99,
+    "accepted": 1131,
+    "drafted": 1440
+  }
+}

@@ -22,6 +22,9 @@ async def main():
         if not os.access(installed, os.X_OK):
             raise SystemExit("Pi was not found. Add it to PATH or set PI_BIN.")
         pi = str(installed)
+    repeat_limit = int(os.environ.get("BENCH_REPEAT_LIMIT", "8"))
+    if repeat_limit < 0:
+        raise ValueError("BENCH_REPEAT_LIMIT must be nonnegative")
     label = sys.argv[1]
     if not re.fullmatch("[a-zA-Z0-9_-]+", label):
         raise SystemExit("Use a trial label containing only letters, digits, underscores, or hyphens.")
@@ -50,8 +53,12 @@ async def main():
     assistants = []
     raw_syntax = 0
     final_text = ""
+    loop_stopped = False
+    last_tool = None
+    repetitions = 0
 
     async def read_events():
+        nonlocal last_tool, repetitions, loop_stopped
         nonlocal failed_checks, first_pass, raw_syntax, final_text
         with (runs / f"{label}.jsonl").open("wb") as log:
             async for line in proc.stdout:
@@ -63,6 +70,15 @@ async def main():
                 kind = event.get("type")
                 if kind == "tool_execution_start":
                     calls[event["toolCallId"]] = event
+                    key = (event.get("toolName"), event.get("args"))
+                    repetitions = repetitions + 1 if key == last_tool else 1
+                    last_tool = key
+                    if repeat_limit > 0 and repetitions >= repeat_limit and not loop_stopped:
+                        loop_stopped = True
+                        try:
+                            os.killpg(proc.pid, signal.SIGTERM)
+                        except ProcessLookupError:
+                            pass
                 elif kind == "tool_execution_end":
                     call = calls.get(event.get("toolCallId"), {})
                     check = call.get("args", {}).get("command", "").strip() == "bash check-bug.sh"
@@ -115,6 +131,8 @@ async def main():
         "final_text": final_text,
         "pi_exit_code": proc.returncode,
     }
+    result["loop_stopped"] = loop_stopped
+    result["completed"] = proc.returncode == 0 and not (timed_out or loop_stopped)
     invariant = subprocess.run([sys.executable, str(ROOT / "check-invariant.py")], cwd=repo,
                                capture_output=True, text=True, timeout=30)
     result["before_any_tool_invariant"] = "PASS" if invariant.returncode == 0 else "FAIL"
