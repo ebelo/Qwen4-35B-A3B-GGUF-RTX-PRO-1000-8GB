@@ -1,0 +1,170 @@
+{
+  "272000-1024-1-cold": {
+    "prompt_sha256": "3ba122502023b4c72bd28a8086e136366c3fb7279c106409100263c4608c3ff3",
+    "ttft_s": 208.2886,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 272000,
+      "prompt_ms": 208108.7,
+      "prompt_per_token_ms": 0.765,
+      "prompt_per_second": 1307.0,
+      "predicted_n": 1024,
+      "predicted_ms": 13384.6,
+      "predicted_per_token_ms": 13.071,
+      "predicted_per_second": 76.5,
+      "draft_n": 855,
+      "draft_n_accepted": 852
+    },
+    "events": [
+      "strata serve: prompt 272000 tokens = 0 reused + 272000 read in 208109 ms (1307.0 tok/s), 1024 generated in 13385 ms (76.5 tok/s), drafts accepted 852 of 855, 6 checkpoints",
+      "strata serve: decode expert cache hit rate: 87.3% (274592 hits / 314443 lookups); 14197 more read by the GPU over PCIe or from another GPU (4.3% of all 328640 routed)",
+      "strata serve: KV streaming: 92.24% of 5294170 block reads hit VRAM, 1655.2 MiB read from RAM"
+    ],
+    "phases": [
+      "strata prefill: layer-major (layers 0..40): 271995 tokens in 33 super-chunk(s) of up to 8448 (R in VRAM, 766 MiB VRAM free before), 229933 expert blobs streamed (323552.4 MB), 24146 resident, 59287 expert groups (0 on the FP16 path, 59287 fused); 207929 ms (host: enqueueing the attention halves 6439, the experts 201454: waiting for the attention halves 197951, the routing tables 750)",
+      "strata prefill timing (layer-major): 271995 tokens, GPU timeline 207890 ms: embed+steps 219 (0.1%) hc read 18762 (9.0%) gdn 12430 (6.0%) qsa proj 7331 (3.5%) qsa indexer 22 (0.0%) qsa select 27114 (13.0%) qsa attn 48920 (23.5%) router+shared 9705 (4.7%) wait copy 1119 (0.5%) gemm gate/up 40629 (19.5%) combine 12804 (6.2%) ple 1133 (0.5%) kv stage 3604 (1.7%) gdn conv+gates 2108 (1.0%) gdn recurrence 15456 (7.4%) gdn out proj 6536 (3.1%)",
+      "strata decode timing: 172 windows, avg T 5.97, 5.95 tokens/window, 77.82 ms/window = adapt wait 0.00 + verify 74.43 (GPU-reach wait 61.95 + per-layer host 7.41 [plan 0.20 actq 0.17 jobs 0.02 CPU 6.97] + stage 0.02) + commit/emit 0.15 + draft 3.17 + adapt join 0.05 + other 0.01; per layer-window: CPU experts 5.14 (5.79 entries), VRAM hits 39.91, PCIe 1.57; 2.3 swaps/window",
+      "strata decode GPU stages (ms/window): GDN layers: q8+qkv/q-idx gemv 6.78 conv 0.31 ab 0.03 z 0.03 rec 1.01 out-proj 2.91 plan+bell 0.99 shared+quant 2.31 waitA 0.73 VRAM hits 10.90 waitB 3.28 PCIe grp 1.33 waitCPU 0.37 copy+combine 0.55 (gap) 0.03 head 4.06   layer entry to hc0 down 0.72   hc0 down 1.49   hc0 up 1.54   hc1 read to down 0.03   hc1 down 1.44   hc1 up 1.44 router (proj+topk) 0.75 | QSA layers: q8+kv-idx 2.28 k/v+norm-rope 7.89 kv+idx append 1.47 q+q-idx 0.01 scores+topk 3.86 kv-resolve 0.88 attention 2.98 gate 0.06 out-proj 1.07 plan+bell 0.34 shared+quant 0.77 waitA 0.69 VRAM hits 3.66 waitB 1.59 PCIe grp 0.58 waitCPU 0.09 copy+combine 0.18 (gap) 0.01   layer entry to hc0 down 0.01   hc0 down 0.50   hc0 up 0.51   hc1 read to down 0.01   hc1 down 0.48   hc1 up 0.48 router (proj+topk) 0.25 | total 73.68 ms/window over 173 windows"
+    ],
+    "decode": {
+      "n": 104,
+      "duration_s": 11.29,
+      "cpu_equivalents": 10.77,
+      "rx_kbs": 2010251,
+      "tx_kbs": 391433,
+      "mean_w": 24.83,
+      "mean_gpu_pct": 99.0,
+      "peak_mib": 6380
+    },
+    "prefill": {
+      "n": 1737,
+      "duration_s": 189.33,
+      "cpu_equivalents": 0.89,
+      "rx_kbs": 3044661,
+      "tx_kbs": 301661,
+      "mean_w": 36.21,
+      "mean_gpu_pct": 99.1,
+      "peak_mib": 6832
+    }
+  },
+  "272000-1024-1-warm": {
+    "prompt_sha256": "3ba122502023b4c72bd28a8086e136366c3fb7279c106409100263c4608c3ff3",
+    "ttft_s": 0.1606,
+    "timings": {
+      "cache_n": 271995,
+      "prompt_n": 5,
+      "prompt_ms": 55.9,
+      "prompt_per_token_ms": 11.18,
+      "prompt_per_second": 89.4,
+      "predicted_n": 1024,
+      "predicted_ms": 13625.8,
+      "predicted_per_token_ms": 13.306,
+      "predicted_per_second": 75.2,
+      "draft_n": 855,
+      "draft_n_accepted": 852
+    },
+    "events": [
+      "strata serve: prompt 272000 tokens = 271995 reused + 5 read in 56 ms (89.5 tok/s), 1024 generated in 13626 ms (75.2 tok/s), drafts accepted 852 of 855, 6 checkpoints",
+      "strata serve: decode expert cache hit rate: 89.9% (285814 hits / 317797 lookups); 10843 more read by the GPU over PCIe or from another GPU (3.3% of all 328640 routed)",
+      "strata serve: KV streaming: 92.35% of 10588340 block reads hit VRAM, 3262.0 MiB read from RAM"
+    ],
+    "phases": [
+      "strata decode timing: 172 windows, avg T 5.97, 5.95 tokens/window, 79.22 ms/window = adapt wait 0.00 + verify 75.78 (GPU-reach wait 63.57 + per-layer host 7.00 [plan 0.18 actq 0.15 jobs 0.02 CPU 6.61] + stage 0.02) + commit/emit 0.14 + draft 3.27 + adapt join 0.01 + other 0.01; per layer-window: CPU experts 4.30 (4.65 entries), VRAM hits 41.54, PCIe 1.22; 1.6 swaps/window",
+      "strata decode GPU stages (ms/window): GDN layers: q8+qkv/q-idx gemv 6.94 conv 0.32 ab 0.03 z 0.03 rec 1.03 out-proj 3.00 plan+bell 1.00 shared+quant 2.38 waitA 0.47 VRAM hits 11.48 waitB 2.64 PCIe grp 1.13 waitCPU 0.78 copy+combine 0.55 (gap) 0.03 head 4.20   layer entry to hc0 down 0.75   hc0 down 1.52   hc0 up 1.57   hc1 read to down 0.03   hc1 down 1.47   hc1 up 1.47 router (proj+topk) 0.77 | QSA layers: q8+kv-idx 2.34 k/v+norm-rope 8.11 kv+idx append 1.54 q+q-idx 0.01 scores+topk 3.96 kv-resolve 0.90 attention 3.05 gate 0.06 out-proj 1.09 plan+bell 0.35 shared+quant 0.79 waitA 0.73 VRAM hits 3.86 waitB 1.39 PCIe grp 0.51 waitCPU 0.27 copy+combine 0.19 (gap) 0.01   layer entry to hc0 down 0.01   hc0 down 0.50   hc0 up 0.51   hc1 read to down 0.01   hc1 down 0.49   hc1 up 0.49 router (proj+topk) 0.26 | total 75.03 ms/window over 173 windows"
+    ],
+    "decode": {
+      "n": 106,
+      "duration_s": 11.49,
+      "cpu_equivalents": 10.8,
+      "rx_kbs": 1642000,
+      "tx_kbs": 302745,
+      "mean_w": 24.86,
+      "mean_gpu_pct": 99.0,
+      "peak_mib": 6380
+    }
+  },
+  "8192-1024-2-cold": {
+    "prompt_sha256": "e2cc1aee6952e391d41d71cbbeb82f6c372cdcde36dad010c075c76d259cf42f",
+    "ttft_s": 7.776,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 8192,
+      "prompt_ms": 7729.8,
+      "prompt_per_token_ms": 0.944,
+      "prompt_per_second": 1059.8,
+      "predicted_n": 1024,
+      "predicted_ms": 11667.4,
+      "predicted_per_token_ms": 11.394,
+      "predicted_per_second": 87.8,
+      "draft_n": 855,
+      "draft_n_accepted": 852
+    },
+    "events": [
+      "strata serve: prompt 8192 tokens = 0 reused + 8192 read in 7730 ms (1059.8 tok/s), 1024 generated in 11667 ms (87.8 tok/s), drafts accepted 852 of 855, 1 checkpoints",
+      "strata serve: decode expert cache hit rate: 92.3% (296390 hits / 321233 lookups); 7407 more read by the GPU over PCIe or from another GPU (2.3% of all 328640 routed)",
+      "strata serve: KV streaming: 99.60% of 5294190 block reads hit VRAM, 86.2 MiB read from RAM"
+    ],
+    "phases": [
+      "strata prefill: layer-major (layers 0..40): 8187 tokens in 1 super-chunk(s) of up to 8448 (R in VRAM, 766 MiB VRAM free before), 8099 expert blobs streamed (11256.4 MB), 744 resident, 2078 expert groups (0 on the FP16 path, 2078 fused); 6428 ms (host: enqueueing the attention halves 204, the experts 6191: waiting for the attention halves 6069, the routing tables 25)",
+      "strata prefill timing (layer-major): 8187 tokens, GPU timeline 6377 ms: embed+steps 6 (0.1%) hc read 661 (10.4%) gdn 471 (7.4%) qsa proj 238 (3.7%) qsa indexer 1 (0.0%) qsa select 57 (0.9%) qsa attn 1476 (23.1%) router+shared 349 (5.5%) wait copy 31 (0.5%) gemm gate/up 1674 (26.2%) combine 429 (6.7%) ple 34 (0.5%) kv stage 4 (0.1%) gdn conv+gates 66 (1.0%) gdn recurrence 639 (10.0%) gdn out proj 243 (3.8%)",
+      "strata decode timing: 172 windows, avg T 5.97, 5.95 tokens/window, 67.83 ms/window = adapt wait 0.01 + verify 64.04 (GPU-reach wait 52.34 + per-layer host 6.42 [plan 0.24 actq 0.18 jobs 0.04 CPU 5.87] + stage 0.05) + commit/emit 0.14 + draft 3.40 + adapt join 0.20 + other 0.04; per layer-window: CPU experts 3.32 (3.61 entries), VRAM hits 43.08, PCIe 0.82; 2.0 swaps/window",
+      "strata decode GPU stages (ms/window): GDN layers: q8+qkv/q-idx gemv 7.03 conv 0.33 ab 0.03 z 0.03 rec 1.04 out-proj 3.07 plan+bell 1.00 shared+quant 2.43 waitA 1.13 VRAM hits 11.52 waitB 1.92 PCIe grp 0.91 waitCPU 0.93 copy+combine 0.56 (gap) 0.03 head 4.29   layer entry to hc0 down 0.76   hc0 down 1.54   hc0 up 1.58   hc1 read to down 0.03   hc1 down 1.50   hc1 up 1.51 router (proj+topk) 0.79 | QSA layers: q8+kv-idx 2.39 k/v+norm-rope 1.12 kv+idx append 0.13 q+q-idx 0.01 scores+topk 1.22 kv-resolve 0.41 attention 3.11 gate 0.06 out-proj 1.10 plan+bell 0.35 shared+quant 0.81 waitA 0.42 VRAM hits 3.89 waitB 1.05 PCIe grp 0.41 waitCPU 0.43 copy+combine 0.19 (gap) 0.01   layer entry to hc0 down 0.01   hc0 down 0.51   hc0 up 0.52   hc1 read to down 0.01   hc1 down 0.50   hc1 up 0.50 router (proj+topk) 0.26 | total 63.39 ms/window over 173 windows"
+    ],
+    "decode": {
+      "n": 87,
+      "duration_s": 9.46,
+      "cpu_equivalents": 10.67,
+      "rx_kbs": 1208521,
+      "tx_kbs": 240522,
+      "mean_w": 24.71,
+      "mean_gpu_pct": 99.1,
+      "peak_mib": 6380
+    },
+    "prefill": {
+      "n": 53,
+      "duration_s": 5.68,
+      "cpu_equivalents": 0.89,
+      "rx_kbs": 3079898,
+      "tx_kbs": 235528,
+      "mean_w": 26.72,
+      "mean_gpu_pct": 82.8,
+      "peak_mib": 6832
+    }
+  },
+  "8192-1024-2-warm": {
+    "prompt_sha256": "e2cc1aee6952e391d41d71cbbeb82f6c372cdcde36dad010c075c76d259cf42f",
+    "ttft_s": 0.0896,
+    "timings": {
+      "cache_n": 8187,
+      "prompt_n": 5,
+      "prompt_ms": 51.1,
+      "prompt_per_token_ms": 10.22,
+      "prompt_per_second": 97.8,
+      "predicted_n": 1024,
+      "predicted_ms": 11782.9,
+      "predicted_per_token_ms": 11.507,
+      "predicted_per_second": 86.9,
+      "draft_n": 855,
+      "draft_n_accepted": 852
+    },
+    "events": [
+      "strata serve: prompt 8192 tokens = 8187 reused + 5 read in 51 ms (97.9 tok/s), 1024 generated in 11783 ms (86.9 tok/s), drafts accepted 852 of 855, 1 checkpoints",
+      "strata serve: decode expert cache hit rate: 92.6% (297868 hits / 321789 lookups); 6851 more read by the GPU over PCIe or from another GPU (2.1% of all 328640 routed)",
+      "strata serve: KV streaming: 99.80% of 10588370 block reads hit VRAM, 87.1 MiB read from RAM"
+    ],
+    "phases": [
+      "strata decode timing: 172 windows, avg T 5.97, 5.95 tokens/window, 68.51 ms/window = adapt wait 0.00 + verify 64.88 (GPU-reach wait 53.44 + per-layer host 5.95 [plan 0.19 actq 0.13 jobs 0.02 CPU 5.56] + stage 0.02) + commit/emit 0.16 + draft 3.44 + adapt join 0.01 + other 0.01; per layer-window: CPU experts 3.21 (3.48 entries), VRAM hits 43.29, PCIe 0.76; 2.0 swaps/window",
+      "strata decode GPU stages (ms/window): GDN layers: q8+qkv/q-idx gemv 7.23 conv 0.34 ab 0.03 z 0.03 rec 1.08 out-proj 3.19 plan+bell 1.01 shared+quant 2.51 waitA 0.59 VRAM hits 11.95 waitB 1.81 PCIe grp 0.90 waitCPU 0.96 copy+combine 0.57 (gap) 0.03 head 4.44   layer entry to hc0 down 0.78   hc0 down 1.59   hc0 up 1.63   hc1 read to down 0.03   hc1 down 1.56   hc1 up 1.56 router (proj+topk) 0.82 | QSA layers: q8+kv-idx 2.48 k/v+norm-rope 1.16 kv+idx append 0.14 q+q-idx 0.01 scores+topk 1.27 kv-resolve 0.30 attention 3.22 gate 0.06 out-proj 1.14 plan+bell 0.35 shared+quant 0.84 waitA 0.35 VRAM hits 4.03 waitB 0.99 PCIe grp 0.40 waitCPU 0.15 copy+combine 0.20 (gap) 0.01   layer entry to hc0 down 0.01   hc0 down 0.53   hc0 up 0.54   hc1 read to down 0.01   hc1 down 0.52   hc1 up 0.52 router (proj+topk) 0.27 | total 64.15 ms/window over 173 windows"
+    ],
+    "decode": {
+      "n": 88,
+      "duration_s": 9.62,
+      "cpu_equivalents": 10.79,
+      "rx_kbs": 1083091,
+      "tx_kbs": 221553,
+      "mean_w": 24.95,
+      "mean_gpu_pct": 99.2,
+      "peak_mib": 6380
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "windows": 29,
+  "span_ns": 2027716709,
+  "exclusive_ns": {
+    "kernel_only": 1978922682,
+    "copy_only": 151650,
+    "both": 6842870,
+    "neither": 41799507
+  },
+  "largest_gap_ns": 1316144,
+  "gaps_over_100us": 67,
+  "union_ns": {
+    "kernels": 1985765552,
+    "other": 111489,
+    "draft": 95004283,
+    "commit": 24742004,
+    "verify": 1878255474,
+    "wait_flag_ge_kernel": 48149710,
+    "expert_gu_down": 530122425,
+    "fetch_blobs_kernel": 87075107,
+    "gdn_out_norm_pdl_kernel": 7509363,
+    "api": 272973485,
+    "graph_launch": 13840995,
+    "sync": 254711992,
+    "kernel_launch": 3938110,
+    "D2H": 211266,
+    "copies": 6994520,
+    "H2D": 6783254
+  },
+  "counts": {
+    "kernels": 50170,
+    "other": 29,
+    "draft": 2784,
+    "commit": 145,
+    "verify": 47212,
+    "wait_flag_ge_kernel": 3480,
+    "expert_gu_down": 4640,
+    "fetch_blobs_kernel": 1160,
+    "gdn_out_norm_pdl_kernel": 870,
+    "api": 353,
+    "graph_launch": 87,
+    "sync": 58,
+    "kernel_launch": 29,
+    "D2H": 58,
+    "copies": 123,
+    "H2D": 65
+  },
+  "gpu_overlap_ns": {
+    "api": 257773098,
+    "sync": 248269023
+  },
+  "bytes_by_copy_start": {
+    "D2H": 400896,
+    "H2D": 85770240
+  }
+}
