@@ -1,0 +1,18 @@
+{
+  "windows": 29,
+  "wall_ns": 2027716709,
+  "d2h_ns": 211266,
+  "d2h_bytes": 400896,
+  "verify": {
+    "calls": 29,
+    "wait_ns": 155517700,
+    "outside_gpu_ns": 3115764,
+    "overlapping_gpu_ns": 152401936
+  },
+  "draft": {
+    "calls": 29,
+    "wait_ns": 99194292,
+    "outside_gpu_ns": 3327205,
+    "overlapping_gpu_ns": 95867087
+  }
+}

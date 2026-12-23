@@ -1,0 +1,10 @@
+{
+  "rounds": 609,
+  "rejections_with_different_token": 112,
+  "length": 4,
+  "checked_content_ids": 3094,
+  "requests": 10,
+  "reused_prefix": 2,
+  "suffix_rounds": 3,
+  "eos": 6
+}
