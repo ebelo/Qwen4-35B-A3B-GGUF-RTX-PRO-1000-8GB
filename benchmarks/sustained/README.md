@@ -2,6 +2,18 @@
 
 [Issue #1](https://github.com/ebelo/Qwen4-35B-A3B-GGUF-RTX-PRO-1000-8GB/issues/1) asks how performance changes beyond the [historical 25-token retrieval](../ud-iq3-272k/). The current series uses Strata 0.2.40, Control 0.1.92 and Windows CUDA 13 Qwen4 Lite engine 0.1.89. Keep the two series separate.
 
+## IQ3 results
+
+[All 72 measurements, eight quality answers and three Pi trials](results/iq3/summary.md) · [Raw IQ3 data](results/iq3/)
+
+With 272,000 input and 4,096 generated tokens, the three cold runs had a median of 1,131 input tok/s and 70.0 output tok/s. Every counting response matched the reference sequence up to the token limit. The third pass ran at higher GPU power and clocks. During cold decode, median sampled power moved from 24.88 and 24.90 W to 34.29 W and median SM clock rose from 1,080 to 1,702 MHz. Decode reached 94.6 tok/s on that pass. The table excludes the first second after the first token from these power and clock medians. This variation limits comparisons across runs.
+
+The separate [retrieval](results/iq3/quality/retrieval.json) took 218.15 seconds to first token (1,248.1 input tok/s), returned all three codes and generated its 25 tokens at 26.4 tok/s. The [correction](results/iq3/quality/correction.json) was exact in 10.01 seconds with 264,704 cached tokens. Three of six short quality tasks passed. Python evaluation and the JSON transformation were incorrect. The operator repair returned the correct operator with Markdown formatting, which fails exact scoring.
+
+Pi 1.11.0 produced two verified fixes in 29.92 and 32.78 seconds. One session repeated a search and timed out at 240 seconds with the regression unfixed. The first two patches passed 35 tests and the invariant check. The second session had a tool error despite the verified patch. These are repeated attempts at one bug.
+
+The engine reduced prefill to 2,816 tokens and allocated 1,591 GPU expert slots. The stock pilot crashed. With the workaround the matrix completed without OOM, with at least 17,052 MiB available and no sampled software thermal slowdown. System page-file usage varied between 226 and 293 MiB. These samples cannot exclude individual page-ins.
+
 ## Reproduction
 
 Start [one local server](../../strata/README.md) on GPU 0 using `Pi272K` for IQ3 or `Pi272KIQ4` for IQ4. Use the bundle's Python, which includes psutil, and a driver with nvidia-smi on PATH. Wait for readiness. Run the following in a second Windows PowerShell window from the repository root. Write each model's raw data to its own fresh directory.
@@ -25,6 +37,17 @@ For IQ4 use `pi-272k-dflash2.json` and change the output directory. The benchmar
 - Sampling uses temperature zero, requested seed 42 and thinking off. The runner times the first nonempty content delta from the client and records native input, decode, draft and cache counters. Native decode includes the engine's own timing convention. Output includes raw text, the prompt SHA-256, event summaries and first-to-last content time.
 - Results use median [minimum–maximum] per cell. Acceptance divides total accepted by total proposed drafts. New-input throughput on a warm replay can be dominated by overhead and is omitted from the table. Do not combine short EOS completions with fixed-length results. Completed pairs can be resumed. Move an incomplete pair to a separate audit directory and use a fresh server before retrying. Use `--sizes`, `--lengths` and `--reps` consistently on both runner and report. `--matrix-only` omits quality scoring.
 - The quality suite measures retrieval, an explicit late correction, time arithmetic, Python evaluation, stable tie ordering, operator repair, JSON transformation and entailment. Scoring normalizes whitespace only. Run [Pi coding](../pi-coding/) separately with a fresh checkout per trial and `BENCH_PORT` set to the measured server. Validate the patch independently.
+
+### Pi driver
+
+In WSL, copy the [Pi fixture directory](../pi-coding) to a Linux directory, run its setup script, and set the agent model's contextWindow to 278528 in pi-agent/models.json. Keep the 8,192 per-call output limit. Install Pi with `npm install --prefix ~/qwen4-bench --save-exact @earendil-works/pi-coding-agent@1.11.0`. Supply the Linux paths in Windows PowerShell. Change the label for each new set of trials.
+
+```powershell
+& $python benchmarks/sustained/pi-trials.py $config "$dest/pi" /home/USER/pi-coding /home/USER/qwen4-bench/node_modules/.bin/pi --label iq3-040
+& $python benchmarks/sustained/report.py $dest --pi-reps 3
+```
+
+The runner retains the original Pi events, patches and full pytest output locally. Published trial summaries omit the final free-form message and retain the final pytest status line, engine counters and samples. Use the same WSL distribution for fixture setup and execution. Override the default Ubuntu-24.04 with `--distro` if needed.
 
 ## Telemetry
 

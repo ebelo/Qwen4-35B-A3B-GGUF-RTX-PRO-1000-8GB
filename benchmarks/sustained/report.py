@@ -53,13 +53,25 @@ def report(groups):
         speed = spread(x["prompt_per_second"] for x in t) if kind == "cold" else "—"
         print(f"| {size} | {count} | {kind} | {len(t)} | {spread(r['ttft_s'] for r in rows)} "
               f"| {speed} | {spread(x['predicted_per_second'] for x in t)} | {share:.2f} | {acceptance} |")
-    print()
+    expected = " ".join(map(str, range(1000, 2000)))
+    answers = [row["answer"] for rows in groups.values() for row in rows]
+    exact = sum(bool(text) and expected.startswith(text) for text in answers)
+    print(f"\n{exact}/{len(answers)} outputs exactly match a prefix of the requested sequence.\n")
     for i, name in enumerate(["Free system MiB", "Page file MiB", "Engine RSS MiB", "Engine page faults",
                               "GPU MiB", "GPU °C", "GPU watts", "GPU busy %", "SM MHz"], 1):
         if i != 4:
             print(f"- {name} {spread(s[i] for s in samples)}")
     print(f"- Power cap active in {sum(s[10] for s in samples)}/{len(samples)} samples")
     print(f"- Software thermal slowdown in {sum(s[11] for s in samples)}/{len(samples)} samples")
+    print("\n### Power and clock variation at 272K input and 4096 output\n")
+    print("| Pass | Cache | Decode tok/s | Median GPU W | Median SM MHz |")
+    print("|---:|---|---:|---:|---:|")
+    for kind in ("cold", "warm"):
+        for row in groups.get((272000, 4096, kind), []):
+            start = row["samples"][0][0] + row["ttft_s"] + 1
+            decode = [s for s in row["samples"] if s[0] > start]
+            print(f"| {row['rep']} | {kind} | {row['timings']['predicted_per_second']} "
+                  f"| {median(s[7] for s in decode):.2f} | {median(s[9] for s in decode):.0f} |")
 
 
 def quality(root):
@@ -75,6 +87,17 @@ def quality(root):
         print(f"| {name} | {passed} | {row['ttft_s']} | {row['total_s']} | {row['timings']['cache_n']} |")
 
 
+def coding(root, reps):
+    print("\n### Pi trials\n")
+    print("| Run | Pi | Session s | Tool calls | Timeout | Independent tests | Invariant | Verified |")
+    print("|---:|---|---:|---:|---|---|---|---|")
+    for rep in range(1, reps + 1):
+        row = json.loads((root / "pi" / f"pi-{rep}.json").read_text())
+        print(f"| {rep} | {row['pi_version']} | {row['session_s']:.2f} | {row['tool_calls']} "
+              f"| {row['timed_out']} | {row['pytest']} | {row['before_any_tool_invariant']} "
+              f"| {row['verified']} |")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path)
@@ -82,7 +105,10 @@ if __name__ == "__main__":
     ap.add_argument("--sizes", type=int, nargs="+", default=[8192, 65536, 131072, 272000])
     ap.add_argument("--lengths", type=int, nargs="+", default=[256, 1024, 4096])
     ap.add_argument("--matrix-only", action="store_true")
+    ap.add_argument("--pi-reps", type=int, default=0)
     args = ap.parse_args()
     report(load_matrix(args.root, args.reps, args.lengths, args.sizes))
     if not args.matrix_only:
         quality(args.root)
+    if args.pi_reps:
+        coding(args.root, args.pi_reps)

@@ -4,6 +4,8 @@
 
 Native Windows CUDA profiles for Qwen 4 on an Intel Core Ultra 7 265H laptop with 64 GB RAM and an RTX PRO 1000 Blackwell laptop GPU. Strata was tested at 98,304, 131,072, and 278,528 context, with an actual 272,000-token prompt at the deepest setting.
 
+See the [Strata 0.2.40 sustained benchmark and quality suite](benchmarks/sustained/).
+
 ## Quick start with Strata
 
 Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and UD-IQ3_XXS weights and prepare the model. Run `.\strata\Start-Strata.ps1` from the repository root. First launch downloads and builds the pinned Strata 0.2.40 profile with DFlash2 and a 278,528-token window. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
