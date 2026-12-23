@@ -1,0 +1,20 @@
+{
+  "before": {
+    "time": 1798060114.727006,
+    "hard_faults": 10991,
+    "all_faults": 8689534,
+    "read_bytes": 14567269974,
+    "write_bytes": 22577,
+    "free_mib": 33231,
+    "page_file_mib": 312
+  },
+  "after": {
+    "time": 1798060118.2392325,
+    "hard_faults": 10991,
+    "all_faults": 8709616,
+    "read_bytes": 14568395765,
+    "write_bytes": 24972,
+    "free_mib": 33196,
+    "page_file_mib": 312
+  }
+}

@@ -63,6 +63,8 @@ def report(groups):
             print(f"- {name} {spread(s[i] for s in samples)}")
     print(f"- Power cap active in {sum(s[10] for s in samples)}/{len(samples)} samples")
     print(f"- Software thermal slowdown in {sum(s[11] for s in samples)}/{len(samples)} samples")
+    if (272000, 4096, "cold") not in groups:
+        return
     print("\n### Power and clock variation at 272K input and 4096 output\n")
     print("| Pass | Cache | Decode tok/s | Median GPU W | Median SM MHz |")
     print("|---:|---|---:|---:|---:|")

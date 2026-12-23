@@ -2,6 +2,14 @@
 
 [Issue #1](https://github.com/ebelo/Qwen4-35B-A3B-GGUF-RTX-PRO-1000-8GB/issues/1) asks how performance changes beyond the [historical 25-token retrieval](../ud-iq3-272k/). The current series uses Strata 0.2.40, Control 0.1.92 and Windows CUDA 13 Qwen4 Lite engine 0.1.89. Keep the two series separate.
 
+## Strata 0.2.41 follow-up
+
+**0.2.41 passed the crash check with layer-major prefill enabled.** The new release arrived during the comparison, so both 72-request matrices below stayed on the original 0.2.40 stack. A separate [IQ3 validation](results/iq3-041/summary.md) used Control and CUDA engine 0.1.93 from [887a6b2](https://github.com/Niko1221/Strata/commit/887a6b2f5343d7f373a581aff7ab8bf872416643) and the [new manifest](../../strata/artifacts-0.2.41.sha256). The previous 0.2.34 measurement remains a historical reference. The baseline was updated before testing at the owner's request.
+
+With 272,000 input tokens the new engine achieved 1,325.9 input tok/s and 79.7 output tok/s in a single 256-token counting request. The independent retrieval took 207.25 s to first content and decoded 25 tokens at 56.7 tok/s. Retrieval and correction passed. The correction reused 270,336 tokens and finished in 3.76 s. The six short answers scored 3/6 exact. All three fresh Pi fixes passed 35 tests and the invariant. They took 72.36, 22.02 and 22.32 seconds. The Pi runner labels have a historical `sustain-040` prefix and a distinct `iq3-041` suffix. This validation cannot establish a speedup across the full matrix.
+
+For the four fixed-length checks, Windows reported **zero additional hard faults in the native engine**. See the [per-request snapshots](results/iq3-041/memory/) and [layer-major log](results/iq3-041/layer-major.txt). Reproduce using Windows x64 Python and `windows-memory.py` in place of `run.py`, with `--sizes 8192 272000 --lengths 256 --reps 1` and the 0.2.41 IQ3 config. This wrapper samples SYSTEM_PROCESS_INFORMATION.HardFaultCount for strata.exe before and after each request. It excludes startup. Ordinary soft page faults occurred. These observations apply to the four checks only. They cannot measure driver-internal VRAM migration or establish zero hard faults retrospectively for 0.2.40.
+
 ## 272K comparison on 23 December 2026
 
 | Workload | UD-IQ3_XXS | UD-IQ4_XS |
@@ -38,7 +46,7 @@ The engine reduced prefill to 2,816 tokens and allocated 1,591 GPU expert slots.
 
 ## Reproduction
 
-Start [one local server](../../strata/README.md) on GPU 0 using `Pi272K` for IQ3 or `Pi272KIQ4` for IQ4. Use the bundle's Python, which includes psutil, and a driver with nvidia-smi on PATH. Wait for readiness. Run the following in a second Windows PowerShell window from the repository root. Write each model's raw data to its own fresh directory.
+Start [one local server](../../strata/README.md) on GPU 0 with `-Release 0.2.40` using `Pi272K` for IQ3 or `Pi272KIQ4` for IQ4. Use the bundle's Python, which includes psutil, and a driver with nvidia-smi on PATH. Wait for readiness. Run the following in a second Windows PowerShell window from the repository root. Write each model's raw data to its own fresh directory.
 
 ```powershell
 $release = (Resolve-Path strata/.data/release-0.2.40).Path

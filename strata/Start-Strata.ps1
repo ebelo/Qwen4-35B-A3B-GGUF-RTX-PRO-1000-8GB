@@ -3,6 +3,7 @@ param(
     [ValidateSet('Pi','LongPromptMtp','Pi128K','Pi272KSuffix','Pi272K','Pi272KIQ4','OpenClaw512K')][string]$Profile = 'Pi272K',
     [string]$DataDir = (Join-Path $PSScriptRoot '.data'),
     [string]$Python = 'python',
+    [ValidateSet('0.2.40','0.2.41')][string]$Release = '0.2.41',
     [switch]$Doctor,
     [switch]$ValidateOnly
 )
@@ -10,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 if ($Profile -in 'Pi272K','Pi272KIQ4','OpenClaw512K') {
     $quant = if ($Profile -ne 'Pi272KIQ4') { 'UD-IQ3_XXS' } else { 'UD-IQ4_XS' }
     $fileName = if ($Profile -ne 'Pi272KIQ4') { 'pi-272k-iq3-dflash2.json' } else { 'pi-272k-dflash2.json' }
-    $releaseDir = Join-Path $DataDir 'release-0.2.40'
+    $releaseDir = Join-Path $DataDir "release-$Release"
     $configPath = Join-Path $releaseDir $fileName
     if ($Doctor -or !$ValidateOnly) {
         & (Join-Path $PSScriptRoot 'Test-StrataHost.ps1') -ConfigPath $configPath -Report:$Doctor
@@ -20,7 +21,7 @@ if ($Profile -in 'Pi272K','Pi272KIQ4','OpenClaw512K') {
         return
     }
     if (!(Test-Path -LiteralPath $configPath)) {
-        & $Python (Join-Path $PSScriptRoot 'prepare-dflash2.py') --data-dir $DataDir --quant $quant
+        & $Python (Join-Path $PSScriptRoot 'prepare-dflash2.py') --data-dir $DataDir --quant $quant --release $Release
         if ($LASTEXITCODE -ne 0) { throw 'DFlash2 setup failed. Check the error above and rerun the launcher.' }
     }
     $configPath = (Resolve-Path -LiteralPath $configPath).Path
