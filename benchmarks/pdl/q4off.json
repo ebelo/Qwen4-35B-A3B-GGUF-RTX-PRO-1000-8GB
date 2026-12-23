@@ -1,0 +1,186 @@
+{
+  "counts": {
+    "T-1/k-1": {
+      "pdl: launch with a programmatic edge": 807,
+      "pdl: ordinary launch inside a PDL window (kernel not sm_90 code, or a predecessor is not a kernel)": 8
+    },
+    "T1/k1": {
+      "win groups=1 all_resident=0 device_plan=0": 1,
+      "win pdl=0 side_mixer=2 side_proj=1": 1
+    },
+    "T2/k1": {
+      "win groups=1 all_resident=0 device_plan=0": 1,
+      "win pdl=0 side_mixer=2 side_proj=1": 1
+    },
+    "T3/k1": {
+      "win groups=1 all_resident=0 device_plan=0": 1,
+      "win pdl=0 side_mixer=2 side_proj=1": 1
+    },
+    "T4/k1": {
+      "win groups=1 all_resident=0 device_plan=0": 1,
+      "win pdl=0 side_mixer=2 side_proj=1": 1
+    },
+    "T5/k1": {
+      "win groups=1 all_resident=0 device_plan=0": 1,
+      "win pdl=0 side_mixer=2 side_proj=1": 1
+    },
+    "T6/k1": {
+      "win groups=1 all_resident=0 device_plan=0": 1,
+      "win pdl=0 side_mixer=2 side_proj=1": 1
+    }
+  },
+  "launches": {
+    "T1/k1": 14,
+    "T2/k1": 3,
+    "T3/k1": 2,
+    "T4/k1": 15,
+    "T5/k1": 4,
+    "T6/k1": 1032
+  },
+  "quality": {
+    "json": {
+      "correct": false,
+      "expected": "{\"out\":[8,12,16]}",
+      "output": "```json\n{\"out\":[4,6,8]}\n```"
+    },
+    "patch": {
+      "correct": false,
+      "expected": "/",
+      "output": "`/`"
+    },
+    "python": {
+      "correct": false,
+      "expected": "126",
+      "output": "**65**"
+    },
+    "rollover": {
+      "correct": true,
+      "expected": "01:25",
+      "output": "01:25"
+    },
+    "scope": {
+      "correct": true,
+      "expected": "NO",
+      "output": "NO"
+    },
+    "sort": {
+      "correct": true,
+      "expected": "Bea Leo Ada Max",
+      "output": "Bea Leo Ada Max"
+    }
+  },
+  "speed": {
+    "8192-1024-1-cold": {
+      "accepted": 852,
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "clock_mhz": 914.5,
+      "decode": 90.8,
+      "drafted": 855,
+      "min_free_mib": 33786,
+      "peak_gpu_mib": 6810,
+      "peak_rss_mib": 18428,
+      "power_w": 24.93,
+      "prefill": 1558.8,
+      "prompt": "ff721bd40f9b9c1b94413296648effa33d5e05c86385099eb3c10e29de3dd35a",
+      "reused": 0,
+      "thermal": false,
+      "ttft": 5.3217,
+      "wall": 16.5791
+    },
+    "8192-1024-1-warm": {
+      "accepted": 852,
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "clock_mhz": 907.0,
+      "decode": 88.0,
+      "drafted": 855,
+      "min_free_mib": 33751,
+      "peak_gpu_mib": 6364,
+      "peak_rss_mib": 18494,
+      "power_w": 24.93,
+      "prefill": 105.9,
+      "prompt": "ff721bd40f9b9c1b94413296648effa33d5e05c86385099eb3c10e29de3dd35a",
+      "reused": 8187,
+      "thermal": false,
+      "ttft": 0.0923,
+      "wall": 11.7155
+    },
+    "8192-1024-2-cold": {
+      "accepted": 852,
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "clock_mhz": 900,
+      "decode": 88.9,
+      "drafted": 855,
+      "min_free_mib": 33657,
+      "peak_gpu_mib": 6816,
+      "peak_rss_mib": 18563,
+      "power_w": 24.95,
+      "prefill": 1376.0,
+      "prompt": "e2cc1aee6952e391d41d71cbbeb82f6c372cdcde36dad010c075c76d259cf42f",
+      "reused": 0,
+      "thermal": false,
+      "ttft": 6.0028,
+      "wall": 17.4983
+    },
+    "8192-1024-2-warm": {
+      "accepted": 852,
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "clock_mhz": 885,
+      "decode": 87.2,
+      "drafted": 855,
+      "min_free_mib": 33538,
+      "peak_gpu_mib": 6364,
+      "peak_rss_mib": 18692,
+      "power_w": 24.94,
+      "prefill": 102.7,
+      "prompt": "e2cc1aee6952e391d41d71cbbeb82f6c372cdcde36dad010c075c76d259cf42f",
+      "reused": 8187,
+      "thermal": false,
+      "ttft": 0.0886,
+      "wall": 11.8043
+    },
+    "8192-1024-3-cold": {
+      "accepted": 852,
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "clock_mhz": 892.5,
+      "decode": 88.9,
+      "drafted": 855,
+      "min_free_mib": 33456,
+      "peak_gpu_mib": 6816,
+      "peak_rss_mib": 18762,
+      "power_w": 24.945,
+      "prefill": 1433.9,
+      "prompt": "a663770eac059559069814389e87e9ade997c8d27aee8d495159f229df8f7afb",
+      "reused": 0,
+      "thermal": false,
+      "ttft": 5.7486,
+      "wall": 17.2442
+    },
+    "8192-1024-3-warm": {
+      "accepted": 852,
+      "answer": "48174fbc9afb20f0597531852d3ad7d9681e9aafaeff0187a8d9ca202a2521bb",
+      "clock_mhz": 892,
+      "decode": 87.3,
+      "drafted": 855,
+      "min_free_mib": 33328,
+      "peak_gpu_mib": 6364,
+      "peak_rss_mib": 18891,
+      "power_w": 24.93,
+      "prefill": 105.9,
+      "prompt": "a663770eac059559069814389e87e9ade997c8d27aee8d495159f229df8f7afb",
+      "reused": 8187,
+      "thermal": false,
+      "ttft": 0.0906,
+      "wall": 11.7909
+    }
+  },
+  "startup": [
+    "strata: sm_120 BW_SMALL (Blackwell): 22 speed switches on by default (STRATA_SM120_PERF=0 turns them off, as does STRATA_DEFAULTS=026; a switch you set is kept; ADAPT_FETCH is on because this card has 16 GiB of memory or less, it does not give bit-for-bit the same text, STRATA_ADAPT_FETCH=0 turns it off): HC_UPMIX Q80_ROWS1 EXP_MODE SIDE_MIXER DEQUANT_SIDE QFUSE LFUSE PLE_COMPACT PLE_COPY_STREAM PREFILL_CPU_SHARE_NT PREFILL_NVFP4 KQP_CUDA KQP_CUDA_FAST HC_BF16TC K256_CPASYNC PF_GEMM_W8A8 PA_I8_TR DQ_FAST NV8211 SMALL_UNR DF_PLE ADAPT_FETCH",
+    "strata generate: token graph hit path: 1591 resident experts, decided on the device",
+    "strata verify: captured the 1-token window (upload no error, sync no error) in 15.3 ms",
+    "strata verify: captured the 2-token window (upload no error, sync no error) in 13.9 ms",
+    "strata verify: captured the 3-token window (upload no error, sync no error) in 14.4 ms",
+    "strata verify: captured the 4-token window (upload no error, sync no error) in 13.0 ms",
+    "strata verify: captured the 5-token window (upload no error, sync no error) in 17.6 ms",
+    "strata verify: captured the 6-token window (upload no error, sync no error) in 14.0 ms"
+  ]
+}
