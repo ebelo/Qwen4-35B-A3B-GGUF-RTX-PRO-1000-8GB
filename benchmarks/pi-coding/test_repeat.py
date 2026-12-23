@@ -12,6 +12,12 @@ import unittest
 @unittest.skipUnless(os.name == 'posix', 'WSL fixture')
 class RepetitionTest(unittest.TestCase):
     def test_repeat_and_reset(self):
+        self.check_limit(0, 15)
+
+    def test_total_calls(self):
+        self.check_limit(8, 9)
+
+    def check_limit(self, limit, expected):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             shutil.copyfile(Path(__file__).with_name('run.py'), root / 'run.py')
@@ -28,10 +34,11 @@ for i, v in enumerate([1]*7 + [2]*8):
 time.sleep(3)
 """)
             subprocess.run([sys.executable, root / 'run.py', 'guard'], cwd=root, timeout=15,
-                           env=dict(os.environ, PI_BIN='unused', BENCH_REPEAT_LIMIT='8'),
+                           env=dict(os.environ, PI_BIN='unused', BENCH_REPEAT_LIMIT='8',
+                                    BENCH_CALL_LIMIT=str(limit)),
                            capture_output=True)
             result = json.loads((root / 'runs' / 'guard.json').read_text())
-            self.assertEqual(result['tool_calls'], 15)
+            self.assertEqual(result['tool_calls'], expected)
             self.assertTrue(result['loop_stopped'])
             self.assertFalse(result['completed'])
             self.assertFalse(result['timed_out'])

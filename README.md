@@ -10,7 +10,22 @@ See the [Strata 0.2.41 validation and 0.2.40 sustained benchmark](benchmarks/sus
 
 Follow the [Strata q4-lite setup](strata/README.md) to download the Strata runtime and UD-IQ3_XXS weights and prepare the model. Run `.\strata\Start-Strata.ps1` from the repository root. First launch downloads and builds the pinned Strata 0.2.41 profile with DFlash2 and a 278,528-token window. The same server works with [Pi in WSL](strata/README.md#use-pi-in-wsl) and [OpenClaw](strata/OPENCLAW.md). **Running Strata does not require llama.cpp.**
 
-## Current Pi configuration · 18 December 2026
+## Windows tuning results
+
+The tested 0.2.41 profile uses automatic expert placement, automatic Engram storage, Q4_0 KV with 16,384 resident cells and DFlash2 width 6 at confidence 0.35. With 272,000 actual prompt tokens it retrieved three codes and applied a late correction. The [isolated agent tests](benchmarks/experts/) use a shorter coding task inside the same allocated context.
+
+| Study | Finding |
+|---|---|
+| [1. Sustained generation and release validation](benchmarks/sustained/) | 0.2.41 passed the Windows layer-major prefill retest. |
+| [2. CPU and GPU timeline](benchmarks/profile/) | Verification occupied 95.6% of long counting decode time. |
+| [3. CUDA graph and PDL diagnostics](benchmarks/pdl/) | Forcing verifier PDL gave no repeatable advantage. |
+| [4. Draft settings](benchmarks/draft/) | Width six completed the coding task. Wider speculation triggered repeated calls. |
+| [5. Verification and synchronization](benchmarks/verify/) | The measured synchronization cost was too small to justify a rewrite. |
+| [6. Engram storage](benchmarks/ple/) | Locking the table used more RAM. Mapping it introduced page faults. |
+| [7. Sparse attention and KV formats](benchmarks/kv/) | Both tested formats passed the long tasks. The stock engine cannot use NVFP4 KV. |
+| [8. Expert placement](benchmarks/experts/) | Adaptive placement saved PCIe traffic on real Pi and OpenClaw tasks. |
+
+## Historical Pi configuration · 18 December 2026
 
 **Strata 0.2.34 (engine 0.1.84) with DFlash2** processed 272,000 uncached tokens at **788 tok/s** and generated the 25-token answer at **47.9 tok/s**. Time to first token fell from 363.5 to 345.4 seconds versus the previous Pi profile. Tuned llama.cpp b13408 took 493.5 seconds but answered the cached correction in 4.1 seconds versus Strata’s 16.0. Both retrieved all three codes and applied the correction.
 

@@ -23,6 +23,9 @@ async def main():
             raise SystemExit("Pi was not found. Add it to PATH or set PI_BIN.")
         pi = str(installed)
     repeat_limit = int(os.environ.get("BENCH_REPEAT_LIMIT", "8"))
+    call_limit = int(os.environ.get("BENCH_CALL_LIMIT", "0"))
+    if call_limit < 0:
+        raise ValueError("BENCH_CALL_LIMIT must be nonnegative")
     if repeat_limit < 0:
         raise ValueError("BENCH_REPEAT_LIMIT must be nonnegative")
     label = sys.argv[1]
@@ -64,7 +67,7 @@ async def main():
             async for line in proc.stdout:
                 log.write(line)
                 log.flush()
-                if not line.startswith(b"{"):
+                if loop_stopped or not line.startswith(b"{"):
                     continue
                 event = json.loads(line)
                 kind = event.get("type")
@@ -73,7 +76,8 @@ async def main():
                     key = (event.get("toolName"), event.get("args"))
                     repetitions = repetitions + 1 if key == last_tool else 1
                     last_tool = key
-                    if repeat_limit > 0 and repetitions >= repeat_limit and not loop_stopped:
+                    over_limit = call_limit > 0 and len(calls) > call_limit
+                    if (repeat_limit > 0 and repetitions >= repeat_limit) or over_limit:
                         loop_stopped = True
                         try:
                             os.killpg(proc.pid, signal.SIGTERM)

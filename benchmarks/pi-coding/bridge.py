@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 WINDOWS_CURL = "/mnt/c/Windows/System32/curl.exe"
@@ -42,6 +43,7 @@ class Relay(BaseHTTPRequestHandler):
             command += ["--header", f"Content-Type: {content_type}", "--data-binary", "@-"]
         command.append(UPSTREAM + self.path)
         try:
+            started = time.monotonic()
             child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         except OSError:
             self.send_error(502, "Windows interop is unavailable")
@@ -63,8 +65,25 @@ class Relay(BaseHTTPRequestHandler):
                 if name.lower() not in HOP_HEADERS | {"server", "date"}:
                     self.send_header(name, value)
             self.end_headers()
+            times = os.environ.get("BENCH_TIMES") if self.path == "/v1/chat/completions" else None
+            pending = b""
             while data := child.stdout.read1(64 * 1024):
                 self.wfile.write(data)
+                if times:
+                    *lines, pending = (pending + data).split(b"\n")
+                    for line in lines:
+                        if not line.startswith(b"data:") or line[5:].strip() == b"[DONE]":
+                            continue
+                        try:
+                            choices = json.loads(line[5:]).get("choices")
+                        except ValueError:
+                            continue
+                        delta = choices[0].get("delta", {}) if choices else {}
+                        if any(delta.get(k) for k in ("content", "tool_calls", "reasoning_content", "reasoning")):
+                            with open(times, "a", encoding="utf-8") as fp:
+                                print(round(time.monotonic() - started, 4), file=fp)
+                            times = None
+                            break
         except (BrokenPipeError, ConnectionResetError):
             pass
         finally:

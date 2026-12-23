@@ -34,3 +34,5 @@ Time to pass is measured at the first successful `bash check-bug.sh` tool result
 ### Repeated tool calls
 
 The isolated runner stops the trial's process group after eight consecutive calls with identical tool names and arguments. Set BENCH_REPEAT_LIMIT to a positive integer for another limit or 0 to disable it in the fixture. The previous 240-second timeout still applies. A verified edit and a completed session are separate outcomes. Check both flags and the process exit code before counting a trial as a successful completion. Historical trials without these fields need their original exit status and timeout checked. Run python3 test_repeat.py under WSL to test without starting a model.
+
+For the [expert cache study](../experts/), set BENCH_CALL_LIMIT to cap the number of tool calls even if the arguments vary. The first call above the limit triggers termination. The default of zero keeps this additional limit disabled. Setting BENCH_TIMES to a private file records the elapsed seconds to the first content, reasoning or tool-call delta of each streamed request at the WSL relay.

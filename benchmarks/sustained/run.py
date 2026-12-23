@@ -170,6 +170,9 @@ def main():
                     raise RuntimeError("Move incomplete pair aside before restarting")
                 prompt = workload(tok, size, f"{rep}{size}{count}")
                 for kind, path in zip(("cold", "warm"), pair):
+                    if kind == "warm" and (args.output / "stop-after-cold").exists():
+                        print("Skipping replay at operator request", flush=True)
+                        return
                     if psutil.virtual_memory().available < 6 * 2**30:
                         raise RuntimeError("Less than 6 GiB available")
                     row = run_one(cfg, engine, path, prompt, count, size=size, rep=rep, kind=kind)

@@ -1,0 +1,1476 @@
+{
+  "auto": {
+    "slots": 1591,
+    "free_after_load_mib": 838,
+    "oc": {
+      "requests": 3,
+      "read": 5668,
+      "reused": 10434,
+      "generated": 353,
+      "prefill": 1020.2,
+      "decode": 42.5,
+      "hits": 117716,
+      "misses": 36980,
+      "direct": 31224,
+      "all_hit_pct": 63.32,
+      "lookup_hit_pct": 76.1,
+      "device": {
+        "rx_MB": 93490.0,
+        "tx_MB": 15447.7,
+        "sampled_s": 31.99,
+        "cpu_s": 121.953
+      },
+      "peak_gpu_mib": 6372,
+      "peak_rss_mib": 18986,
+      "median_W": 7.48,
+      "free_mib": 24761,
+      "hard_faults": 7,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 190080,
+        "unique": 7671,
+        "top_share": 0.63713,
+        "top10": [
+          [
+            6,
+            14,
+            333
+          ],
+          [
+            19,
+            68,
+            330
+          ],
+          [
+            27,
+            97,
+            306
+          ],
+          [
+            1,
+            162,
+            300
+          ],
+          [
+            30,
+            54,
+            286
+          ],
+          [
+            10,
+            23,
+            284
+          ],
+          [
+            6,
+            203,
+            282
+          ],
+          [
+            20,
+            60,
+            280
+          ],
+          [
+            20,
+            192,
+            270
+          ],
+          [
+            5,
+            218,
+            254
+          ]
+        ]
+      },
+      "swaps_per_window": 0.37,
+      "host_pool_ms": 11.885,
+      "gpu_ms": 54.083,
+      "waitCPU_ms": 3.868,
+      "pcie_ms": 3.212,
+      "session_s": 27.28,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.04s",
+      "first_delta_s": 4.2918,
+      "median_delta_s": 1.277,
+      "observed_deltas": 3,
+      "tokens_per_wall_s": 12.94
+    },
+    "pi": {
+      "requests": 4,
+      "read": 2906,
+      "reused": 7873,
+      "generated": 455,
+      "prefill": 854.5,
+      "decode": 56.7,
+      "hits": 134210,
+      "misses": 53722,
+      "direct": 25828,
+      "all_hit_pct": 62.79,
+      "lookup_hit_pct": 71.41,
+      "device": {
+        "rx_MB": 77214.5,
+        "tx_MB": 11729.9,
+        "sampled_s": 14.77,
+        "cpu_s": 114.781
+      },
+      "peak_gpu_mib": 6372,
+      "peak_rss_mib": 19417,
+      "median_W": 24.13,
+      "free_mib": 24267,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 218880,
+        "unique": 8143,
+        "top_share": 0.62306,
+        "top10": [
+          [
+            1,
+            162,
+            381
+          ],
+          [
+            37,
+            12,
+            346
+          ],
+          [
+            30,
+            54,
+            325
+          ],
+          [
+            20,
+            60,
+            319
+          ],
+          [
+            19,
+            68,
+            311
+          ],
+          [
+            6,
+            14,
+            288
+          ],
+          [
+            18,
+            46,
+            286
+          ],
+          [
+            7,
+            248,
+            284
+          ],
+          [
+            10,
+            229,
+            278
+          ],
+          [
+            6,
+            111,
+            273
+          ]
+        ]
+      },
+      "swaps_per_window": 1.017,
+      "host_pool_ms": 12.403,
+      "gpu_ms": 53.844,
+      "waitCPU_ms": 2.108,
+      "pcie_ms": 3.011,
+      "session_s": 12.93,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.03s",
+      "first_delta_s": 1.702,
+      "median_delta_s": 1.078,
+      "observed_deltas": 4,
+      "tokens_per_wall_s": 35.18
+    },
+    "pi_covered_by_oc_top": 0.56025,
+    "count": {
+      "requests": 2,
+      "read": 8197,
+      "reused": 8187,
+      "generated": 2048,
+      "prefill": 1390.5,
+      "decode": 88.3,
+      "hits": 587273,
+      "misses": 53696,
+      "direct": 17271,
+      "all_hit_pct": 89.22,
+      "lookup_hit_pct": 91.62,
+      "device": {
+        "rx_MB": 61470.1,
+        "tx_MB": 8880.2,
+        "sampled_s": 30.04,
+        "cpu_s": 252.875
+      },
+      "peak_gpu_mib": 6824,
+      "peak_rss_mib": 19624,
+      "median_W": 24.91,
+      "free_mib": 24035,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 660800,
+        "unique": 5395,
+        "top_share": 0.90705,
+        "top10": [
+          [
+            12,
+            229,
+            2023
+          ],
+          [
+            1,
+            53,
+            2015
+          ],
+          [
+            18,
+            78,
+            1940
+          ],
+          [
+            37,
+            228,
+            1892
+          ],
+          [
+            32,
+            184,
+            1845
+          ],
+          [
+            6,
+            117,
+            1839
+          ],
+          [
+            5,
+            9,
+            1753
+          ],
+          [
+            29,
+            168,
+            1751
+          ],
+          [
+            4,
+            69,
+            1747
+          ],
+          [
+            12,
+            82,
+            1720
+          ]
+        ]
+      },
+      "swaps_per_window": 2.15,
+      "host_pool_ms": 6.457,
+      "gpu_ms": 62.994,
+      "waitCPU_ms": 1.641,
+      "pcie_ms": 1.385,
+      "prefill_streamed_experts": 8202,
+      "prefill_streamed_MB": 11401.4,
+      "cold": {
+        "ttft": 5.9055,
+        "prefill": 1402.4,
+        "decode": 88.9,
+        "median_W": 24.93
+      },
+      "warm": {
+        "ttft": 0.0919,
+        "prefill": 94.9,
+        "decode": 87.8,
+        "median_W": 24.9
+      }
+    }
+  },
+  "static": {
+    "slots": 1591,
+    "free_after_load_mib": 838,
+    "oc": {
+      "requests": 3,
+      "read": 5678,
+      "reused": 10401,
+      "generated": 302,
+      "prefill": 969.9,
+      "decode": 36.9,
+      "hits": 24251,
+      "misses": 62750,
+      "direct": 64999,
+      "all_hit_pct": 15.95,
+      "lookup_hit_pct": 27.87,
+      "device": {
+        "rx_MB": 173242.8,
+        "tx_MB": 25850.5,
+        "sampled_s": 27.5,
+        "cpu_s": 104.016
+      },
+      "peak_gpu_mib": 6372,
+      "peak_rss_mib": 18980,
+      "median_W": 19.03,
+      "free_mib": 24765,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 156160,
+        "unique": 7407,
+        "top_share": 0.64251,
+        "top10": [
+          [
+            19,
+            68,
+            275
+          ],
+          [
+            1,
+            162,
+            269
+          ],
+          [
+            30,
+            54,
+            256
+          ],
+          [
+            6,
+            14,
+            251
+          ],
+          [
+            27,
+            97,
+            251
+          ],
+          [
+            10,
+            23,
+            248
+          ],
+          [
+            6,
+            203,
+            246
+          ],
+          [
+            20,
+            60,
+            241
+          ],
+          [
+            20,
+            192,
+            239
+          ],
+          [
+            10,
+            81,
+            214
+          ]
+        ]
+      },
+      "swaps_per_window": 0.0,
+      "host_pool_ms": 23.633,
+      "gpu_ms": 69.313,
+      "waitCPU_ms": 12.408,
+      "pcie_ms": 5.934,
+      "session_s": 27.28,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.04s",
+      "first_delta_s": 4.3027,
+      "median_delta_s": 1.4,
+      "observed_deltas": 3,
+      "tokens_per_wall_s": 11.07
+    },
+    "pi": {
+      "requests": 4,
+      "read": 2900,
+      "reused": 7834,
+      "generated": 442,
+      "prefill": 847.5,
+      "decode": 42.5,
+      "hits": 32380,
+      "misses": 35767,
+      "direct": 137933,
+      "all_hit_pct": 15.71,
+      "lookup_hit_pct": 47.51,
+      "device": {
+        "rx_MB": 226298.4,
+        "tx_MB": 38022.0,
+        "sampled_s": 16.99,
+        "cpu_s": 130.656
+      },
+      "peak_gpu_mib": 6372,
+      "peak_rss_mib": 19411,
+      "median_W": 24.54,
+      "free_mib": 24322,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 211200,
+        "unique": 8102,
+        "top_share": 0.62879,
+        "top10": [
+          [
+            1,
+            162,
+            374
+          ],
+          [
+            37,
+            12,
+            349
+          ],
+          [
+            30,
+            54,
+            338
+          ],
+          [
+            19,
+            68,
+            308
+          ],
+          [
+            20,
+            60,
+            303
+          ],
+          [
+            18,
+            46,
+            281
+          ],
+          [
+            10,
+            229,
+            279
+          ],
+          [
+            6,
+            14,
+            275
+          ],
+          [
+            7,
+            248,
+            270
+          ],
+          [
+            1,
+            130,
+            261
+          ]
+        ]
+      },
+      "swaps_per_window": 0.0,
+      "host_pool_ms": 8.47,
+      "gpu_ms": 73.93,
+      "waitCPU_ms": 0.953,
+      "pcie_ms": 10.0,
+      "session_s": 15.04,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.03s",
+      "first_delta_s": 1.64,
+      "median_delta_s": 1.111,
+      "observed_deltas": 4,
+      "tokens_per_wall_s": 29.4
+    },
+    "pi_covered_by_oc_top": 0.57712,
+    "count": {
+      "requests": 1,
+      "read": 8192,
+      "reused": 0,
+      "generated": 1024,
+      "prefill": 1511.4,
+      "decode": 67.9,
+      "hits": 44634,
+      "misses": 53651,
+      "direct": 232275,
+      "all_hit_pct": 13.5,
+      "lookup_hit_pct": 45.41,
+      "device": {
+        "rx_MB": 282669.5,
+        "tx_MB": 47028.0,
+        "sampled_s": 21.41,
+        "cpu_s": 165.594
+      },
+      "peak_gpu_mib": 6824,
+      "peak_rss_mib": 19551,
+      "median_W": 24.87,
+      "free_mib": 24475,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 331840,
+        "unique": 5204,
+        "top_share": 0.90622,
+        "top10": [
+          [
+            12,
+            229,
+            1015
+          ],
+          [
+            1,
+            53,
+            1009
+          ],
+          [
+            18,
+            78,
+            981
+          ],
+          [
+            37,
+            228,
+            944
+          ],
+          [
+            32,
+            184,
+            932
+          ],
+          [
+            6,
+            117,
+            914
+          ],
+          [
+            29,
+            168,
+            889
+          ],
+          [
+            5,
+            9,
+            873
+          ],
+          [
+            4,
+            69,
+            871
+          ],
+          [
+            12,
+            82,
+            868
+          ]
+        ]
+      },
+      "swaps_per_window": 0.0,
+      "host_pool_ms": 10.84,
+      "gpu_ms": 83.97,
+      "waitCPU_ms": 1.74,
+      "pcie_ms": 11.65,
+      "prefill_streamed_experts": 8218,
+      "prefill_streamed_MB": 11421.0,
+      "cold": {
+        "ttft": 5.4984,
+        "prefill": 1511.3,
+        "decode": 67.9,
+        "median_W": 24.89
+      }
+    }
+  },
+  "fixed1300": {
+    "slots": 1600,
+    "free_after_load_mib": 824,
+    "oc": {
+      "requests": 3,
+      "read": 5678,
+      "reused": 10445,
+      "generated": 333,
+      "prefill": 975.9,
+      "decode": 41.7,
+      "hits": 101297,
+      "misses": 16603,
+      "direct": 44020,
+      "all_hit_pct": 62.56,
+      "lookup_hit_pct": 85.92,
+      "device": {
+        "rx_MB": 128574.1,
+        "tx_MB": 19872.4,
+        "sampled_s": 32.06,
+        "cpu_s": 90.219
+      },
+      "peak_gpu_mib": 6386,
+      "peak_rss_mib": 18982,
+      "median_W": 7.82,
+      "free_mib": 24633,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 166080,
+        "unique": 7483,
+        "top_share": 0.64486,
+        "top10": [
+          [
+            19,
+            68,
+            290
+          ],
+          [
+            10,
+            23,
+            267
+          ],
+          [
+            6,
+            203,
+            256
+          ],
+          [
+            1,
+            162,
+            254
+          ],
+          [
+            20,
+            192,
+            252
+          ],
+          [
+            30,
+            54,
+            237
+          ],
+          [
+            10,
+            81,
+            233
+          ],
+          [
+            20,
+            60,
+            226
+          ],
+          [
+            31,
+            219,
+            224
+          ],
+          [
+            27,
+            97,
+            222
+          ]
+        ]
+      },
+      "swaps_per_window": 0.051,
+      "host_pool_ms": 8.024,
+      "gpu_ms": 58.465,
+      "waitCPU_ms": 4.194,
+      "pcie_ms": 4.642,
+      "session_s": 27.53,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.05s",
+      "first_delta_s": 4.5738,
+      "median_delta_s": 1.319,
+      "observed_deltas": 3,
+      "tokens_per_wall_s": 12.09
+    },
+    "pi": {
+      "requests": 4,
+      "read": 2906,
+      "reused": 7817,
+      "generated": 424,
+      "prefill": 853.5,
+      "decode": 48.2,
+      "hits": 118550,
+      "misses": 3663,
+      "direct": 65947,
+      "all_hit_pct": 63.0,
+      "lookup_hit_pct": 97.0,
+      "device": {
+        "rx_MB": 161602.2,
+        "tx_MB": 26960.4,
+        "sampled_s": 15.59,
+        "cpu_s": 91.734
+      },
+      "peak_gpu_mib": 6386,
+      "peak_rss_mib": 19413,
+      "median_W": 24.61,
+      "free_mib": 24281,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 193280,
+        "unique": 7988,
+        "top_share": 0.62818,
+        "top10": [
+          [
+            1,
+            162,
+            327
+          ],
+          [
+            30,
+            54,
+            304
+          ],
+          [
+            37,
+            12,
+            303
+          ],
+          [
+            20,
+            60,
+            289
+          ],
+          [
+            6,
+            14,
+            282
+          ],
+          [
+            7,
+            248,
+            269
+          ],
+          [
+            19,
+            68,
+            268
+          ],
+          [
+            10,
+            229,
+            261
+          ],
+          [
+            18,
+            46,
+            259
+          ],
+          [
+            6,
+            111,
+            250
+          ]
+        ]
+      },
+      "swaps_per_window": 0.43,
+      "host_pool_ms": 1.168,
+      "gpu_ms": 64.338,
+      "waitCPU_ms": 0.344,
+      "pcie_ms": 6.824,
+      "session_s": 13.19,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.04s",
+      "first_delta_s": 1.5632,
+      "median_delta_s": 1.068,
+      "observed_deltas": 4,
+      "tokens_per_wall_s": 32.15
+    },
+    "pi_covered_by_oc_top": 0.56431,
+    "count": {
+      "requests": 2,
+      "read": 8197,
+      "reused": 8187,
+      "generated": 2048,
+      "prefill": 1459.1,
+      "decode": 111.1,
+      "hits": 591069,
+      "misses": 466,
+      "direct": 67665,
+      "all_hit_pct": 89.66,
+      "lookup_hit_pct": 99.92,
+      "device": {
+        "rx_MB": 167964.8,
+        "tx_MB": 27308.3,
+        "sampled_s": 25.04,
+        "cpu_s": 35.297
+      },
+      "peak_gpu_mib": 6838,
+      "peak_rss_mib": 19619,
+      "median_W": 33.58,
+      "free_mib": 24312,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 661760,
+        "unique": 5480,
+        "top_share": 0.90873,
+        "top10": [
+          [
+            12,
+            229,
+            2026
+          ],
+          [
+            1,
+            53,
+            2017
+          ],
+          [
+            18,
+            78,
+            1946
+          ],
+          [
+            37,
+            228,
+            1903
+          ],
+          [
+            32,
+            184,
+            1867
+          ],
+          [
+            6,
+            117,
+            1836
+          ],
+          [
+            29,
+            168,
+            1754
+          ],
+          [
+            5,
+            9,
+            1750
+          ],
+          [
+            12,
+            82,
+            1742
+          ],
+          [
+            4,
+            69,
+            1742
+          ]
+        ]
+      },
+      "swaps_per_window": 0.0,
+      "host_pool_ms": 0.06,
+      "gpu_ms": 50.47,
+      "waitCPU_ms": 0.355,
+      "pcie_ms": 2.601,
+      "prefill_streamed_experts": 8174,
+      "prefill_streamed_MB": 11364.4,
+      "cold": {
+        "ttft": 5.6158,
+        "prefill": 1477.1,
+        "decode": 110.7,
+        "median_W": 34.725
+      },
+      "warm": {
+        "ttft": 0.121,
+        "prefill": 69.9,
+        "decode": 111.6,
+        "median_W": 33.52
+      }
+    }
+  },
+  "nofetch": {
+    "slots": 1591,
+    "free_after_load_mib": 838,
+    "oc": {
+      "requests": 3,
+      "read": 5658,
+      "reused": 10335,
+      "generated": 275,
+      "prefill": 990.5,
+      "decode": 42.7,
+      "hits": 79840,
+      "misses": 27662,
+      "direct": 27218,
+      "all_hit_pct": 59.26,
+      "lookup_hit_pct": 74.27,
+      "device": {
+        "rx_MB": 108786.2,
+        "tx_MB": 17837.8,
+        "sampled_s": 30.51,
+        "cpu_s": 89.922
+      },
+      "peak_gpu_mib": 6372,
+      "peak_rss_mib": 18979,
+      "median_W": 7.63,
+      "free_mib": 24790,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 138880,
+        "unique": 7374,
+        "top_share": 0.64757,
+        "top10": [
+          [
+            1,
+            162,
+            263
+          ],
+          [
+            19,
+            68,
+            249
+          ],
+          [
+            30,
+            54,
+            244
+          ],
+          [
+            6,
+            14,
+            223
+          ],
+          [
+            20,
+            60,
+            223
+          ],
+          [
+            6,
+            203,
+            220
+          ],
+          [
+            27,
+            97,
+            214
+          ],
+          [
+            10,
+            23,
+            212
+          ],
+          [
+            20,
+            192,
+            206
+          ],
+          [
+            20,
+            161,
+            189
+          ]
+        ]
+      },
+      "swaps_per_window": 33.582,
+      "host_pool_ms": 14.654,
+      "gpu_ms": 60.234,
+      "waitCPU_ms": 7.708,
+      "pcie_ms": 3.911,
+      "session_s": 25.78,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.04s",
+      "first_delta_s": 4.272,
+      "median_delta_s": 1.519,
+      "observed_deltas": 3,
+      "tokens_per_wall_s": 10.67
+    },
+    "pi": {
+      "requests": 4,
+      "read": 2871,
+      "reused": 7711,
+      "generated": 413,
+      "prefill": 880.4,
+      "decode": 43.9,
+      "hits": 109845,
+      "misses": 4350,
+      "direct": 74925,
+      "all_hit_pct": 58.08,
+      "lookup_hit_pct": 96.19,
+      "device": {
+        "rx_MB": 167153.7,
+        "tx_MB": 29363.7,
+        "sampled_s": 15.36,
+        "cpu_s": 97.312
+      },
+      "peak_gpu_mib": 6372,
+      "peak_rss_mib": 19413,
+      "median_W": 24.76,
+      "free_mib": 24333,
+      "hard_faults": 1,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 194240,
+        "unique": 7939,
+        "top_share": 0.62077,
+        "top10": [
+          [
+            1,
+            162,
+            312
+          ],
+          [
+            30,
+            54,
+            299
+          ],
+          [
+            18,
+            46,
+            291
+          ],
+          [
+            37,
+            12,
+            275
+          ],
+          [
+            35,
+            58,
+            270
+          ],
+          [
+            19,
+            68,
+            265
+          ],
+          [
+            1,
+            130,
+            263
+          ],
+          [
+            20,
+            60,
+            244
+          ],
+          [
+            10,
+            23,
+            244
+          ],
+          [
+            6,
+            203,
+            240
+          ]
+        ]
+      },
+      "swaps_per_window": 26.778,
+      "host_pool_ms": 1.097,
+      "gpu_ms": 63.806,
+      "waitCPU_ms": 0.288,
+      "pcie_ms": 7.057,
+      "session_s": 13.56,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.03s",
+      "first_delta_s": 1.4934,
+      "median_delta_s": 0.98,
+      "observed_deltas": 4,
+      "tokens_per_wall_s": 30.45
+    },
+    "pi_covered_by_oc_top": 0.57272,
+    "count": {
+      "requests": 2,
+      "read": 8197,
+      "reused": 8187,
+      "generated": 2048,
+      "prefill": 1511.0,
+      "decode": 110.8,
+      "hits": 582429,
+      "misses": 1111,
+      "direct": 75660,
+      "all_hit_pct": 88.35,
+      "lookup_hit_pct": 99.81,
+      "device": {
+        "rx_MB": 184948.7,
+        "tx_MB": 30806.3,
+        "sampled_s": 24.93,
+        "cpu_s": 38.719
+      },
+      "peak_gpu_mib": 6824,
+      "peak_rss_mib": 19619,
+      "median_W": 35.88,
+      "free_mib": 24130,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 661760,
+        "unique": 5514,
+        "top_share": 0.90643,
+        "top10": [
+          [
+            12,
+            229,
+            2034
+          ],
+          [
+            1,
+            53,
+            2016
+          ],
+          [
+            18,
+            78,
+            1946
+          ],
+          [
+            37,
+            228,
+            1919
+          ],
+          [
+            32,
+            184,
+            1848
+          ],
+          [
+            6,
+            117,
+            1836
+          ],
+          [
+            5,
+            9,
+            1757
+          ],
+          [
+            4,
+            69,
+            1746
+          ],
+          [
+            29,
+            168,
+            1743
+          ],
+          [
+            12,
+            82,
+            1725
+          ]
+        ]
+      },
+      "swaps_per_window": 11.708,
+      "host_pool_ms": 0.221,
+      "gpu_ms": 49.805,
+      "waitCPU_ms": 0.37,
+      "pcie_ms": 2.801,
+      "prefill_streamed_experts": 8197,
+      "prefill_streamed_MB": 11394.9,
+      "cold": {
+        "ttft": 5.4035,
+        "prefill": 1530.0,
+        "decode": 108.5,
+        "median_W": 35.93
+      },
+      "warm": {
+        "ttft": 0.128,
+        "prefill": 70.2,
+        "decode": 113.3,
+        "median_W": 35.64
+      }
+    }
+  },
+  "fixed1000": {
+    "slots": 1231,
+    "free_after_load_mib": 1312,
+    "oc": {
+      "requests": 3,
+      "read": 5678,
+      "reused": 10457,
+      "generated": 334,
+      "prefill": 936.8,
+      "decode": 49.1,
+      "hits": 93611,
+      "misses": 49543,
+      "direct": 21326,
+      "all_hit_pct": 56.91,
+      "lookup_hit_pct": 65.39,
+      "device": {
+        "rx_MB": 109338.3,
+        "tx_MB": 10656.9,
+        "sampled_s": 31.26,
+        "cpu_s": 80.562
+      },
+      "peak_gpu_mib": 5898,
+      "peak_rss_mib": 18982,
+      "median_W": 7.57,
+      "free_mib": 24670,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 168640,
+        "unique": 7552,
+        "top_share": 0.55822,
+        "top10": [
+          [
+            6,
+            14,
+            304
+          ],
+          [
+            19,
+            68,
+            299
+          ],
+          [
+            27,
+            97,
+            282
+          ],
+          [
+            6,
+            203,
+            280
+          ],
+          [
+            1,
+            162,
+            272
+          ],
+          [
+            20,
+            60,
+            265
+          ],
+          [
+            30,
+            54,
+            260
+          ],
+          [
+            20,
+            192,
+            259
+          ],
+          [
+            10,
+            23,
+            252
+          ],
+          [
+            15,
+            33,
+            242
+          ]
+        ]
+      },
+      "swaps_per_window": 0.165,
+      "host_pool_ms": 14.929,
+      "gpu_ms": 51.384,
+      "waitCPU_ms": 4.958,
+      "pcie_ms": 2.554,
+      "session_s": 26.53,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.04s",
+      "first_delta_s": 4.6363,
+      "median_delta_s": 1.384,
+      "observed_deltas": 3,
+      "tokens_per_wall_s": 12.59
+    },
+    "pi": {
+      "requests": 4,
+      "read": 2902,
+      "reused": 7847,
+      "generated": 446,
+      "prefill": 897.3,
+      "decode": 62.5,
+      "hits": 113789,
+      "misses": 64954,
+      "direct": 19017,
+      "all_hit_pct": 57.54,
+      "lookup_hit_pct": 63.66,
+      "device": {
+        "rx_MB": 59371.2,
+        "tx_MB": 8866.5,
+        "sampled_s": 13.53,
+        "cpu_s": 104.031
+      },
+      "peak_gpu_mib": 5898,
+      "peak_rss_mib": 19413,
+      "median_W": 24.42,
+      "free_mib": 24280,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 202880,
+        "unique": 8114,
+        "top_share": 0.54943,
+        "top10": [
+          [
+            1,
+            162,
+            355
+          ],
+          [
+            30,
+            54,
+            320
+          ],
+          [
+            37,
+            12,
+            316
+          ],
+          [
+            19,
+            68,
+            301
+          ],
+          [
+            20,
+            60,
+            300
+          ],
+          [
+            6,
+            14,
+            285
+          ],
+          [
+            18,
+            46,
+            268
+          ],
+          [
+            6,
+            203,
+            259
+          ],
+          [
+            7,
+            248,
+            257
+          ],
+          [
+            27,
+            97,
+            257
+          ]
+        ]
+      },
+      "swaps_per_window": 1.542,
+      "host_pool_ms": 14.849,
+      "gpu_ms": 50.75,
+      "waitCPU_ms": 2.553,
+      "pcie_ms": 2.261,
+      "session_s": 11.45,
+      "verified": true,
+      "completed": true,
+      "pytest": "35 passed in 0.03s",
+      "first_delta_s": 1.5362,
+      "median_delta_s": 0.994,
+      "observed_deltas": 4,
+      "tokens_per_wall_s": 38.96
+    },
+    "pi_covered_by_oc_top": 0.49496,
+    "count": {
+      "requests": 2,
+      "read": 8197,
+      "reused": 8187,
+      "generated": 2048,
+      "prefill": 1470.3,
+      "decode": 90.0,
+      "hits": 561138,
+      "misses": 83562,
+      "direct": 14500,
+      "all_hit_pct": 85.12,
+      "lookup_hit_pct": 87.04,
+      "device": {
+        "rx_MB": 42271.8,
+        "tx_MB": 8314.8,
+        "sampled_s": 29.42,
+        "cpu_s": 248.438
+      },
+      "peak_gpu_mib": 6350,
+      "peak_rss_mib": 19619,
+      "median_W": 24.94,
+      "free_mib": 24306,
+      "hard_faults": 0,
+      "page_file_delta_mib": 0,
+      "route": {
+        "entries": 661760,
+        "unique": 5449,
+        "top_share": 0.85234,
+        "top10": [
+          [
+            12,
+            229,
+            2030
+          ],
+          [
+            1,
+            53,
+            2015
+          ],
+          [
+            18,
+            78,
+            1947
+          ],
+          [
+            37,
+            228,
+            1926
+          ],
+          [
+            32,
+            184,
+            1859
+          ],
+          [
+            6,
+            117,
+            1838
+          ],
+          [
+            26,
+            231,
+            1773
+          ],
+          [
+            29,
+            168,
+            1771
+          ],
+          [
+            5,
+            9,
+            1755
+          ],
+          [
+            4,
+            69,
+            1750
+          ]
+        ]
+      },
+      "swaps_per_window": 2.3,
+      "host_pool_ms": 8.446,
+      "gpu_ms": 61.669,
+      "waitCPU_ms": 1.57,
+      "pcie_ms": 1.185,
+      "prefill_streamed_experts": 8519,
+      "prefill_streamed_MB": 11842.5,
+      "cold": {
+        "ttft": 5.5774,
+        "prefill": 1483.1,
+        "decode": 90.6,
+        "median_W": 25.015
+      },
+      "warm": {
+        "ttft": 0.0902,
+        "prefill": 98.8,
+        "decode": 89.5,
+        "median_W": 24.89
+      }
+    }
+  }
+}
