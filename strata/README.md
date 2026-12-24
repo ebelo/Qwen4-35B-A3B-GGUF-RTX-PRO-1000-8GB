@@ -1,6 +1,6 @@
 # Native Windows Strata q4-lite
 
-**Current default** · Unsloth UD-IQ3_XXS with DFlash2 at 272K. [Matched results and IQ4 rollback](../benchmarks/ud-iq3-272k/).
+**Default for 272K** · Strata 0.2.41 with Unsloth UD-IQ3_XXS and DFlash2. [Three-model benchmark and IQ4 rollback](../benchmarks/strata-0.2.41-272k/).
 
 [December 18 update · Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](../benchmarks/2026-12-18/)
 
@@ -14,13 +14,26 @@ Use Windows x64, a CUDA 13 compatible NVIDIA driver, Python 3.11+ and tar.exe. A
 .\strata\Start-Strata.ps1
 ```
 
-First launch runs [prepare-dflash2.py](prepare-dflash2.py), verifies [the pinned inputs](artifacts-0.2.41.sha256), extracts Strata 0.2.41 Control and Qwen4 Lite CUDA engine 0.1.93, and builds the native UD-IQ3_XXS pack and RadixArk DFlash2 Q4 selector. The bundled Python runs the server. Later launches reuse `.data/release-0.2.41/pi-272k-iq3-dflash2.json`. Use `-Profile Pi272KIQ4` to return to UD-IQ4_XS with DFlash2. Use `-Python` to specify the bootstrap interpreter or `-DataDir` for another volume. Keep the data directory in place because the generated profile uses absolute paths.
+First launch runs [prepare-dflash2.py](prepare-dflash2.py), verifies [the pinned inputs](artifacts-0.2.41.sha256), extracts the Control and Qwen4 Lite CUDA components (both 0.1.93) pinned by Strata 0.2.41, and builds the native UD-IQ3_XXS pack and RadixArk DFlash2 Q4 selector. The bundled Python runs the server. Later launches reuse `.data/release-0.2.41/pi-272k-iq3-dflash2.json`. Use `-Profile Pi272KIQ4` to return to UD-IQ4_XS with DFlash2. Use `-Python` to specify the bootstrap interpreter or `-DataDir` for another volume. Keep the data directory in place because the generated profile uses absolute paths.
+
+### IQ4 rollback
+
+Stop the running server with Ctrl+C. From the repository root, run the first command to use IQ4 or the second to go back to IQ3. Each profile uses its own pack and configuration. Both share the same endpoint, second shard and DFlash2 selector.
+
+```powershell
+.\strata\Start-Strata.ps1 -Profile Pi272KIQ4
+.\strata\Start-Strata.ps1
+```
+
+The benchmark sets `--conversation-cache-min-free-mib 8192` to keep 8 GiB of system RAM available when caching conversations. New 0.2.41 profiles include it. Existing JSON profiles are preserved. To refresh a standard profile, stop Strata, back up any custom settings and run `python strata/prepare-dflash2.py --quant UD-IQ3_XXS` or substitute `UD-IQ4_XS`. Use `--data-dir` for a nondefault installation.
+
+### Diagnostics
 
 For read-only diagnostics, run `.\strata\Start-Strata.ps1 -Doctor` with the same profile and data directory you would launch. It checks GPU 0, the driver, RAM, free disk, the local port, version metadata and required files. It works before installation and never downloads, starts a server or writes a 512K profile. It checks file presence and essential pack sizes. Setup verifies SHA-256. On a normal launch an occupied port stops startup, while resource estimates are warnings. They reflect the measured 8 GB laptop and do not guarantee a given context will fit.
 
 For setup and validation, run `.\strata\Start-Strata.ps1 -ValidateOnly`. This prepares missing files and checks the engine version and paths without starting a server.
 
-The local endpoint is `http://127.0.0.1:18099/v1`, alias `qwen4-local`. Stop other model servers before launch. The [tested settings](../benchmarks/2026-12-18/) use six draft tokens, confidence 0.35, no MTP fallback and thinking off. The bundled vocabulary matches the older file by SHA-256. The engine may raise the configured 512 MiB display reserve to 640 MiB.
+The local endpoint is `http://127.0.0.1:18099/v1`, alias `qwen4-local`. Stop other model servers before launch. The [tested settings](../benchmarks/strata-0.2.41-272k/) use six draft tokens, confidence 0.35, no MTP fallback and thinking off. The bundled vocabulary matches the older file by SHA-256. The engine may raise the configured 512 MiB display reserve to 640 MiB.
 
 Use `-Release 0.2.40` to reproduce the [three-pass comparison](../benchmarks/sustained/). The default [0.2.41 release](https://github.com/Niko1221/Strata/releases/tag/v0.2.41) includes the layer-major fix. The default IQ3 profile completed 8K and 272K prompts with that optimization enabled. Each release stores its own config, engine, control package and selector while sharing verified weights.
 

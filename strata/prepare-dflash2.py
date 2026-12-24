@@ -128,6 +128,9 @@ def write_profile(root, quant, suffix, trunk, pack, second, selector, version):
     template = HERE.parent / "benchmarks/2026-12-18/strata-084.template.json"
     cfg = json.loads(template.read_text().replace("<STRATA_ROOT>", root.as_posix()))
     args = cfg["args"]
+    if version == "0.2.41":
+        # Match the 272K runs on 64 GiB hosts, including the IQ4 rollback.
+        args.extend(["--conversation-cache-min-free-mib", "8192"])
     # The 0.1.89 layer-major prefill can dereference a missing expert on 8 GB GPUs.
     # See Niko1221/Strata#10724 and #11057. Limit the workaround to this profile.
     if version == "0.2.40":

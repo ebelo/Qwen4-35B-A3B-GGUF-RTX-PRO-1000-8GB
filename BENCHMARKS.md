@@ -1,6 +1,10 @@
 # Benchmark methodology
 
-**Current default** � Unsloth UD-IQ3_XXS with DFlash2 at 272K. [Matched results and IQ4 rollback](benchmarks/ud-iq3-272k/).
+**Default for 272K** · Strata 0.2.41 with Unsloth UD-IQ3_XXS and DFlash2. [Three-model benchmark and IQ4 rollback](benchmarks/strata-0.2.41-272k/).
+
+The latest comparison uses a fresh 272,000-token input and a separate cached coding request. [Per-run measurements](benchmarks/strata-0.2.41-272k/results.json) include power, cache reuse, exact answers and client test outcomes.
+
+## Earlier 98,304-token comparison
 
 [December 18 update · Strata 0.2.34 Pi profile and llama.cpp b13408 at 272K](benchmarks/2026-12-18/)
 

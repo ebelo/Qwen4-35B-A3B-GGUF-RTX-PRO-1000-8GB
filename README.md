@@ -1,6 +1,8 @@
 # Qwen4-35B-A3B on the RTX PRO 1000 8 GB
 
-**Current default** · Unsloth UD-IQ3_XXS with DFlash2 at 272K. [Matched results and IQ4 rollback](benchmarks/ud-iq3-272k/).
+**Default for 272K** · Strata 0.2.41 with Unsloth UD-IQ3_XXS and DFlash2. [Three-model benchmark and IQ4 rollback](benchmarks/strata-0.2.41-272k/).
+
+With a 272,000-token input, IQ3 read **1,345 tokens/s** in the pass with comparable GPU power. It generated **61.1 tokens/s** on a separate 512-token coding response with most of that input cached. All three models retrieved 11 of 12 shipment quantities. IQ4 finished the shorter agent tasks slightly sooner.
 
 Native Windows CUDA profiles for Qwen 4 on an Intel Core Ultra 7 265H laptop with 64 GB RAM and an RTX PRO 1000 Blackwell laptop GPU. Strata was tested at 98,304, 131,072, and 278,528 context, with an actual 272,000-token prompt at the deepest setting.
 

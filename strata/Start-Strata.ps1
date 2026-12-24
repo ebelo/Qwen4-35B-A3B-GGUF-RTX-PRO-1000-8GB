@@ -1,13 +1,14 @@
 [CmdletBinding()]
 param(
     [ValidateSet('Pi','LongPromptMtp','Pi128K','Pi272KSuffix','Pi272K','Pi272KIQ4','OpenClaw512K')][string]$Profile = 'Pi272K',
-    [string]$DataDir = (Join-Path $PSScriptRoot '.data'),
+    [string]$DataDir,
     [string]$Python = 'python',
     [ValidateSet('0.2.40','0.2.41')][string]$Release = '0.2.41',
     [switch]$Doctor,
     [switch]$ValidateOnly
 )
 $ErrorActionPreference = 'Stop'
+if (!$DataDir) { $DataDir = Join-Path $PSScriptRoot '.data' }
 if ($Profile -in 'Pi272K','Pi272KIQ4','OpenClaw512K') {
     $quant = if ($Profile -ne 'Pi272KIQ4') { 'UD-IQ3_XXS' } else { 'UD-IQ4_XS' }
     $fileName = if ($Profile -ne 'Pi272KIQ4') { 'pi-272k-iq3-dflash2.json' } else { 'pi-272k-dflash2.json' }
